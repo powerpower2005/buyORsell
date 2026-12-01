@@ -6,7 +6,7 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:VRT",
-  "fetchedAt": "2026-12-01T03:29:33.922Z",
+  "fetchedAt": "2026-12-01T04:26:15.496Z",
   "lastBarDate": "2026-11-30",
   "barCount": 1029,
   "checksum": "5a5d54b2",
@@ -8252,13 +8252,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1032,
+    "checked": 1029,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-01T03:29:34.063Z"
+    "verified_at": "2026-12-01T04:26:15.738Z"
   },
   "provider_corrections": [
     "universe-v1-VRT-NYSE-2025-05-22",
