@@ -12,7 +12,7 @@
     "YahooFinance:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -22,18 +22,18 @@
     "after_sha256": "f7883b85598e034c1fdb6b8641dd530925ae6f7a26e65889eb14781c881c2cda"
   },
   "resolvedSymbol": "NYSE:VRT",
-  "fetchedAt": "2026-11-27T22:31:09.919Z",
-  "lastBarDate": "2026-11-27",
+  "fetchedAt": "2026-12-01T03:29:33.922Z",
+  "lastBarDate": "2026-11-30",
   "barCount": 50,
-  "checksum": "5b27fb7a",
+  "checksum": "eae35eb5",
   "ohlcv": [
     {
       "date": "2022-10-31",
-      "open": 11.33,
+      "open": 13.26,
       "high": 15.74,
-      "low": 11.1,
+      "low": 12.99,
       "close": 14.31,
-      "volume": 57435265
+      "volume": 31499332
     },
     {
       "date": "2022-11-30",
@@ -420,12 +420,12 @@
       "volume": 150080252
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "open": 235.73,
       "high": 239.71,
       "low": 160.03,
-      "close": 178.71,
-      "volume": 149261552
+      "close": 187.74,
+      "volume": 156225875
     }
   ],
   "aggregatedFrom": "1d"

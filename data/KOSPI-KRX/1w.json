@@ -14,7 +14,7 @@
     "NaverFinance:fchart.stock.naver.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -24,19 +24,11 @@
     "after_sha256": "d80207cfd270a89ae7ef7b977f3d44079f0d0c014bb54a30106f8bb7b22500e0"
   },
   "resolvedSymbol": "KRX:KOSPI",
-  "fetchedAt": "2026-11-27T22:28:39.609Z",
-  "lastBarDate": "2026-11-27",
+  "fetchedAt": "2026-12-01T03:27:06.722Z",
+  "lastBarDate": "2026-11-30",
   "barCount": 200,
-  "checksum": "c812d479",
+  "checksum": "c044c433",
   "ohlcv": [
-    {
-      "date": "2023-02-03",
-      "open": 2484.64,
-      "high": 2491.13,
-      "low": 2423.37,
-      "close": 2480.4,
-      "volume": 2948879
-    },
     {
       "date": "2023-02-10",
       "open": 2461.82,
@@ -1628,6 +1620,14 @@
       "low": 4586.8,
       "close": 4915.68,
       "volume": 976727
+    },
+    {
+      "date": "2026-11-30",
+      "open": 5012.87,
+      "high": 5221.17,
+      "low": 5012.87,
+      "close": 5221.17,
+      "volume": 255468
     }
   ],
   "aggregatedFrom": "1d"

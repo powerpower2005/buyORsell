@@ -11,7 +11,7 @@
     "Validation:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -21,19 +21,11 @@
     "after_sha256": "46e5537563a06744e780dc59a831edcf481ccd5d7159e6783e6cdb46afe54955"
   },
   "resolvedSymbol": "NASDAQ:PLTR",
-  "fetchedAt": "2026-11-27T22:30:03.437Z",
-  "lastBarDate": "2026-11-25",
+  "fetchedAt": "2026-12-01T03:28:28.913Z",
+  "lastBarDate": "2026-11-30",
   "barCount": 200,
-  "checksum": "bc4e185d",
+  "checksum": "297bbd47",
   "ohlcv": [
-    {
-      "date": "2023-02-03",
-      "open": 7.5,
-      "high": 9.21,
-      "low": 7.36,
-      "close": 8.41,
-      "volume": 256350739
-    },
     {
       "date": "2023-02-10",
       "open": 8.31,
@@ -1619,12 +1611,20 @@
       "volume": 108254096
     },
     {
-      "date": "2026-11-25",
+      "date": "2026-11-27",
       "open": 157.32,
-      "high": 164.75,
+      "high": 173.22,
       "low": 151.51,
-      "close": 163.59,
-      "volume": 74261406
+      "close": 172.25,
+      "volume": 89315935
+    },
+    {
+      "date": "2026-11-30",
+      "open": 173.38,
+      "high": 174.17,
+      "low": 168.29,
+      "close": 168.39,
+      "volume": 29728265
     }
   ],
   "aggregatedFrom": "1d"

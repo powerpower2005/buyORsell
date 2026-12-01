@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:BE",
-  "fetchedAt": "2026-11-27T22:27:18.105Z",
-  "lastBarDate": "2026-11-25",
-  "barCount": 1032,
-  "checksum": "44a8452a",
+  "fetchedAt": "2026-12-01T03:25:45.574Z",
+  "lastBarDate": "2026-11-30",
+  "barCount": 1029,
+  "checksum": "dfec25b4",
   "ohlcv": [
-    {
-      "date": "2022-10-17",
-      "open": 17,
-      "high": 17.12,
-      "low": 16.51,
-      "close": 16.79,
-      "volume": 2482816
-    },
-    {
-      "date": "2022-10-18",
-      "open": 17.5,
-      "high": 17.88,
-      "low": 17.06,
-      "close": 17.16,
-      "volume": 3175158
-    },
-    {
-      "date": "2022-10-19",
-      "open": 16.99,
-      "high": 16.99,
-      "low": 16.18,
-      "close": 16.53,
-      "volume": 4533889
-    },
-    {
-      "date": "2022-10-20",
-      "open": 16.4,
-      "high": 17.05,
-      "low": 16.12,
-      "close": 16.25,
-      "volume": 3064817
-    },
-    {
-      "date": "2022-10-21",
-      "open": 16.22,
-      "high": 16.72,
-      "low": 15.68,
-      "close": 16.69,
-      "volume": 4461851
-    },
     {
       "date": "2022-10-24",
       "open": 16.83,
@@ -8266,26 +8226,44 @@
       "low": 136.88,
       "close": 152.89,
       "volume": 18646396
+    },
+    {
+      "date": "2026-11-27",
+      "open": 161.345,
+      "high": 163.15,
+      "low": 153.1101,
+      "close": 163.02,
+      "volume": 10086060
+    },
+    {
+      "date": "2026-11-30",
+      "open": 168.16,
+      "high": 194.8,
+      "low": 167.13,
+      "close": 192.42,
+      "volume": 26823121
     }
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
     "Validation:query1.finance.yahoo.com",
-    "YahooFinance:query1.finance.yahoo.com"
+    "YahooFinance:query1.finance.yahoo.com",
+    "Nasdaq:api.nasdaq.com"
   ],
   "integrity_verification": {
-    "checked": 1032,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-11-27T22:27:18.235Z"
+    "verified_at": "2026-12-01T03:25:45.745Z"
   },
   "provider_corrections": [
-    "universe-v1-BE-NYSE-2025-05-22"
+    "universe-v1-BE-NYSE-2025-05-22",
+    "be-nyse-2026-11-27-early-close"
   ],
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",

@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:PLTR",
-  "fetchedAt": "2026-11-27T22:30:03.437Z",
-  "lastBarDate": "2026-11-25",
-  "barCount": 1032,
-  "checksum": "42a43ea5",
+  "fetchedAt": "2026-12-01T03:28:28.913Z",
+  "lastBarDate": "2026-11-30",
+  "barCount": 1029,
+  "checksum": "297bbd47",
   "ohlcv": [
-    {
-      "date": "2022-10-17",
-      "open": 7.71,
-      "high": 8.06,
-      "low": 7.69,
-      "close": 7.94,
-      "volume": 31751687
-    },
-    {
-      "date": "2022-10-18",
-      "open": 8.15,
-      "high": 8.33,
-      "low": 8.04,
-      "close": 8.16,
-      "volume": 37120360
-    },
-    {
-      "date": "2022-10-19",
-      "open": 8.06,
-      "high": 8.13,
-      "low": 7.85,
-      "close": 7.91,
-      "volume": 26593980
-    },
-    {
-      "date": "2022-10-20",
-      "open": 7.73,
-      "high": 8.26,
-      "low": 7.73,
-      "close": 8.04,
-      "volume": 26689513
-    },
-    {
-      "date": "2022-10-21",
-      "open": 7.93,
-      "high": 8.32,
-      "low": 7.81,
-      "close": 8.29,
-      "volume": 30705741
-    },
     {
       "date": "2022-10-24",
       "open": 8.3,
@@ -8266,22 +8226,38 @@
       "low": 151.51,
       "close": 163.59,
       "volume": 21486001
+    },
+    {
+      "date": "2026-11-27",
+      "open": 169.89,
+      "high": 173.22,
+      "low": 164.8,
+      "close": 172.25,
+      "volume": 15054529
+    },
+    {
+      "date": "2026-11-30",
+      "open": 173.38,
+      "high": 174.17,
+      "low": 168.29,
+      "close": 168.39,
+      "volume": 29728265
     }
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
     "Validation:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1032,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-11-27T22:30:03.553Z"
+    "verified_at": "2026-12-01T03:28:29.056Z"
   },
   "provider_corrections": [
     "pltr-nasdaq-2024-10-15-repeated-prior-session"

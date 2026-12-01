@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:QQQ",
-  "fetchedAt": "2026-11-27T22:30:20.193Z",
-  "lastBarDate": "2026-11-25",
-  "barCount": 1032,
-  "checksum": "922dd971",
+  "fetchedAt": "2026-12-01T03:28:45.292Z",
+  "lastBarDate": "2026-11-30",
+  "barCount": 1029,
+  "checksum": "ea40fdc4",
   "ohlcv": [
-    {
-      "date": "2022-10-17",
-      "open": 266.84,
-      "high": 270.24,
-      "low": 266.74,
-      "close": 269.35,
-      "volume": 64576452
-    },
-    {
-      "date": "2022-10-18",
-      "open": 276.53,
-      "high": 277.21,
-      "low": 268.74,
-      "close": 271.48,
-      "volume": 69780995
-    },
-    {
-      "date": "2022-10-19",
-      "open": 269.93,
-      "high": 273.68,
-      "low": 268.07,
-      "close": 270.49,
-      "volume": 53115405
-    },
-    {
-      "date": "2022-10-20",
-      "open": 269.58,
-      "high": 274.84,
-      "low": 267.92,
-      "close": 269.11,
-      "volume": 60605496
-    },
-    {
-      "date": "2022-10-21",
-      "open": 267.98,
-      "high": 275.97,
-      "low": 266.82,
-      "close": 275.42,
-      "volume": 77897694
-    },
     {
       "date": "2022-10-24",
       "open": 275.69,
@@ -8266,22 +8226,38 @@
       "low": 607.74,
       "close": 633.93,
       "volume": 81996734
+    },
+    {
+      "date": "2026-11-27",
+      "open": 645.72,
+      "high": 651.34,
+      "low": 636.72,
+      "close": 651.01,
+      "volume": 35503690
+    },
+    {
+      "date": "2026-11-30",
+      "open": 655.79,
+      "high": 661.76,
+      "low": 653.39,
+      "close": 658.15,
+      "volume": 50402643
     }
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
     "Validation:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1032,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-11-27T22:30:20.372Z"
+    "verified_at": "2026-12-01T03:28:45.463Z"
   },
   "provider_corrections": [
     "universe-v1-QQQ-NASDAQ-2024-10-15"

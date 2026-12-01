@@ -9,23 +9,16 @@
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
     "Validation:query1.finance.yahoo.com",
+    "YahooFinance:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "resolvedSymbol": "NYSE:CRM",
-  "fetchedAt": "2026-11-27T22:27:34.505Z",
-  "lastBarDate": "2026-11-27",
+  "fetchedAt": "2026-12-01T03:26:01.882Z",
+  "lastBarDate": "2026-11-30",
   "barCount": 200,
-  "checksum": "f7f8b334",
+  "checksum": "8aa875b",
   "ohlcv": [
-    {
-      "date": "2023-02-03",
-      "open": 164.07,
-      "high": 178.84,
-      "low": 163.4,
-      "close": 171.04,
-      "volume": 40593782
-    },
     {
       "date": "2023-02-10",
       "open": 168,
@@ -1617,6 +1610,14 @@
       "low": 181.68,
       "close": 198.21,
       "volume": 23700974
+    },
+    {
+      "date": "2026-11-30",
+      "open": 196.08,
+      "high": 197.9,
+      "low": 193.54,
+      "close": 193.56,
+      "volume": 11588102
     }
   ],
   "aggregatedFrom": "1d"

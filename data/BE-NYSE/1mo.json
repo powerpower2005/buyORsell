@@ -10,9 +10,10 @@
     "GoogleSheets:sheets.googleapis.com",
     "Validation:query1.finance.yahoo.com",
     "YahooFinance:query1.finance.yahoo.com",
+    "Nasdaq:api.nasdaq.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -22,18 +23,18 @@
     "after_sha256": "5b63894d05af3c760b0645a1042b40476b18a6294e9e5dc8263212d430ae77b3"
   },
   "resolvedSymbol": "NYSE:BE",
-  "fetchedAt": "2026-11-27T22:27:18.105Z",
-  "lastBarDate": "2026-11-25",
+  "fetchedAt": "2026-12-01T03:25:45.574Z",
+  "lastBarDate": "2026-11-30",
   "barCount": 50,
-  "checksum": "f80cdcbb",
+  "checksum": "ab81f15f",
   "ohlcv": [
     {
       "date": "2022-10-31",
-      "open": 17,
+      "open": 16.83,
       "high": 19.14,
-      "low": 15.68,
+      "low": 16.04,
       "close": 18.71,
-      "volume": 34250266
+      "volume": 16531735
     },
     {
       "date": "2022-11-30",
@@ -420,12 +421,12 @@
       "volume": 326550440
     },
     {
-      "date": "2026-11-25",
+      "date": "2026-11-30",
       "open": 206.03,
       "high": 220.5,
       "low": 136.88,
-      "close": 152.89,
-      "volume": 333768674
+      "close": 192.42,
+      "volume": 370677855
     }
   ],
   "aggregatedFrom": "1d"

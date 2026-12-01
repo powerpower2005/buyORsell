@@ -12,7 +12,7 @@
     "YahooFinance:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -33,18 +33,18 @@
     }
   },
   "resolvedSymbol": "NASDAQ:SOXX",
-  "fetchedAt": "2026-11-27T22:30:36.926Z",
-  "lastBarDate": "2026-11-27",
+  "fetchedAt": "2026-12-01T03:29:01.330Z",
+  "lastBarDate": "2026-11-30",
   "barCount": 50,
-  "checksum": "c478ee1c",
+  "checksum": "1457f38",
   "ohlcv": [
     {
       "date": "2022-10-31",
-      "open": 33.76,
+      "open": 35.84,
       "high": 37.19,
-      "low": 33.66,
+      "low": 35.03,
       "close": 36.28,
-      "volume": 10619654
+      "volume": 7181750
     },
     {
       "date": "2022-11-30",
@@ -431,12 +431,12 @@
       "volume": 203149842
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "open": 158.86,
       "high": 159.97,
       "low": 118.18,
-      "close": 134.07,
-      "volume": 852055933
+      "close": 137.91,
+      "volume": 889625150
     }
   ],
   "aggregatedFrom": "1d"

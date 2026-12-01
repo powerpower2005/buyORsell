@@ -12,7 +12,7 @@
     "YahooFinance:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -22,18 +22,18 @@
     "after_sha256": "f7521b3c3c926478c5f5d8e906a121cbd065d86677139c7501bc768f82f2aa67"
   },
   "resolvedSymbol": "NASDAQ:MU",
-  "fetchedAt": "2026-11-27T22:29:13.411Z",
-  "lastBarDate": "2026-11-27",
+  "fetchedAt": "2026-12-01T03:27:40.438Z",
+  "lastBarDate": "2026-11-30",
   "barCount": 50,
-  "checksum": "2000eca7",
+  "checksum": "29e9f434",
   "ohlcv": [
     {
       "date": "2022-10-31",
-      "open": 52.09,
+      "open": 56.23,
       "high": 57.44,
       "low": 51.46,
       "close": 54.1,
-      "volume": 169270685
+      "volume": 118573539
     },
     {
       "date": "2022-11-30",
@@ -420,12 +420,12 @@
       "volume": 594993001
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "open": 890.54,
       "high": 892.08,
       "low": 548.13,
-      "close": 646.95,
-      "volume": 714626820
+      "close": 690.46,
+      "volume": 755574391
     }
   ],
   "aggregatedFrom": "1d"

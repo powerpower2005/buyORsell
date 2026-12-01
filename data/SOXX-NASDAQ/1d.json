@@ -6,35 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:SOXX",
-  "fetchedAt": "2026-11-27T22:30:36.926Z",
-  "lastBarDate": "2026-11-27",
-  "barCount": 1031,
-  "checksum": "a297d6c7",
+  "fetchedAt": "2026-12-01T03:29:01.330Z",
+  "lastBarDate": "2026-11-30",
+  "barCount": 1029,
+  "checksum": "3e849535",
   "ohlcv": [
-    {
-      "date": "2022-10-19",
-      "open": 33.76,
-      "high": 34.55,
-      "low": 33.66,
-      "close": 34.22,
-      "volume": 1014496
-    },
-    {
-      "date": "2022-10-20",
-      "open": 34.41,
-      "high": 35.49,
-      "low": 34.24,
-      "close": 34.44,
-      "volume": 1189054
-    },
-    {
-      "date": "2022-10-21",
-      "open": 34.35,
-      "high": 35.81,
-      "low": 34.2,
-      "close": 35.72,
-      "volume": 1234354
-    },
     {
       "date": "2022-10-24",
       "open": 35.84,
@@ -8256,8 +8232,16 @@
       "open": 132.02,
       "high": 134.86,
       "low": 128.01,
-      "close": 134.07,
-      "volume": 36219022
+      "close": 134.52,
+      "volume": 38944259
+    },
+    {
+      "date": "2026-11-30",
+      "open": 137.15,
+      "high": 139.99,
+      "low": 136.26,
+      "close": 137.91,
+      "volume": 34843980
     }
   ],
   "data_recovery": {
@@ -8285,15 +8269,15 @@
     "Validation:query1.finance.yahoo.com",
     "YahooFinance:query1.finance.yahoo.com"
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "integrity_verification": {
-    "checked": 1033,
+    "checked": 1032,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-11-27T22:30:37.051Z"
+    "verified_at": "2026-12-01T03:29:01.487Z"
   },
   "provider_corrections": [
     "universe-v1-SOXX-NASDAQ-2024-03-07"

@@ -10,9 +10,10 @@
     "GoogleSheets:sheets.googleapis.com",
     "Validation:query1.finance.yahoo.com",
     "YahooFinance:query1.finance.yahoo.com",
+    "Nasdaq:api.nasdaq.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -22,19 +23,11 @@
     "after_sha256": "c509e1ab1025e5e7165bd38d501f6c99e6abc6fa6f3944b5983e2e05187b35f1"
   },
   "resolvedSymbol": "NASDAQ:TSLA",
-  "fetchedAt": "2026-11-27T22:30:53.377Z",
-  "lastBarDate": "2026-11-25",
+  "fetchedAt": "2026-12-01T03:29:17.696Z",
+  "lastBarDate": "2026-11-30",
   "barCount": 200,
-  "checksum": "5c6c9c04",
+  "checksum": "31c1d7fc",
   "ohlcv": [
-    {
-      "date": "2023-02-03",
-      "open": 178.05,
-      "high": 199,
-      "low": 162.78,
-      "close": 189.98,
-      "volume": 1091608981
-    },
     {
       "date": "2023-02-10",
       "open": 193.01,
@@ -742,10 +735,10 @@
     {
       "date": "2024-10-18",
       "open": 220.13,
-      "high": 222.82,
+      "high": 224.26,
       "low": 213.74,
       "close": 220.7,
-      "volume": 238203857
+      "volume": 299317185
     },
     {
       "date": "2024-10-25",
@@ -1620,12 +1613,20 @@
       "volume": 152199147
     },
     {
-      "date": "2026-11-25",
+      "date": "2026-11-27",
       "open": 374.74,
-      "high": 393.83,
+      "high": 401.18,
       "low": 357.64,
-      "close": 380.14,
-      "volume": 110814653
+      "close": 400,
+      "volume": 137449243
+    },
+    {
+      "date": "2026-11-30",
+      "open": 415.02,
+      "high": 417,
+      "low": 404.11,
+      "close": 413.73,
+      "volume": 45267715
     }
   ],
   "aggregatedFrom": "1d"

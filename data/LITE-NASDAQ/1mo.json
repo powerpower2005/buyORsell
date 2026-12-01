@@ -12,7 +12,7 @@
     "YahooFinance:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -22,18 +22,18 @@
     "after_sha256": "ab34b6025825ebc4cd576c2c81618b6860779f9b49cbdf53156d136eb5c5dfe3"
   },
   "resolvedSymbol": "NASDAQ:LITE",
-  "fetchedAt": "2026-11-27T22:28:56.981Z",
-  "lastBarDate": "2026-11-27",
+  "fetchedAt": "2026-12-01T03:27:24.258Z",
+  "lastBarDate": "2026-11-30",
   "barCount": 50,
-  "checksum": "f619009e",
+  "checksum": "3317ac2c",
   "ohlcv": [
     {
       "date": "2022-10-31",
-      "open": 70.69,
+      "open": 71.64,
       "high": 75.06,
-      "low": 69.78,
+      "low": 70.71,
       "close": 74.45,
-      "volume": 5833502
+      "volume": 4156803
     },
     {
       "date": "2022-11-30",
@@ -420,12 +420,12 @@
       "volume": 116441094
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "open": 802.55,
       "high": 802.55,
       "low": 430.24,
-      "close": 514.63,
-      "volume": 114706028
+      "close": 550.74,
+      "volume": 120344069
     }
   ],
   "aggregatedFrom": "1d"

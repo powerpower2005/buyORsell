@@ -6,35 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "KRX:KOSPI",
-  "fetchedAt": "2026-11-27T22:28:39.609Z",
-  "lastBarDate": "2026-11-27",
-  "barCount": 1005,
-  "checksum": "c4f973b5",
+  "fetchedAt": "2026-12-01T03:27:06.722Z",
+  "lastBarDate": "2026-11-30",
+  "barCount": 1003,
+  "checksum": "c044c433",
   "ohlcv": [
-    {
-      "date": "2022-10-19",
-      "open": 2249.35,
-      "high": 2266.8,
-      "low": 2234.59,
-      "close": 2237.44,
-      "volume": 895161
-    },
-    {
-      "date": "2022-10-20",
-      "open": 2225.53,
-      "high": 2231.52,
-      "low": 2200.44,
-      "close": 2218.09,
-      "volume": 1108102
-    },
-    {
-      "date": "2022-10-21",
-      "open": 2210.59,
-      "high": 2224.04,
-      "low": 2204.64,
-      "close": 2213.12,
-      "volume": 637486
-    },
     {
       "date": "2022-10-24",
       "open": 2248.26,
@@ -8050,9 +8026,17 @@
       "low": 4682.43,
       "close": 4915.68,
       "volume": 187629
+    },
+    {
+      "date": "2026-11-30",
+      "open": 5012.87,
+      "high": 5221.17,
+      "low": 5012.87,
+      "close": 5221.17,
+      "volume": 255468
     }
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
@@ -8071,10 +8055,9 @@
     ],
     "domestic_fallback_dates": [
       "2024-09-12",
-      "2026-06-29",
-      "2026-11-27"
+      "2026-06-29"
     ],
-    "verified_at": "2026-11-27T22:28:40.573Z"
+    "verified_at": "2026-12-01T03:27:08.153Z"
   },
   "provider_corrections": [
     "universe-v1-KOSPI-KRX-2025-04-10",

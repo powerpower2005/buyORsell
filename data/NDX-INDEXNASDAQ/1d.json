@@ -6,35 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "INDEXNASDAQ:NDX",
-  "fetchedAt": "2026-11-27T22:29:29.865Z",
-  "lastBarDate": "2026-11-27",
-  "barCount": 1031,
-  "checksum": "577f42dd",
+  "fetchedAt": "2026-12-01T03:27:56.705Z",
+  "lastBarDate": "2026-11-30",
+  "barCount": 1029,
+  "checksum": "704db6da",
   "ohlcv": [
-    {
-      "date": "2022-10-19",
-      "open": 11081.82,
-      "high": 11231.46,
-      "low": 11008.11,
-      "close": 11103.38,
-      "volume": 0
-    },
-    {
-      "date": "2022-10-20",
-      "open": 11081.23,
-      "high": 11279.81,
-      "low": 11001.28,
-      "close": 11046.71,
-      "volume": 0
-    },
-    {
-      "date": "2022-10-21",
-      "open": 10998.17,
-      "high": 11327.77,
-      "low": 10962.01,
-      "close": 11310.33,
-      "volume": 0
-    },
     {
       "date": "2022-10-24",
       "open": 11321.11,
@@ -341,7 +317,7 @@
     },
     {
       "date": "2022-12-16",
-      "open": 11313.64,
+      "open": 11345.22,
       "high": 11383.39,
       "low": 11175.54,
       "close": 11243.72,
@@ -5605,7 +5581,7 @@
     },
     {
       "date": "2025-08-05",
-      "open": 23235.32,
+      "open": 23188.61,
       "high": 23286.05,
       "low": 23008.14,
       "close": 23018.56,
@@ -6653,7 +6629,7 @@
     },
     {
       "date": "2026-02-11",
-      "open": 25335.91,
+      "open": 25127.64,
       "high": 25382.84,
       "low": 24980.29,
       "close": 25201.26,
@@ -6749,7 +6725,7 @@
     },
     {
       "date": "2026-03-02",
-      "open": 24599.41,
+      "open": 24960.04,
       "high": 25059.17,
       "low": 24575.54,
       "close": 24992.6,
@@ -8258,9 +8234,17 @@
       "low": 26166.87,
       "close": 26726.39,
       "volume": 0
+    },
+    {
+      "date": "2026-11-30",
+      "open": 26884.05,
+      "high": 27191.74,
+      "low": 26853.86,
+      "close": 27065.43,
+      "volume": 0
     }
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
@@ -8268,16 +8252,15 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1033,
+    "checked": 1032,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-11-27T22:29:29.972Z"
+    "verified_at": "2026-12-01T03:27:56.832Z"
   },
   "provider_corrections": [
-    "universe-v1-NDX-INDEXNASDAQ-2022-12-22",
     "universe-v1-NDX-INDEXNASDAQ-2024-01-24"
   ],
   "data_recovery": {

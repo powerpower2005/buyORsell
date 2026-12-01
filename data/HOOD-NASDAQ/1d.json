@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:HOOD",
-  "fetchedAt": "2026-11-27T22:28:06.985Z",
-  "lastBarDate": "2026-11-25",
-  "barCount": 1032,
-  "checksum": "9564d1de",
+  "fetchedAt": "2026-12-01T03:26:34.397Z",
+  "lastBarDate": "2026-11-30",
+  "barCount": 1029,
+  "checksum": "2975e827",
   "ohlcv": [
-    {
-      "date": "2022-10-17",
-      "open": 10.33,
-      "high": 10.58,
-      "low": 10.11,
-      "close": 10.21,
-      "volume": 7054061
-    },
-    {
-      "date": "2022-10-18",
-      "open": 10.63,
-      "high": 10.79,
-      "low": 10.31,
-      "close": 10.44,
-      "volume": 6890375
-    },
-    {
-      "date": "2022-10-19",
-      "open": 10.3,
-      "high": 10.4,
-      "low": 9.9,
-      "close": 10.11,
-      "volume": 5774051
-    },
-    {
-      "date": "2022-10-20",
-      "open": 10.08,
-      "high": 10.48,
-      "low": 9.82,
-      "close": 9.83,
-      "volume": 7947942
-    },
-    {
-      "date": "2022-10-21",
-      "open": 9.77,
-      "high": 10.15,
-      "low": 9.54,
-      "close": 10.14,
-      "volume": 8035214
-    },
     {
       "date": "2022-10-24",
       "open": 10.15,
@@ -8266,22 +8226,38 @@
       "low": 61.26,
       "close": 65.78,
       "volume": 20255759
+    },
+    {
+      "date": "2026-11-27",
+      "open": 69.02,
+      "high": 69.13,
+      "low": 65.52,
+      "close": 67.93,
+      "volume": 10431601
+    },
+    {
+      "date": "2026-11-30",
+      "open": 67.79,
+      "high": 69.5,
+      "low": 67.2,
+      "close": 69.31,
+      "volume": 18178910
     }
   ],
-  "collection_version": "3.1.0",
+  "collection_version": "3.1.1",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
     "Validation:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1032,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-11-27T22:28:07.110Z"
+    "verified_at": "2026-12-01T03:26:34.609Z"
   },
   "provider_corrections": [],
   "data_recovery": {
