@@ -132,7 +132,7 @@ export async function fetchQuote(ticker, timeframe = "1d", options = {}) {
     intervalSeconds: tfConfig.intervalSeconds,
     source: "google_sheets_googfinance",
     source_tags: ["GoogleFinance:GOOGLEFINANCE", "GoogleSheets:sheets.googleapis.com"],
-    collection_version: "3.1.0",
+    collection_version: "3.1.1",
     resolvedSymbol: symbol,
     fetchedAt: new Date().toISOString(),
     lastBarDate: last.date,
@@ -143,8 +143,17 @@ export async function fetchQuote(ticker, timeframe = "1d", options = {}) {
   assertQuoteIntegrity(quote,readDailyQuotes());
   quote.integrity_verification=await verifyIndependent(ticker,ohlcv);
   quote.source_tags.push(...quote.integrity_verification.source_tags);
-  if(corrections.length){quote.provider_corrections=corrections;quote.source_tags.push('YahooFinance:query1.finance.yahoo.com');}
-  if(corrections.length){const p=integrityPolicy();if([...p.providerCorrections,...(p.providerAdditions??[])].some(c=>corrections.includes(c.id)&&c.sources.some(s=>s.includes('fchart.stock.naver.com'))))quote.source_tags.push('NaverFinance:fchart.stock.naver.com');}
+  if (corrections.length) {
+    quote.provider_corrections = corrections;
+    const policy = integrityPolicy();
+    const applied = [...policy.providerCorrections, ...(policy.providerAdditions ?? [])]
+      .filter(rule => corrections.includes(rule.id));
+    quote.source_tags.push('YahooFinance:query1.finance.yahoo.com');
+    if (applied.some(rule => rule.sources.some(source => source.includes('fchart.stock.naver.com')))) {
+      quote.source_tags.push('NaverFinance:fchart.stock.naver.com');
+    }
+    quote.source_tags = [...new Set([...quote.source_tags, ...applied.flatMap(rule => rule.source_tags ?? [])])];
+  }
   return quote;
 }
 

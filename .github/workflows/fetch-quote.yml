@@ -320,6 +320,9 @@ jobs:
           npm run validate-data
           if [ "${{ github.event_name }}" = "schedule" ] || [ "$BATCH_REFRESH" = "true" ]; then
             MSG="data: full-history batch audit [GoogleFinance:GOOGLEFINANCE] [Validation:query1.finance.yahoo.com] [Validation:fchart.stock.naver.com]"
+              if node -e "process.exit(require('./artifacts/fetch-run-report.json').source_tags.includes('Nasdaq:api.nasdaq.com') ? 0 : 1)"; then
+                MSG="$MSG [Nasdaq:api.nasdaq.com]"
+              fi
           else
             MSG="data: update ${{ steps.parse.outputs.ticker }} ${{ steps.parse.outputs.timeframe }} [GoogleFinance:GOOGLEFINANCE] [Validation:query1.finance.yahoo.com]"
           fi

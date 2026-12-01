@@ -44,7 +44,12 @@ export function compareIndependent(ticker,bars,reference,policy=integrityPolicy(
   }
   const first=bars[0].date,last=bars.at(-1).date,dates=new Set(bars.map(b=>b.date));
   const absent=reference.filter(b=>b.date>=first&&b.date<=last&&!dates.has(b.date)).filter(b=>!policy.nonTradingDates?.some(e=>e.ticker===ticker&&e.date===b.date)).filter(b=>{try{assertFetchedBars([b]);return true;}catch{return false;}});
-  if(absent.length) throw new Error(`Missing trading dates confirmed by independent provider: ${ticker} ${absent.length} (${absent[0].date})`);
+  if (absent.length) {
+    const error = new Error(`Missing trading dates confirmed by independent provider: ${ticker} ${absent.length} (${absent[0].date})`);
+    error.missingDates = absent.map(bar => bar.date);
+    error.barDate = error.missingDates[0];
+    throw error;
+  }
   if(!result.checked) throw new Error('No usable independent price coverage');
   if(result.unavailable.length) throw new Error('Independent price coverage incomplete');
   return result;

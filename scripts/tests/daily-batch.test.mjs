@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {runScheduledStaleRefresh,historyChanges,buildMarkdown,batchFailureAnnotation} from '../scheduled-stale-refresh.mjs';
 import {batchHistoryOptions,committedHistory} from '../lib/history-refresh.mjs';
+import {compareIndependent} from '../lib/independent-prices.mjs';
 const bar=date=>({date,open:100,high:101,low:99,close:100,volume:123});
 const quote=(ticker,dates)=>({ticker,timeframe:'1d',ohlcv:dates.map(bar),barCount:dates.length,lastBarDate:dates.at(-1),source_tags:['GoogleFinance:GOOGLEFINANCE']});
 function fixture(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'daily-audit-'));t.after(()=>{assert.ok(path.resolve(root).startsWith(path.resolve(os.tmpdir())+path.sep));assert.ok(path.basename(root).startsWith('daily-audit-'));fs.rmSync(root,{recursive:true,force:true});});const write=(rel,obj)=>{fs.mkdirSync(path.dirname(path.join(root,rel)),{recursive:true});fs.writeFileSync(path.join(root,rel),JSON.stringify(obj));};write('config/timeframes.json',{timeframes:{'1d':{enabled:true},'1w':{enabled:true,aggregateFrom:'1d'},'1mo':{enabled:true,aggregateFrom:'1d'}}});return {root,write};}
@@ -50,6 +51,25 @@ test('persistent independent price disagreement leaves the batch uncommittable a
   assert.equal(result.totals.checked,0);
   assert.equal(result.complete,false);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,'data/NVDA-NASDAQ/1d.json'),'utf8')),before);
+});
+test('independently confirmed missing dates retry and persistent gaps are reported without publishing', async t => {
+  const {root,write}=fixture(t),ticker='AAPL:NASDAQ';
+  const stored=quote(ticker,['2026-11-25']);
+  const incoming=quote(ticker,['2026-11-25','2026-12-02']);
+  const reference=quote(ticker,['2026-11-25','2026-11-27','2026-11-30','2026-12-02']);
+  write('data/index.json',{entries:[{ticker,timeframe:'1d'}]});
+  write('data/AAPL-NASDAQ/1d.json',stored);
+  let requests=0;
+  const result=await runScheduledStaleRefresh({root,policy,pipeline:async()=>{
+    requests++;
+    compareIndependent(ticker,incoming.ohlcv,reference.ohlcv,{independentPriceTolerance:0,independentExceptions:[]});
+  }});
+  assert.equal(requests,3);
+  assert.equal(result.complete,false);
+  assert.equal(result.series[0].attempts,3);
+  assert.equal(result.series[0].error_date,'2026-11-27');
+  assert.deepEqual(result.series[0].missing_dates,['2026-11-27','2026-11-30']);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,'data/AAPL-NASDAQ/1d.json'),'utf8')),stored);
 });
 test('non-trading dates are not invented and revisions are distinguished from added dates',()=>{
   const before=quote('AAPL:NASDAQ',['2026-11-06','2026-11-09']),after=structuredClone(before);after.ohlcv[1].volume++;

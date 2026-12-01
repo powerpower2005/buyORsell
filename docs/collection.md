@@ -84,6 +84,8 @@ Actions **Fetch Quote**의 `verify_soxx_recovery=true`, ticker=`SOXX:NASDAQ`는 
 
 2026-11-26 배치 보고 2.0.3은 `Quote collection failure v2` 주석에 종목·오류 코드·거래일을 JSON 배열로 기록합니다. GitHub Actions가 중괄호를 마스킹해 두 차례 Slack 오류에서 종목과 날짜가 빠졌습니다. 마스킹을 재현한 회귀 테스트에서 같은 종목·오류 코드·거래일이 전달되는 것을 확인했습니다. [복구 실패 실행](https://github.com/powerpower2005/buyORsell/actions/runs/45800373720).
 
+2026-12-01 배치 보고 2.0.4는 독립 공급자가 확인한 거래일 누락도 전체 구간 재조회 대상으로 처리합니다. 매 시도마다 새 임시 시트를 쓰고 전체 검증을 수행합니다. 최초 요청을 포함해 최대 세 번 시도하고 그래도 빠진 거래일은 JSON 보고서의 `missing_dates`에 모두 기록합니다. 실패 종목이 남으면 전체 배치의 커밋을 건너뜁니다. 수집 3.1.1과 검사 정책 1.1.7의 단축장 보정 근거는 [전체 데이터 감사](data-audit.md#2026-11-27-미국-단축장-일봉-복구--검사-정책-117)에 기록했습니다.
+
 수동으로 같은 배치를 실행하려면 Fetch Quote에서 ticker=`ALL`, `batch_refresh=true`를 선택합니다. `audit_universe` 및 `verify_soxx_recovery`는 false로 둡니다. 기존 읽기 전용 감사와 구분되는 실제 수집·복구·커밋 경로입니다. 보고서는 `fetch-run-report` artifact와 Actions Summary에 기록됩니다.
 
 ### 예약 수집 실패 복구

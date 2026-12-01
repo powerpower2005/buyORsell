@@ -20,7 +20,7 @@ export function historyChanges(before,after) {
 function safeReason(error){return /^(Invalid |Independent |Reviewed |Missing |Cross-symbol |Unreviewed |Resolved |Quote |Full-history |GOOGLEFINANCE returned|Quarantined |Unsupported |No bars)/.test(error.message)?error.message:'Collection or validation failed; no batch data committed';}
 
 async function refreshDaily(pipeline, row) {
-  const retryable = /^(GOOGLEFINANCE returned no parseable OHLCV rows$|Independent price\/basis disagreement: |Full-history refresh missing \d+ stored dates; explicit data repair required$)/;
+  const retryable = /^(GOOGLEFINANCE returned no parseable OHLCV rows$|Independent price\/basis disagreement: |Missing trading dates confirmed by independent provider: |Full-history refresh missing \d+ stored dates; explicit data repair required$)/;
   for (let attempt = 1; ; attempt++) {
     row.attempts = attempt;
     try {
@@ -39,7 +39,7 @@ export async function runScheduledStaleRefresh({root=ROOT,pipeline=runFetchPipel
   const tickers=[...new Set(index.entries.map(e=>e.ticker))].sort();
   const timeframes=read(path.join(root,'config/timeframes.json')).timeframes;
   const tfs=['1d',...Object.entries(timeframes).filter(([,c])=>c.enabled&&c.aggregateFrom==='1d').map(([tf])=>tf)];
-  const report={version:'2.0.3',mode:'full-history-batch',ranAt:new Date().toISOString(),source_tags:[],totals:{scanned:0,checked:0,failed:0,excluded:0,restoredFiles:0,historicalAdded:0,newBars:0,revisedBars:0},series:[]};
+  const report={version:'2.0.4',mode:'full-history-batch',ranAt:new Date().toISOString(),source_tags:[],totals:{scanned:0,checked:0,failed:0,excluded:0,restoredFiles:0,historicalAdded:0,newBars:0,revisedBars:0},series:[]};
   for(const ticker of tickers){
     if(policy.quarantined[ticker]){report.totals.excluded++;report.series.push({ticker,status:'excluded',reason:policy.quarantined[ticker].reason});continue;}
     report.totals.scanned++;

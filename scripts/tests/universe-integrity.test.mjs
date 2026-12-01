@@ -102,6 +102,18 @@ test('retain the verified NDX session only with matching neighboring bars', () =
   assert.deepEqual(applyReviewedCorrections([previous,session,next],stored.resolvedSymbol).applied,[]);
   assert.throws(() => applyReviewedCorrections([{...previous,open:previous.open+1},next],stored.resolvedSymbol), /anchors/);
 });
+test('each reviewed early-close bar requires its original neighboring observations', () => {
+  const additions = integrityPolicy().providerAdditions.filter(rule => rule.id.endsWith('2026-11-27-early-close'));
+  assert.deepEqual(additions.map(rule => rule.symbol), [
+    'NASDAQ:AAPL', 'NYSE:BE', 'NYSE:CRM', 'NASDAQ:INTC', 'NASDAQ:LITE', 'NASDAQ:TSLA', 'NYSE:VRT',
+  ]);
+  for (const {symbol, id, bar: session, anchors: [previous, next]} of additions) {
+    const expected = [previous, session, next];
+    assert.deepEqual(applyReviewedCorrections([previous, next], symbol), {bars: expected, applied: [id]});
+    assert.deepEqual(applyReviewedCorrections(expected, symbol), {bars: expected, applied: []});
+    assert.throws(() => applyReviewedCorrections([previous, {...next, volume: next.volume + 1}], symbol), /requires unchanged full-history anchors/);
+  }
+});
 test('independent checks reject hidden basis changes and missing trading sessions, excluding documented suspensions',()=>{
   const a=bar('2026-11-09'),b=bar('2026-11-10'),c=bar('2026-11-11');
   assert.throws(()=>compareIndependent('AAPL:NASDAQ',[bar(a.date,200)],[a],policy),/basis disagreement/);

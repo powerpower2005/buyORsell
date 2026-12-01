@@ -1,10 +1,10 @@
 {
-  "releasedOn": "2026-11-26",
+  "releasedOn": "2026-12-01",
   "items": {
     "sheets_fetch": {
-      "version": "3.1.0",
-      "previous": "3.0.0",
-      "change": "When Yahoo reference rows are invalid or missing, verify Korean prices against identified Naver history; require full valid reference coverage."
+      "version": "3.1.1",
+      "previous": "3.1.0",
+      "change": "Record the original data source for reviewed provider additions, including Nasdaq for three November 27 early-close bars."
     },
     "history_refresh": {
       "version": "2.1.0",
@@ -17,9 +17,9 @@
       "change": "Remove verified foreign holiday bars, then reconcile all retained SOXX prices with an isolated provider snapshot; preserve both repair stages and regenerate aggregates."
     },
     "universe_integrity": {
-      "version": "1.1.6",
-      "previous": "1.1.5",
-      "change": "Correct the exact 2023-07-25 NDX opening price error observed in the read-only GOOGLEFINANCE audit and confirmed against Yahoo and stored prices."
+      "version": "1.1.7",
+      "previous": "1.1.6",
+      "change": "Restore seven reviewed 2026-11-27 early-close bars only when their two Google Finance neighboring bars match."
     },
     "universe_recovery": {
       "version": "1.1.0",
@@ -27,9 +27,9 @@
       "change": "Naver confirms 16 of 17 unverified domestic bars; correct LS ELECTRIC 2024-11-07 and preserve raw share-volume convention and prior audit lineage."
     },
     "batch_audit": {
-      "version": "2.0.3",
-      "previous": "2.0.2",
-      "change": "Publish the allowlisted ticker, failure code and historical bar date as brace-free JSON arrays in a v2 GitHub check annotation so secret masking does not hide them."
+      "version": "2.0.4",
+      "previous": "2.0.3",
+      "change": "Report every date in a confirmed provider gap and retry the entire independently verified request up to three attempts."
     },
     "batch_schedule": {
       "version": "1.0.0",

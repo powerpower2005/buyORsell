@@ -99,3 +99,11 @@ Yahoo로 검증하지 못한 17개 국내 봉을 식별자가 일치하는 Naver
 이 관측값과 날짜·OHLCV가 정확히 일치할 때만 시가를 15,483.06으로 바꾼다. 정상 공급자 응답은 그대로 사용하고, 다른 원본값은 다시 검토한다. 회귀 테스트에서 보정 전 가격 범위 실패, 보정 후 저장값 및 독립 가격과의 일치, 다른 원본값 거부를 확인했다.
 
 감사에서 저장한 2022-10-17~2026-11-24 NDX 원본을 보정 후 다시 검증했다. 전체 1,031개 거래일의 가격 범위·저장 날짜 보존·Yahoo 독립 가격 검사를 통과했다.
+
+## 2026-11-27 미국 단축장 일봉 복구 — 검사 정책 1.1.7
+
+2026-12-01 복구에서 AAPL·BE·CRM·INTC·LITE·TSLA·VRT의 11월 27일 일봉이 GOOGLEFINANCE 응답에 없었다. 전체 보관 구간, 11월 25일~12월 1일 구간, 해당 거래일만 포함한 구간에서 동일한 누락을 재현했다. NYSE와 Nasdaq은 11월 27일 오후 1시(미 동부시간)에 장을 마감했고, Yahoo와 Nasdaq 거래 이력은 7개 종목 모두 일봉을 반환했다. [실패 실행](https://github.com/powerpower2005/buyORsell/actions/runs/46566094339) · [Google Finance 조회 결과](https://github.com/powerpower2005/buyORsell/actions/runs/46567525491/artifacts/15448187980) · [NYSE 일정](https://www.nyse.com/trade/hours-calendars) · [Nasdaq 일정](https://www.nasdaq.com/market-activity/stock-market-holiday-schedule).
+
+CRM·INTC·LITE·VRT는 Yahoo와 Nasdaq 가격으로 확인한 기존 Google Finance 일봉을 보존한다. 아직 게시되지 않은 AAPL·BE·TSLA는 Yahoo의 가격과 대조한 Nasdaq OHLCV를 사용하며 시세 파일에 `Nasdaq:api.nasdaq.com`을 기록한다. 일봉 복구는 종목·거래일별로 등록하며 11월 25일과 30일의 Google Finance OHLCV가 조회에서 모두 일치할 때만 누락일을 삽입한다. 삽입 뒤에도 전체 구간을 독립 가격과 대조한다. 각 종목의 정확한 가격·거래량과 조회 링크는 [수집 무결성 설정](../config/collection-integrity.json)에 있다.
+
+2026-12-01 검증에서 격리 조회의 양옆 일봉으로 7개 보정을 재현하고 전후 3거래일의 OHLC를 Yahoo와 대조했다. 수집 테스트 36개, 거래일 최신성 검사, 활성 일봉 20개와 주봉·월봉을 포함한 60개 파일 검사, 워크플로 구문 검사가 통과했다.
