@@ -21,7 +21,12 @@ export function assertHistoryCoverage(existing,incoming,{start,end}) {
   if(!start||!end) return;
   const dates=new Set(incoming.map(b=>b.date));
   const missing=existing.filter(b=>b.date>=start&&b.date<=end&&!dates.has(b.date));
-  if(missing.length) throw new Error(`Full-history refresh missing ${missing.length} stored dates; explicit data repair required`);
+  if(missing.length) {
+    const error = new Error(`Full-history refresh missing ${missing.length} stored dates; explicit data repair required`);
+    error.missingDates = missing.map(b => b.date);
+    error.barDate = error.missingDates[0];
+    throw error;
+  }
 }
 
 /** Batch audits also cover a missing leading segment and an entirely missing file.
