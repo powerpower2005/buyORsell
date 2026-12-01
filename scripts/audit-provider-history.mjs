@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fetchQuote} from './fetch-quote.mjs';
+import {fetchBarsGoogleFinance} from './lib/sheets-bars.mjs';
+import {batchHistoryOptions} from './lib/history-refresh.mjs';
 export const digest = bars => createHash('sha256').update(JSON.stringify(bars)).digest('hex');
 export const fields = ['date','open','high','low','close','volume'];
 export const fingerprint = bar => fields.map(k=>bar[k]).join('|');
@@ -28,4 +30,29 @@ async function main() {
   }
   if(process.env.AUDIT_REQUIRE_MATCH==='true'&&report.series.some(s=>s.status!=='verified'||s.changed.length||s.added.length||s.removed.length))throw new Error('Universe provider verification differs or is incomplete');
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===path.resolve('scripts/audit-provider-history.mjs')) main().catch(()=>{console.error('Universe provider audit failed');process.exitCode=1;});
+async function auditEarlyClose() {
+  const out = 'artifacts/universe-audit';
+  fs.mkdirSync(out, {recursive: true});
+  const config = JSON.parse(fs.readFileSync('config/sheets.json', 'utf8'));
+  const timeframe = JSON.parse(fs.readFileSync('config/timeframes.json', 'utf8')).timeframes['1d'];
+  const slugs = ['AAPL-NASDAQ', 'BE-NYSE', 'CRM-NYSE', 'INTC-NASDAQ', 'LITE-NASDAQ', 'TSLA-NASDAQ', 'VRT-NYSE'];
+  const series = await Promise.all(slugs.map(async slug => {
+    const quote = JSON.parse(fs.readFileSync(`data/${slug}/1d.json`, 'utf8'));
+    const symbol = quote.ticker.split(':').reverse().join(':');
+    const full = batchHistoryOptions(quote, timeframe, new Date('2026-12-01T03:06:42Z'));
+    const ranges = [full, {start: '2026-11-25', end: '2026-12-01'}, {start: '2026-11-27', end: '2026-11-28'}];
+    const results = [];
+    for (const range of ranges) {
+      try {
+        const bars = await fetchBarsGoogleFinance(process.cwd(), config, symbol, new Date(range.start), new Date(range.end));
+        results.push({...range, count: bars.length, rows: bars.filter(bar => bar.date >= '2026-11-24')});
+      } catch (error) {
+        results.push({...range, error: /^GOOGLEFINANCE returned no parseable OHLCV rows$/.test(error.message) ? error.message : 'Provider request failed'});
+      }
+    }
+    return {symbol, results};
+  }));
+  fs.writeFileSync(`${out}/early-close.json`, JSON.stringify({series}, null, 2) + '\n');
+}
+
+if(process.argv[1]&&path.resolve(process.argv[1])===path.resolve('scripts/audit-provider-history.mjs')) auditEarlyClose().catch(()=>{console.error('Early close provider audit failed');process.exitCode=1;});
