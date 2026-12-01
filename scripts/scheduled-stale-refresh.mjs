@@ -20,7 +20,7 @@ export function historyChanges(before,after) {
 function safeReason(error){return /^(Invalid |Independent |Reviewed |Missing |Cross-symbol |Unreviewed |Resolved |Quote |Full-history |GOOGLEFINANCE returned|Quarantined |Unsupported |No bars)/.test(error.message)?error.message:'Collection or validation failed; no batch data committed';}
 
 async function refreshDaily(pipeline, row) {
-  const retryable = /^(GOOGLEFINANCE returned no parseable OHLCV rows$|Independent price\/basis disagreement: )/;
+  const retryable = /^(GOOGLEFINANCE returned no parseable OHLCV rows$|Independent price\/basis disagreement: |Full-history refresh missing \d+ stored dates; explicit data repair required$)/;
   for (let attempt = 1; ; attempt++) {
     row.attempts = attempt;
     try {
@@ -28,6 +28,7 @@ async function refreshDaily(pipeline, row) {
     } catch (error) {
       // Each attempt refetches the entire range in a newly allocated sheet and independently verifies it.
       if (attempt === 3 || !retryable.test(error.message)) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1000 * 2 ** (attempt - 1)));
     }
   }
 }
@@ -58,6 +59,7 @@ export async function runScheduledStaleRefresh({root=ROOT,pipeline=runFetchPipel
     } catch (error) {
       row.status = 'failed';
       row.reason = safeReason(error);
+      if (Array.isArray(error.missingDates)) row.missing_dates = error.missingDates;
       row.error_date = error.barDate ?? row.reason.match(/\b\d{4}-\d{2}-\d{2}\b/)?.[0];
       report.totals.failed++;
     }
