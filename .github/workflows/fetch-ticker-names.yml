@@ -48,4 +48,5 @@ jobs:
           node scripts/fetch-ticker-names.mjs "${ARGS[@]}"
 
       - name: Commit ticker names
-        run: bash scripts/git-commit-push-data.sh "data: update ticker display names" data/ticker-names.json
+        run: |
+          bash scripts/git-commit-push-data.sh "data: update ticker display names" data/ticker-names.json
