@@ -29,7 +29,7 @@ export function StatusPage() {
       for (const e of index.entries) {
         const key = `${e.ticker}:${e.timeframe}`;
         try {
-          const q = await loadQuote(e.ticker, e.timeframe as Timeframe);
+          const q = await loadQuote(e.ticker, e.timeframe as Timeframe, { indexEntry: e });
           map[key] = validateFreshness(q, e.timeframe as Timeframe).status;
         } catch (err) {
           errors[key] = errorMessage(err);

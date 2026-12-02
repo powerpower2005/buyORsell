@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {runScheduledStaleRefresh,historyChanges,buildMarkdown,batchFailureAnnotation} from '../scheduled-stale-refresh.mjs';
+import {runScheduledStaleRefresh,historyChanges,buildMarkdown,batchFailureAnnotation,previousFailedBatch} from '../scheduled-stale-refresh.mjs';
+import {persistQuote,quoteHash} from '../validate-and-merge.mjs';
 import {batchHistoryOptions,committedHistory} from '../lib/history-refresh.mjs';
 import {compareIndependent} from '../lib/independent-prices.mjs';
 const bar=date=>({date,open:100,high:101,low:99,close:100,volume:123});
@@ -22,6 +23,45 @@ test('a missing daily file is attempted, quarantines excluded, failures visible 
   const {root,write}=fixture(t);write('data/index.json',{entries:[{ticker:'AAPL:NASDAQ',timeframe:'1d'},{ticker:'CRD:NTYSE',timeframe:'1d'},{ticker:'TSLA:NASDAQ',timeframe:'1mo'}]});
   const calls=[];const result=await runScheduledStaleRefresh({root,policy,pipeline:async args=>{calls.push(args.ticker);if(args.ticker==='AAPL:NASDAQ')throw Error('Independent price coverage incomplete');const q=quote(args.ticker,['2026-11-12']);for(const tf of ['1d','1w','1mo'])write(`data/TSLA-NASDAQ/${tf}.json`,q);return {quote:q};}});
   assert.deepEqual(calls,['AAPL:NASDAQ','TSLA:NASDAQ']);assert.equal(result.complete,false);assert.equal(result.totals.failed,1);assert.equal(result.totals.checked,1);assert.equal(result.totals.excluded,1);assert.equal(result.totals.restoredFiles,3);assert.match(buildMarkdown(result),/커밋하지 않습니다/);
+});
+
+test('a second pass queries only failed series and a bound complete failure report can be reused', async t => {
+  const {root,write}=fixture(t);
+  const tickers=['AAPL:NASDAQ','CRM:NYSE','TSLA:NASDAQ'];
+  write('data/index.json',{entries:tickers.map(ticker=>({ticker,timeframe:'1d'}))});
+  const calls=[];
+  const result=await runScheduledStaleRefresh({root,policy,retryFailed:true,pipeline:async ({ticker})=>{
+    calls.push(ticker);
+    if(ticker==='CRM:NYSE')throw Error('Independent price coverage incomplete');
+    const q=quote(ticker,['2026-11-12']);
+    for(const tf of ['1d','1w','1mo'])write(`data/${ticker.replace(':','-')}/${tf}.json`,q);
+    return {quote:q};
+  }});
+  assert.deepEqual(calls,[...tickers,'CRM:NYSE']);
+  assert.equal(result.totals.checked,2);
+  assert.equal(result.retried_series,1);
+  assert.equal(result.complete,false);
+  const sha='a'.repeat(40);
+  write('report.json',{...result,run_id:'123',source_sha:sha});
+  assert.equal(previousFailedBatch(path.join(root,'report.json'),'123',sha).retried_series,1);
+  assert.equal(previousFailedBatch(path.join(root,'report.json'),'124',sha),null);
+});
+
+test('equivalent verified data only updates the hash-bound index entry', t => {
+  const {root,write}=fixture(t);
+  const ticker='AAPL:NASDAQ',timeframe='1d',rel='data/AAPL-NASDAQ/1d.json';
+  const stored=JSON.parse(fs.readFileSync(new URL('../../data/AAPL-NASDAQ/1d.json',import.meta.url),'utf8'));
+  const status='data/.meta/AAPL-NASDAQ/1d.status.json';
+  write(rel,stored);
+  write(status,{status:'ready',ticker,timeframe,updatedAt:stored.fetchedAt});
+  const stamp='2026-12-03T04:00:00.000Z';
+  const verified={...stored,fetchedAt:stamp};
+  persistQuote({ticker,timeframe,rel,quote:verified,compact:true,root});
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,rel),'utf8')),stored);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root,status),'utf8')).updatedAt,stored.fetchedAt);
+  const entry=JSON.parse(fs.readFileSync(path.join(root,'data/index.json'),'utf8')).entries[0];
+  assert.equal(entry.fetchedAt,stamp);
+  assert.equal(entry.quoteSha256,quoteHash(stored));
 });
 test('empty and mismatched provider responses require a fresh, fully verified batch request', async t => {
   const {root,write}=fixture(t),ticker='NVDA:NASDAQ';

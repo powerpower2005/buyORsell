@@ -106,7 +106,7 @@ export function RecentSignalsTab({
     void (async () => {
       const results = await mapPool(dailyEntries, SCAN_CONCURRENCY, async (entry) => {
         try {
-          const quote = await loadQuote(entry.ticker, RECENT_SIGNAL_TIMEFRAME);
+          const quote = await loadQuote(entry.ticker, RECENT_SIGNAL_TIMEFRAME, { indexEntry: entry });
           if (cancelled) {
             return { ticker: entry.ticker, hits: [] as RecentStrategyHit[] };
           }

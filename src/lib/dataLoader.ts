@@ -1,5 +1,6 @@
 import type {
   IndexFile,
+  IndexEntry,
   QuoteFile,
   StatusFile,
   Timeframe,
@@ -59,20 +60,23 @@ async function fetchLocalJson<T>(
 export async function loadQuote(
   ticker: string,
   timeframe: Timeframe,
-  options?: { remote?: boolean },
+  options?: { remote?: boolean; indexEntry?: IndexEntry },
 ): Promise<QuoteFile> {
-  if (!options?.remote && import.meta.env.DEV) {
-    const localPath = `/data/${ticker.replace(/:/g, "-")}/${timeframe}.json`;
-    const local = await fetchLocalJson<QuoteFile>(localPath, "quote");
-    if (local) return local;
-  }
-
-  const remotePath = quoteDataPath(ticker, timeframe);
-  return fetchJsonStrict<QuoteFile>(
-    remotePath,
-    `quote ${ticker} ${timeframe}`,
-    options?.remote,
-  );
+  const entryPromise = options?.indexEntry ? Promise.resolve(options.indexEntry) :
+    loadIndex(options).then(index => index.entries.find(item => item.ticker === ticker && item.timeframe === timeframe))
+      .catch(() => undefined);
+  const remoteQuote = () => fetchJsonStrict<QuoteFile>(quoteDataPath(ticker, timeframe),
+    `quote ${ticker} ${timeframe}`, options?.remote);
+  const quotePromise = !options?.remote && import.meta.env.DEV
+    ? fetchLocalJson<QuoteFile>(`/data/${ticker.replace(/:/g, "-")}/${timeframe}.json`, "quote")
+        .then(local => local ?? remoteQuote())
+    : remoteQuote();
+  const [quote, entry] = await Promise.all([quotePromise, entryPromise]);
+  if (!entry?.quoteSha256 || entry.ticker !== quote.ticker || entry.timeframe !== quote.timeframe ||
+      !(Date.parse(entry.fetchedAt) > Date.parse(quote.fetchedAt)) || !globalThis.crypto?.subtle) return quote;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(quote)));
+  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  return hash === entry.quoteSha256 ? { ...quote, fetchedAt: entry.fetchedAt } : quote;
 }
 
 export async function loadStatus(

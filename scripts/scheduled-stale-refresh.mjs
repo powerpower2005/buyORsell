@@ -33,39 +33,64 @@ async function refreshDaily(pipeline, row) {
   }
 }
 
-export async function runScheduledStaleRefresh({root=ROOT,pipeline=runFetchPipeline,policy=integrityPolicy(root)}={}) {
+export async function runScheduledStaleRefresh({root=ROOT,pipeline=runFetchPipeline,policy=integrityPolicy(root),retryFailed=false}={}) {
   const index=read(path.join(root,'data/index.json'));
   if(!Array.isArray(index.entries)||!index.entries.length)throw new Error('Missing or empty data index');
   const tickers=[...new Set(index.entries.map(e=>e.ticker))].sort();
   const timeframes=read(path.join(root,'config/timeframes.json')).timeframes;
   const tfs=['1d',...Object.entries(timeframes).filter(([,c])=>c.enabled&&c.aggregateFrom==='1d').map(([tf])=>tf)];
-  const report={version:'2.0.4',mode:'full-history-batch',ranAt:new Date().toISOString(),source_tags:[],totals:{scanned:0,checked:0,failed:0,excluded:0,restoredFiles:0,historicalAdded:0,newBars:0,revisedBars:0},series:[]};
-  for(const ticker of tickers){
-    if(policy.quarantined[ticker]){report.totals.excluded++;report.series.push({ticker,status:'excluded',reason:policy.quarantined[ticker].reason});continue;}
-    report.totals.scanned++;
-    const slug=ticker.replaceAll(':','-'),file=path.join(root,'data',slug,'1d.json');
-    const row={ticker,status:'checking',missing_files_before:tfs.filter(tf=>!fs.existsSync(path.join(root,'data',slug,`${tf}.json`)))};
+  const report={version:'2.1.0',mode:'full-history-batch',ranAt:new Date().toISOString(),source_tags:[],totals:{scanned:0,checked:0,failed:0,excluded:0,restoredFiles:0,historicalAdded:0,newBars:0,revisedBars:0},series:[]};
+  const retry = [];
+  async function check(row, before) {
+    const slug=row.ticker.replaceAll(':','-');
+    const firstPassAttempts = row.first_pass_attempts;
     try {
-      const before=fs.existsSync(file)?read(file):null;
-      const result=await refreshDaily(pipeline,row);
-      const quote=result.quote;
+      const {quote}=await refreshDaily(pipeline,row);
       if(!quote?.ohlcv?.length)throw new Error('Missing verified daily result');
       const remaining=tfs.filter(tf=>!fs.existsSync(path.join(root,'data',slug,`${tf}.json`)));
       if(remaining.length)throw new Error('Missing regenerated files: '+remaining.join(', '));
       Object.assign(row,{status:'verified',before_count:before?.barCount??0,after_count:quote.barCount,lastBarDate:quote.lastBarDate,...historyChanges(before,quote),source_tags:quote.source_tags??[],integrity_verification:quote.integrity_verification??null});
-      report.totals.checked++;report.totals.restoredFiles+=row.missing_files_before.length;
-      report.totals.historicalAdded+=row.historical_added_dates.length;report.totals.newBars+=row.new_dates.length;report.totals.revisedBars+=row.revised_dates.length;
-      report.source_tags.push(...row.source_tags);
     } catch (error) {
       row.status = 'failed';
       row.reason = safeReason(error);
       if (Array.isArray(error.missingDates)) row.missing_dates = error.missingDates;
       row.error_date = error.barDate ?? row.reason.match(/\b\d{4}-\d{2}-\d{2}\b/)?.[0];
-      report.totals.failed++;
     }
-    report.series.push(row);
-    console.log(JSON.stringify({ticker,status:row.status,historicalAdded:row.historical_added_dates?.length,revised:row.revised_dates?.length,reason:row.reason}));
+    if (firstPassAttempts) row.attempts += firstPassAttempts;
+    console.log(JSON.stringify({ticker:row.ticker,status:row.status,historicalAdded:row.historical_added_dates?.length,revised:row.revised_dates?.length,reason:row.reason}));
   }
+  for(const ticker of tickers){
+    if(policy.quarantined[ticker]){report.totals.excluded++;report.series.push({ticker,status:'excluded',reason:policy.quarantined[ticker].reason});continue;}
+    const slug=ticker.replaceAll(':','-'),file=path.join(root,'data',slug,'1d.json');
+    const row={ticker,status:'checking',missing_files_before:tfs.filter(tf=>!fs.existsSync(path.join(root,'data',slug,`${tf}.json`)))};
+    let before;
+    try {
+      before=fs.existsSync(file)?read(file):null;
+    } catch (error) {
+      report.series.push({...row,status:'failed',reason:safeReason(error)});
+      continue;
+    }
+    await check(row,before);
+    if (retryFailed && row.status==='failed') retry.push({row,before});
+    report.series.push(row);
+  }
+  for (const {row,before} of retry) {
+    row.first_pass_attempts = row.attempts;
+    delete row.reason;
+    delete row.error_date;
+    delete row.missing_dates;
+    await check(row,before);
+  }
+  for (const row of report.series) {
+    if (row.status==='excluded') continue;
+    report.totals.scanned++;
+    if (row.status==='failed') { report.totals.failed++; continue; }
+    report.totals.checked++;report.totals.restoredFiles+=row.missing_files_before.length;
+    report.totals.historicalAdded+=row.historical_added_dates.length;report.totals.newBars+=row.new_dates.length;report.totals.revisedBars+=row.revised_dates.length;
+    report.source_tags.push(...row.source_tags);
+  }
+  report.failed_series_retry_complete=retryFailed;
+  report.retried_series=retry.length;
   report.source_tags=[...new Set(report.source_tags)];
   report.complete=report.totals.scanned>0&&report.totals.failed===0;
   return report;
@@ -96,8 +121,28 @@ export function buildMarkdown(report){
   const esc=v=>String(v??'').replaceAll('|','\\|');
   return ['# 전체 보관 이력 배치 검사','',`- 확인 시각(UTC): ${report.ranAt}`,`- 검사 ${report.totals.scanned}종목 / 통과 ${report.totals.checked} / 실패 ${report.totals.failed} / 격리 제외 ${report.totals.excluded}`,`- 과거 날짜 보충 ${report.totals.historicalAdded} / 신규 봉 ${report.totals.newBars} / 기존 봉 변경 ${report.totals.revisedBars} / 파일 복구 ${report.totals.restoredFiles}`,`- 출처: ${report.source_tags.map(t=>`[${t}]`).join(' ')}`,'',report.complete?'전체 검사 통과 후 최종 데이터 검증·커밋을 진행합니다.':'실패한 종목이 있어 이 배치의 데이터는 커밋하지 않습니다. 기존 원격 데이터를 유지합니다.','','| 종목 | 상태 | 과거 날짜 보충 | 신규 봉 | 변경 봉 | 복구 파일 | 사유 |','| --- | --- | ---: | ---: | ---: | --- | --- |',...report.series.map(r=>`| ${esc(r.ticker)} | ${r.status} | ${r.historical_added_dates?.length??0} | ${r.new_dates?.length??0} | ${r.revised_dates?.length??0} | ${esc(r.missing_files_before?.join(', '))} | ${esc(r.reason)} |`),'','과거 날짜 보충에는 보관 기간의 앞부분 확장도 포함합니다. 휴장일을 평일 달력으로 추정해 채우지 않습니다. 날짜별 결과는 JSON 보고서를 확인하세요.',''].join('\n');
 }
+export function previousFailedBatch(file, runId, sourceSha) {
+  if (!file || !/^\d+$/.test(runId ?? '') || !/^[a-f0-9]{40}$/.test(sourceSha ?? '')) return null;
+  try {
+    const previous=read(file);
+    if (previous.version!=='2.1.0' || previous.mode!=='full-history-batch' ||
+        previous.run_id!==runId || previous.source_sha!==sourceSha ||
+        previous.failed_series_retry_complete!==true || previous.complete!==false ||
+        !Number.isInteger(previous.totals?.failed) || previous.totals.failed<1 ||
+        !Number.isInteger(previous.retried_series) || previous.retried_series<previous.totals.failed ||
+        !Array.isArray(previous.series) || previous.series.filter(row=>row.status==='failed').length!==previous.totals.failed) return null;
+    return previous;
+  } catch {
+    return null;
+  }
+}
+
 async function main(){
-  const report=await runScheduledStaleRefresh(),out=path.join(ROOT,'artifacts');fs.mkdirSync(out,{recursive:true});
+  const previous=previousFailedBatch(process.env.FAILED_BATCH_REPORT,process.env.FAILED_BATCH_RUN,process.env.FAILED_BATCH_SHA);
+  const report=previous ? {...previous,failed_batch_run:previous.run_id} : await runScheduledStaleRefresh({retryFailed:true});
+  report.run_id=process.env.GITHUB_RUN_ID;
+  report.source_sha=process.env.GITHUB_SHA;
+  const out=path.join(ROOT,'artifacts');fs.mkdirSync(out,{recursive:true});
   fs.writeFileSync(path.join(out,'fetch-run-report.json'),JSON.stringify(report,null,2)+'\n');
   const md=buildMarkdown(report);fs.writeFileSync(path.join(out,'fetch-run-report.md'),md);
   if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md);

@@ -3,6 +3,21 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'data/**'
+      - 'config/analysis-versions.json'
+      - 'config/candle-patterns.json'
+      - 'config/data-policy.json'
+      - 'config/indicators.json'
+      - 'config/scoring.json'
+      - 'config/timeframes.json'
+      - 'index.html'
+      - '*config.*'
+      - 'tsconfig*.json'
+      - 'package*.json'
+      - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
 permissions:

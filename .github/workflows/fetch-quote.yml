@@ -7,6 +7,10 @@ on:
         description: "Run the scheduled full-history collection and validation"
         type: boolean
         required: true
+      failed_batch_run:
+        type: string
+      failed_batch_sha:
+        type: string
     secrets:
       GOOGLE_SHEET_ID:
         required: true
@@ -50,6 +54,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: read
 
 concurrency:
   group: fetch-quote-${{ inputs.audit_universe && 'audit' || inputs.verify_soxx_recovery && 'verification' || 'data' }}
@@ -293,12 +298,25 @@ jobs:
           console.log(md);
           NODE
 
+      - name: Retrieve the triggering run's audit report
+        if: inputs.failed_batch_run != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: fetch-run-report
+          run-id: ${{ inputs.failed_batch_run }}
+          github-token: ${{ github.token }}
+          path: .previous-quote-audit
+
       - name: Full-history batch audit and recovery
         id: cron_refresh
         if: github.event_name == 'schedule' || inputs.batch_refresh
         env:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          FAILED_BATCH_REPORT: .previous-quote-audit/fetch-run-report.json
+          FAILED_BATCH_RUN: ${{ inputs.failed_batch_run }}
+          FAILED_BATCH_SHA: ${{ inputs.failed_batch_sha }}
         run: node scripts/scheduled-stale-refresh.mjs
 
       - name: Upload fetch report
@@ -316,8 +334,8 @@ jobs:
         if: success() && (steps.parse.outputs.skip == 'false' || github.event_name == 'schedule' || inputs.batch_refresh)
         env:
           BATCH_REFRESH: ${{ inputs.batch_refresh }}
+          VALIDATE_NO_CHANGES: 'true'
         run: |
-          npm run validate-data
           if [ "${{ github.event_name }}" = "schedule" ] || [ "$BATCH_REFRESH" = "true" ]; then
             MSG="data: full-history batch audit [GoogleFinance:GOOGLEFINANCE] [Validation:query1.finance.yahoo.com] [Validation:fchart.stock.naver.com]"
               if node -e "process.exit(require('./artifacts/fetch-run-report.json').source_tags.includes('Nasdaq:api.nasdaq.com') ? 0 : 1)"; then

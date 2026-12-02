@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {readDailyQuotes,assertQuoteIntegrity,integrityPolicy,barsHash} from './lib/universe-integrity.mjs';
 import {aggregateWeekly,aggregateMonthly} from './lib/aggregate-ohlcv.mjs';
-import {windowBars} from './validate-and-merge.mjs';
+import {windowBars,quoteHash} from './validate-and-merge.mjs';
 export function checkUniverse(root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')) {
   const quotes=readDailyQuotes(root),policy=integrityPolicy(root),index=JSON.parse(fs.readFileSync(path.join(root,'data/index.json'),'utf8'));
   let count=0;
@@ -15,7 +15,12 @@ export function checkUniverse(root=path.resolve(path.dirname(fileURLToPath(impor
       assertQuoteIntegrity(stored,[],policy);
       if(stored.ticker!==q.ticker||stored.timeframe!==tf||barsHash(stored.ohlcv)!==barsHash(bars)) throw new Error(`Derived data mismatch: ${relative}`);
       const entries=index.entries.filter(e=>e.ticker===q.ticker&&e.timeframe===tf);
-      if(entries.length!==1||entries[0].path!==relative||entries[0].barCount!==stored.barCount||entries[0].lastBarDate!==stored.lastBarDate||entries[0].fetchedAt!==stored.fetchedAt) throw new Error(`Index mismatch: ${relative}`);
+      const entry=entries[0];
+      if(entries.length!==1||entry.path!==relative||entry.barCount!==stored.barCount||entry.lastBarDate!==stored.lastBarDate) throw new Error(`Index mismatch: ${relative}`);
+      const verified = entry.quoteSha256
+        ? entry.quoteSha256===quoteHash(stored) && Date.parse(entry.fetchedAt)>=Date.parse(stored.fetchedAt)
+        : entry.fetchedAt===stored.fetchedAt;
+      if (!verified) throw new Error(`Index verification does not match quote: ${relative}`);
       count++;
     }
   }

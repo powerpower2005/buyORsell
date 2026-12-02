@@ -164,7 +164,7 @@ export function BrowsePage() {
       setLoading(true);
       setLoadError(null);
       try {
-        const q = await loadQuote(selected.ticker, selected.timeframe as Timeframe);
+        const q = await loadQuote(selected.ticker, selected.timeframe as Timeframe, { indexEntry: selected });
         if (!cancelled) setQuote(q);
       } catch (e) {
         if (!cancelled) {

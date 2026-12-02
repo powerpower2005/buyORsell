@@ -24,6 +24,9 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
 git add -- "${PATHS[@]}"
 if git diff --staged --quiet; then
+  if [ "${VALIDATE_NO_CHANGES:-false}" = "true" ]; then
+    node "$ROOT/scripts/validate-data.mjs"
+  fi
   echo "No changes to commit"
   exit 0
 fi

@@ -42,6 +42,7 @@ export interface IndexFile {
 }
 
 export interface IndexEntry {
+  quoteSha256?: string;
   ticker: string;
   timeframe: Timeframe;
   path: string;

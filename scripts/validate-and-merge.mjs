@@ -2,6 +2,8 @@
 
 import fs from "fs";
 import path from "path";
+import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "url";
 import { fetchQuote, tickerToSlug } from "./fetch-quote.mjs";
 import {
@@ -19,12 +21,12 @@ import { assertStoredQuote, assertCollectible } from './lib/universe-integrity.m
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-function loadJson(rel) {
-  return JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+function loadJson(rel, root = ROOT) {
+  return JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
 }
 
-function writeJson(rel, data) {
-  const full = path.join(ROOT, rel);
+function writeJson(rel, data, root = ROOT) {
+  const full = path.join(root, rel);
   fs.mkdirSync(path.dirname(full), { recursive: true });
   fs.writeFileSync(full, JSON.stringify(data, null, 2) + "\n");
 }
@@ -137,18 +139,18 @@ function statusPath(ticker, timeframe) {
   return `data/.meta/${tickerToSlug(ticker)}/${timeframe}.status.json`;
 }
 
-function updateIndex(entry) {
+function updateIndex(entry, root = ROOT) {
   const indexPath = "data/index.json";
   let index = { schemaVersion: 1, updatedAt: new Date().toISOString(), entries: [] };
-  if (fs.existsSync(path.join(ROOT, indexPath))) {
-    index = loadJson(indexPath);
+  if (fs.existsSync(path.join(root, indexPath))) {
+    index = loadJson(indexPath, root);
   }
   index.entries = index.entries.filter(
     (e) => !(e.ticker === entry.ticker && e.timeframe === entry.timeframe),
   );
   index.entries.push(entry);
   index.updatedAt = new Date().toISOString();
-  writeJson(indexPath, index);
+  writeJson(indexPath, index, root);
 }
 
 function timeframeConfig(timeframe) {
@@ -269,15 +271,29 @@ export async function backfillPastBars({
   return { ohlcv: current, rounds, addedBars, stoppedReason };
 }
 
-function persistQuote({ ticker, timeframe, rel, quote }) {
+export const quoteHash = quote => createHash('sha256').update(JSON.stringify(quote)).digest('hex');
+
+function comparableQuote({ fetchedAt, integrity_verification, ...quote }) {
+  if (integrity_verification == null) return {...quote, integrity_verification};
+  const { checked, verified_at, ...evidence } = integrity_verification;
+  return {...quote, integrity_verification: evidence};
+}
+
+export function persistQuote({ ticker, timeframe, rel, quote, compact = false, root = ROOT }) {
   assertStoredQuote(quote);
-  writeJson(rel, quote);
-  writeJson(statusPath(ticker, timeframe), {
-    status: "ready",
-    updatedAt: new Date().toISOString(),
-    ticker,
-    timeframe,
-  });
+  const stored = compact && fs.existsSync(path.join(root, rel)) ? loadJson(rel, root) : null;
+  const same = stored && isDeepStrictEqual(comparableQuote(stored), comparableQuote(quote));
+  const stateFile = statusPath(ticker, timeframe);
+  const state = same && fs.existsSync(path.join(root, stateFile)) ? loadJson(stateFile, root) : null;
+  if (!same) writeJson(rel, quote, root);
+  if (!same || state?.status !== "ready" || state.ticker !== ticker || state.timeframe !== timeframe) {
+    writeJson(stateFile, {
+      status: "ready",
+      updatedAt: new Date().toISOString(),
+      ticker,
+      timeframe,
+    }, root);
+  }
   updateIndex({
     ticker,
     timeframe,
@@ -285,14 +301,15 @@ function persistQuote({ ticker, timeframe, rel, quote }) {
     fetchedAt: quote.fetchedAt,
     lastBarDate: quote.lastBarDate,
     barCount: quote.barCount,
-  });
+    ...(same && {quoteSha256: quoteHash(stored)}),
+  }, root);
 }
 
 /**
  * Derive enabled aggregate timeframes (e.g. 1w from 1d) and persist them.
  * @returns {{ timeframe: string, barCount: number }[]}
  */
-export function persistAggregatesFromDaily(dailyQuote) {
+export function persistAggregatesFromDaily(dailyQuote, {compact = false} = {}) {
   if (!dailyQuote?.ohlcv?.length || dailyQuote.timeframe !== "1d") return [];
 
   const timeframes = loadJson("config/timeframes.json").timeframes;
@@ -324,6 +341,7 @@ export function persistAggregatesFromDaily(dailyQuote) {
       timeframe: tf,
       rel,
       quote,
+      compact,
     });
     console.log(
       `[aggregate] ${dailyQuote.ticker} ${tf}: ${quote.barCount} bars → ${rel}`,
@@ -334,9 +352,9 @@ export function persistAggregatesFromDaily(dailyQuote) {
   return derived;
 }
 
-function withDailyAggregates(timeframe, result) {
+function withDailyAggregates(timeframe, result, compact = false) {
   if (timeframe === "1d" && result?.quote?.ohlcv?.length) {
-    result.derived = persistAggregatesFromDaily(result.quote);
+    result.derived = persistAggregatesFromDaily(result.quote, {compact});
   }
   return result;
 }
@@ -389,15 +407,20 @@ export async function runFetchPipeline({ ticker, timeframe, force = false, fullH
     existing = JSON.parse(fs.readFileSync(full, "utf8"));
     if (!force) {
       assertStoredQuote(existing);
-      const v = validateFreshness(existing, policy, timeframe);
+      const indexFile = "data/index.json";
+      const entry = fs.existsSync(path.join(ROOT, indexFile)) ?
+        loadJson(indexFile).entries.find(e => e.ticker === ticker && e.timeframe === timeframe) : undefined;
+      const verified = entry?.quoteSha256 === quoteHash(existing) && Date.parse(entry.fetchedAt) > Date.parse(existing.fetchedAt)
+        ? {...existing, fetchedAt: entry.fetchedAt} : existing;
+      const v = validateFreshness(verified, policy, timeframe);
       if (v.status === "fresh") {
         const cleaned = sanitizeBars(existing.ohlcv, timeframe);
         const wasCleaned = cleaned.length !== existing.ohlcv.length;
-        let quote = existing;
+        let quote = verified;
         if (wasCleaned) {
           assertBarsMatchTimeframe(cleaned, timeframe, `stored ${ticker} ${timeframe}`);
           quote = {
-            ...existing,
+            ...verified,
             ohlcv: cleaned,
             barCount: cleaned.length,
             lastBarDate: cleaned.at(-1).date,
@@ -467,7 +490,7 @@ export async function runFetchPipeline({ ticker, timeframe, force = false, fullH
     }
   }
 
-  writeJson(statusPath(ticker, timeframe), {
+  if (!fullHistory) writeJson(statusPath(ticker, timeframe), {
     status: "running",
     startedAt: new Date().toISOString(),
     ticker,
@@ -517,8 +540,7 @@ export async function runFetchPipeline({ ticker, timeframe, force = false, fullH
     assertBarsMatchTimeframe(ohlcv, timeframe, `backfill ${ticker} ${timeframe}`);
   }
 
-  // Successful fetch always stamps fetchedAt so freshness reflects verification time,
-  // even when GOOGLEFINANCE returns identical bars.
+  // The batch can store this new verification time in the index when the quote is equivalent.
   const merged = {
     ...(existing || {}),
     ...incoming,
@@ -528,7 +550,7 @@ export async function runFetchPipeline({ ticker, timeframe, force = false, fullH
     fetchedAt: incoming.fetchedAt,
   };
 
-  persistQuote({ ticker, timeframe, rel, quote: merged });
+  persistQuote({ ticker, timeframe, rel, quote: merged, compact: fullHistory });
 
   return withDailyAggregates(timeframe, {
     action: "committed",
@@ -539,7 +561,7 @@ export async function runFetchPipeline({ ticker, timeframe, force = false, fullH
       addedBars: filled.addedBars,
       stoppedReason: filled.stoppedReason,
     },
-  });
+  }, fullHistory);
 }
 
 async function main() {
