@@ -43,6 +43,7 @@ function main() {
   persistAggregatesFromDaily(quote);
   const index=read('data/index.json');
   const entry=index.entries.find(e=>e.ticker===quote.ticker&&e.timeframe==='1d');
+  delete entry.quoteSha256;
   Object.assign(entry,{barCount:quote.barCount,lastBarDate:quote.lastBarDate,fetchedAt:quote.fetchedAt});write('data/index.json',index);
   audit.derived=Object.entries(oldAggregates).map(([tf,old])=>{const next=read(`data/SOXX-NASDAQ/${tf}.json`);return {timeframe:tf,before_count:old.barCount,after_count:next.barCount,before_sha256:digest(old.ohlcv),after_sha256:digest(next.ohlcv),changed_bars:next.ohlcv.filter(b=>!old.ohlcv.some(o=>equal(b,o))).length};});
   write('data-repairs/2026-11-16.json',audit);

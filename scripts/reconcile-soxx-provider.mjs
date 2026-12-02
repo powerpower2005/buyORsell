@@ -49,6 +49,7 @@ function main() {
   write('data/SOXX-NASDAQ/1d.json',quote);
   persistAggregatesFromDaily(quote);
   const index=read('data/index.json'),entry=index.entries.find(e=>e.ticker==='SOXX:NASDAQ'&&e.timeframe==='1d');
+  delete entry.quoteSha256;
   Object.assign(entry,{fetchedAt:quote.fetchedAt,barCount:quote.barCount,lastBarDate:quote.lastBarDate});write('data/index.json',index);
   audit.derived=['1w','1mo'].map(tf=>{
     const old=JSON.parse(execFileSync('git',['show',`8e19ef6f682218312637b911259f0a0aa30f2966:data/SOXX-NASDAQ/${tf}.json`],{encoding:'utf8'}));

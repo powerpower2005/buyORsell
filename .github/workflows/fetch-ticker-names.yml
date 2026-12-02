@@ -10,6 +10,7 @@ on:
         default: false
       ticker:
         description: "Optional single ticker (e.g. 000660:KRX). Empty = all index tickers"
+        type: string
         required: false
         default: ""
 
@@ -29,6 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+          cache: npm
 
       - run: npm ci
 
@@ -37,12 +39,9 @@ jobs:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           FORCE: ${{ inputs.force && 'true' || 'false' }}
+          TICKER: ${{ inputs.ticker }}
         run: |
           ARGS=()
-          if [ "${{ inputs.force }}" = "true" ]; then
-            ARGS+=(--force)
-          fi
-          TICKER="${{ inputs.ticker }}"
           if [ -n "$TICKER" ]; then
             ARGS+=(--ticker "$TICKER")
           fi

@@ -43,7 +43,13 @@ async function main(){
   for(const quote of planned)assertQuoteIntegrity(quote,planned,policy);
   for(const entry of audit.quarantined){const slug=entry.ticker.replaceAll(':','-');for(const tf of ['1d','1w','1mo']){const source=path.join(ROOT,'data',slug,tf+'.json'),destination=path.join(ROOT,'data-quarantine',slug,tf+'.json');fs.mkdirSync(path.dirname(destination),{recursive:true});fs.renameSync(source,destination);}}
   const index=read('data/index.json');index.entries=index.entries.filter(e=>!policy.quarantined[e.ticker]);
-  for(const quote of planned){const relative=`data/${quote.ticker.replaceAll(':','-')}/1d.json`;write(relative,quote);const entry=index.entries.find(e=>e.ticker===quote.ticker&&e.timeframe==='1d');Object.assign(entry,{fetchedAt:quote.fetchedAt,lastBarDate:quote.lastBarDate,barCount:quote.barCount});}
+  for(const quote of planned){
+    const relative=`data/${quote.ticker.replaceAll(':','-')}/1d.json`;
+    write(relative,quote);
+    const entry=index.entries.find(e=>e.ticker===quote.ticker&&e.timeframe==='1d');
+    delete entry.quoteSha256;
+    Object.assign(entry,{fetchedAt:quote.fetchedAt,lastBarDate:quote.lastBarDate,barCount:quote.barCount});
+  }
   index.updatedAt=audit.repaired_at;write('data/index.json',index);
   for(const quote of planned)persistAggregatesFromDaily(quote);
   write('data-repairs/2026-11-16-universe.json',audit);

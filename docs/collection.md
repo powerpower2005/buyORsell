@@ -88,7 +88,11 @@ Actions **Fetch Quote**의 `verify_soxx_recovery=true`, ticker=`SOXX:NASDAQ`는 
 
 2026-12-03 배치 검사 2.1.0은 먼저 모든 활성 종목의 전체 보관 기간을 검사한 뒤 같은 실행 안에서 실패 종목만 재검사합니다. 첫 검사에서 통과한 종목의 결과는 그대로 이어받고, 재검사 후에도 실패가 남으면 배치 전체의 게시를 보류합니다. 저장 1.0.0은 가격·거래량·출처 등 내용이 같은 시세 JSON과 상태 파일을 보존합니다. 확인 시각만 바뀌면 `data/index.json`에 새 시각과 시세 내용의 SHA-256을 저장합니다. 화면과 Stocker 차트는 시세 내용이 일치하는 경우에만 새 시각을 적용합니다. 모의 실행에서 세 종목 중 실패한 한 종목만 다시 조회했고, 실제 보관 시세 표본의 변경 없는 파일 보존과 전체 종목 검증을 확인했습니다. [배치 테스트](../scripts/tests/daily-batch.test.mjs) · [버전 설정](../config/collection-versions.json)
 
+저장 1.0.1은 검토를 거친 수동 일봉 정정이 시세 파일을 바꿀 때 인덱스에서 이전 파일의 해시를 지웁니다. 다음 전체 검사에서 변경된 시세에 새 검증 시각을 연결합니다. [저장 버전](../config/collection-versions.json)
+
 GitHub Pages는 원본 시세 `data/`와 웹 소스, 빌드 설정 등 배포 입력 경로에 변경이 포함된 푸시에서 자동으로 빌드됩니다. 수집 스크립트와 문서만 바뀐 푸시에서는 수동 배포를 사용할 수 있습니다. [Pages 워크플로](../.github/workflows/deploy-pages.yml)
+
+수동 **Fetch Ticker Names**는 문자열 종목 코드를 받고, 기존 종목명이 유지되면 `data/ticker-names.json`을 보존합니다. `force=true`일 때는 저장된 이름도 공급사에서 다시 확인합니다. [종목명 워크플로](../.github/workflows/fetch-ticker-names.yml)
 
 수동으로 같은 배치를 실행하려면 Fetch Quote에서 ticker=`ALL`, `batch_refresh=true`를 선택합니다. `audit_universe` 및 `verify_soxx_recovery`는 false로 둡니다. 기존 읽기 전용 감사와 구분되는 실제 수집·복구·커밋 경로입니다. 보고서는 `fetch-run-report` artifact와 Actions Summary에 기록됩니다.
 

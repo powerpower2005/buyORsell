@@ -88,26 +88,30 @@ async function main() {
     try {
       const { symbol, name } = await fetchTickerDisplayName(ROOT, cfg, ticker);
       // Keep index ticker string as canonical key (e.g. 000660:KRX).
-      store.names[ticker] = name;
-      if (key !== ticker && store.names[key]) delete store.names[key];
+      if (store.names[ticker] !== name || (key !== ticker && Object.hasOwn(store.names, key))) {
+        store.names[ticker] = name;
+        if (key !== ticker) delete store.names[key];
+        updated += 1;
+      } else {
+        skipped += 1;
+      }
       console.log(`ok ${ticker} ← ${symbol} → ${name}`);
-      updated += 1;
     } catch (e) {
       console.error(`fail ${ticker}: ${e.message || e}`);
       failed += 1;
     }
   }
 
-  store.schemaVersion = 1;
-  store.updatedAt = new Date().toISOString();
-  // Stable key order
-  const ordered = {};
-  for (const k of Object.keys(store.names).sort()) {
-    ordered[k] = store.names[k];
+  if (updated) {
+    store.schemaVersion = 1;
+    store.updatedAt = new Date().toISOString();
+    const ordered = {};
+    for (const k of Object.keys(store.names).sort()) {
+      ordered[k] = store.names[k];
+    }
+    store.names = ordered;
+    fs.writeFileSync(OUT_PATH, `${JSON.stringify(store, null, 2)}\n`, "utf8");
   }
-  store.names = ordered;
-
-  fs.writeFileSync(OUT_PATH, `${JSON.stringify(store, null, 2)}\n`, "utf8");
   console.log(
     JSON.stringify({ out: "data/ticker-names.json", updated, skipped, failed }, null, 2),
   );

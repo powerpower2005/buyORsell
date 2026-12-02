@@ -42,9 +42,9 @@
       "change": "Reuse the original scheduled run's final failed-series report when the run ID and source commit match. Run the full collection after interruption, an unusable report, or a publication failure."
     },
     "batch_storage": {
-      "version": "1.0.0",
-      "previous": null,
-      "change": "Preserve unchanged quote and status files while advancing the content-bound verification timestamp in the index."
+      "version": "1.0.1",
+      "previous": "1.0.0",
+      "change": "Preserve unchanged quote and status files while advancing the content-bound index timestamp. Reviewed history repair clears the old hash when it rewrites a quote."
     }
   }
 }
