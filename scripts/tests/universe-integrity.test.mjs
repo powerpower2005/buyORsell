@@ -102,16 +102,23 @@ test('retain the verified NDX session only with matching neighboring bars', () =
   assert.deepEqual(applyReviewedCorrections([previous,session,next],stored.resolvedSymbol).applied,[]);
   assert.throws(() => applyReviewedCorrections([{...previous,open:previous.open+1},next],stored.resolvedSymbol), /anchors/);
 });
-test('each reviewed early-close bar requires its original neighboring observations', () => {
+test('each early-close bar accepts only the reviewed observations and neighboring bars', () => {
   const additions = integrityPolicy().providerAdditions.filter(rule => rule.id.endsWith('2026-11-27-early-close'));
   assert.deepEqual(additions.map(rule => rule.symbol), [
     'NASDAQ:AAPL', 'NYSE:BE', 'NYSE:CRM', 'NASDAQ:INTC', 'NASDAQ:LITE', 'NASDAQ:TSLA', 'NYSE:VRT',
   ]);
-  for (const {symbol, id, bar: session, anchors: [previous, next]} of additions) {
+  for (const {symbol, id, bar: session, anchors: [previous, next], reviewedAnchors, reviewedObservations} of additions) {
     const expected = [previous, session, next];
     assert.deepEqual(applyReviewedCorrections([previous, next], symbol), {bars: expected, applied: [id]});
     assert.deepEqual(applyReviewedCorrections(expected, symbol), {bars: expected, applied: []});
     assert.throws(() => applyReviewedCorrections([previous, {...next, volume: next.volume + 1}], symbol), /requires unchanged full-history anchors/);
+    for(const observation of reviewedObservations??[]) {
+      assert.deepEqual(applyReviewedCorrections([previous, observation, next], symbol), {bars: expected, applied: [id]});
+      assert.throws(() => applyReviewedCorrections([previous, {...observation, volume: observation.volume + 10}, next], symbol), /Reviewed addition changed/);
+    }
+    for(const anchor of reviewedAnchors??[]) {
+      assert.deepEqual(applyReviewedCorrections([previous, anchor], symbol), {bars: [previous, session, anchor], applied: [id]});
+    }
   }
 });
 test('independent checks reject hidden basis changes and missing trading sessions, excluding documented suspensions',()=>{

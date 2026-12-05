@@ -28,17 +28,21 @@ export function parseNaver(xml,symbol) {
   if(!bars.length)throw new Error('Independent domestic prices unavailable');
   return bars;
 }
-export function compareIndependent(ticker,bars,reference,policy=integrityPolicy()) {
+export function compareIndependent(ticker,bars,reference,policy=integrityPolicy(),domesticFallbackDates=[]) {
   const ref=new Map(reference.map(b=>[b.date,b]));
   const result={checked:0,unavailable:[],reviewed_disagreements:[],source_tags:['Validation:query1.finance.yahoo.com']};
   for(const b of bars) {
     const other=ref.get(b.date);
     // Never use malformed independent prices to rewrite a valid primary observation.
     if(!usableReference(other,b)){result.unavailable.push(b.date);continue;}
-    const mismatch=['open','high','low','close'].some(k=>Math.abs(b[k]-other[k])>Math.max(.025,Math.abs(other[k])*policy.independentPriceTolerance));
+    const mismatch=['close','open','high','low'].find(k=>Math.abs(b[k]-other[k])>Math.max(.025,Math.abs(other[k])*policy.independentPriceTolerance));
     if(mismatch){
       const reviewed=policy.independentExceptions.some(e=>e.ticker===ticker&&e.primary===priceKey(b)&&e.independent===priceKey(other));
-      if(!reviewed) throw new Error(`Independent price/basis disagreement: ${ticker} ${b.date}`);
+      if(!reviewed) {
+        const source=domesticFallbackDates.includes(b.date)?'naver':'yahoo';
+        const error=new Error(`Independent price/basis disagreement: ${ticker} ${b.date} (${mismatch}: GOOGLEFINANCE ${b[mismatch]}, ${source} ${other[mismatch]})`);
+        throw Object.assign(error,{barDate:b.date,details:['price',mismatch,b[mismatch],other[mismatch],source]});
+      }
       result.reviewed_disagreements.push(b.date);
     } else result.checked++;
   }
@@ -69,7 +73,7 @@ export async function verifyIndependent(ticker,bars,{fetchImpl=fetch,policy=inte
     const domestic=new Map(parseNaver(await domesticResponse.text(),domesticSymbol).map(b=>[b.date,b]));
     for(const b of missing){const other=domestic.get(b.date);if(usableReference(other,b)){byDate.set(b.date,other);fallback.push(b.date);}}
   }
-  const result=compareIndependent(ticker,bars,[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),policy);
+  const result=compareIndependent(ticker,bars,[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),policy,fallback);
   if(fallback.length){result.source_tags.push('Validation:fchart.stock.naver.com');result.domestic_fallback_dates=fallback;}
   return {...result,verified_at:new Date().toISOString()};
 }

@@ -94,6 +94,8 @@ GitHub Pages는 원본 시세 `data/`와 웹 소스, 빌드 설정 등 배포 �
 
 수동 **Fetch Ticker Names**는 문자열 종목 코드를 받고, 기존 종목명이 유지되면 `data/ticker-names.json`을 보존합니다. `force=true`일 때는 저장된 이름도 공급사에서 다시 확인합니다. [종목명 워크플로](../.github/workflows/fetch-ticker-names.yml)
 
+2026-12-05 배치 검사 2.2.0은 실패 종목·기준일과 조회 횟수, 가격 비교의 필드·공급자·값 또는 불일치한 기준봉 날짜를 `Quote collection failure v3` 주석에 기록합니다. 배치 복구 1.2.0은 예약 보고서에 재조회 가능한 공급자 오류가 남아 있으면 새 격리 요청으로 전체 배치를 다시 확인합니다. 검토된 가격과 대조되지 않는 시세는 게시하지 않습니다. `audit_universe` 수동 실행에서 `audit_tickers`와 `audit_batch_range`로 문제가 난 종목을 현재 배치 구간에 맞춰 읽기 전용으로 조사할 수 있습니다. [읽기 전용 공급자 감사](../scripts/audit-provider-history.mjs)
+
 수동으로 같은 배치를 실행하려면 Fetch Quote에서 ticker=`ALL`, `batch_refresh=true`를 선택합니다. `audit_universe` 및 `verify_soxx_recovery`는 false로 둡니다. 기존 읽기 전용 감사와 구분되는 실제 수집·복구·커밋 경로입니다. 보고서는 `fetch-run-report` artifact와 Actions Summary에 기록됩니다.
 
 ### 예약 수집 실패 복구

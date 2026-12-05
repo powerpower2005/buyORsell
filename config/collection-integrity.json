@@ -1,5 +1,5 @@
 {
-  "version": "1.1.7",
+  "version": "1.1.8",
   "quarantined": {
     "CRD:NTYSE": {
       "reason": "Invalid exchange and all 484 OHLCV rows copied from 000660:KRX; retain existing exclusion, do not infer replacement."
@@ -674,9 +674,20 @@
       "sources": [
         "https://github.com/powerpower2005/buyORsell/actions/runs/46567525491/artifacts/15448187980",
         "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=1795564800&period2=1796083200&interval=1d&events=splits",
-        "https://api.nasdaq.com/api/quote/AAPL/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10"
+        "https://api.nasdaq.com/api/quote/AAPL/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/47478687704"
       ],
-      "independent_fetched_at": "2026-12-01"
+      "independent_fetched_at": "2026-12-01",
+      "reviewedAnchors": [
+        {
+          "date": "2026-11-30",
+          "open": 359.05,
+          "high": 359.44,
+          "low": 352.11,
+          "close": 354,
+          "volume": 62214861
+        }
+      ]
     },
     {
       "id": "be-nyse-2026-11-27-early-close",
@@ -714,9 +725,20 @@
       "sources": [
         "https://github.com/powerpower2005/buyORsell/actions/runs/46567525491/artifacts/15448187980",
         "https://query1.finance.yahoo.com/v8/finance/chart/BE?period1=1795564800&period2=1796083200&interval=1d&events=splits",
-        "https://api.nasdaq.com/api/quote/BE/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10"
+        "https://api.nasdaq.com/api/quote/BE/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/47478687704"
       ],
-      "independent_fetched_at": "2026-12-01"
+      "independent_fetched_at": "2026-12-01",
+      "reviewedObservations": [
+        {
+          "date": "2026-11-27",
+          "open": 161.35,
+          "high": 163.15,
+          "low": 153.11,
+          "close": 163.1,
+          "volume": 10086061
+        }
+      ]
     },
     {
       "id": "crm-nyse-2026-11-27-early-close",
@@ -752,9 +774,30 @@
         "https://github.com/powerpower2005/buyORsell/actions/runs/46567525491/artifacts/15448187980",
         "https://github.com/powerpower2005/buyORsell/blob/a0cfbc432d49b030ed62d86dd7dc11cbc4272d10/data/CRM-NYSE/1d.json",
         "https://query1.finance.yahoo.com/v8/finance/chart/CRM?period1=1795564800&period2=1796083200&interval=1d&events=splits",
-        "https://api.nasdaq.com/api/quote/CRM/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10"
+        "https://api.nasdaq.com/api/quote/CRM/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/47478687704"
       ],
-      "independent_fetched_at": "2026-12-01"
+      "independent_fetched_at": "2026-12-01",
+      "reviewedObservations": [
+        {
+          "date": "2026-11-27",
+          "open": 197.53,
+          "high": 200.39,
+          "low": 196.65,
+          "close": 198.21,
+          "volume": 2515267
+        }
+      ],
+      "reviewedAnchors": [
+        {
+          "date": "2026-11-30",
+          "open": 196.08,
+          "high": 197.9,
+          "low": 193.54,
+          "close": 193.56,
+          "volume": 11698987
+        }
+      ]
     },
     {
       "id": "intc-nasdaq-2026-11-27-early-close",
@@ -790,9 +833,30 @@
         "https://github.com/powerpower2005/buyORsell/actions/runs/46567525491/artifacts/15448187980",
         "https://github.com/powerpower2005/buyORsell/blob/a0cfbc432d49b030ed62d86dd7dc11cbc4272d10/data/INTC-NASDAQ/1d.json",
         "https://query1.finance.yahoo.com/v8/finance/chart/INTC?period1=1795564800&period2=1796083200&interval=1d&events=splits",
-        "https://api.nasdaq.com/api/quote/INTC/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10"
+        "https://api.nasdaq.com/api/quote/INTC/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/47478687704"
       ],
-      "independent_fetched_at": "2026-12-01"
+      "independent_fetched_at": "2026-12-01",
+      "reviewedObservations": [
+        {
+          "date": "2026-11-27",
+          "open": 56.55,
+          "high": 58.38,
+          "low": 54.55,
+          "close": 57.84,
+          "volume": 76574098
+        }
+      ],
+      "reviewedAnchors": [
+        {
+          "date": "2026-11-30",
+          "open": 58.1,
+          "high": 59.57,
+          "low": 57.52,
+          "close": 59.2,
+          "volume": 126190758
+        }
+      ]
     },
     {
       "id": "lite-nasdaq-2026-11-27-early-close",
@@ -828,9 +892,30 @@
         "https://github.com/powerpower2005/buyORsell/actions/runs/46567525491/artifacts/15448187980",
         "https://github.com/powerpower2005/buyORsell/blob/a0cfbc432d49b030ed62d86dd7dc11cbc4272d10/data/LITE-NASDAQ/1d.json",
         "https://query1.finance.yahoo.com/v8/finance/chart/LITE?period1=1795564800&period2=1796083200&interval=1d&events=splits",
-        "https://api.nasdaq.com/api/quote/LITE/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10"
+        "https://api.nasdaq.com/api/quote/LITE/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/47478687704"
       ],
-      "independent_fetched_at": "2026-12-01"
+      "independent_fetched_at": "2026-12-01",
+      "reviewedObservations": [
+        {
+          "date": "2026-11-27",
+          "open": 515.8,
+          "high": 516.25,
+          "low": 486.01,
+          "close": 515.64,
+          "volume": 2582535
+        }
+      ],
+      "reviewedAnchors": [
+        {
+          "date": "2026-11-30",
+          "open": 534,
+          "high": 555.55,
+          "low": 530.18,
+          "close": 550.74,
+          "volume": 5694655
+        }
+      ]
     },
     {
       "id": "tsla-nasdaq-2026-11-27-early-close",
@@ -868,9 +953,30 @@
       "sources": [
         "https://github.com/powerpower2005/buyORsell/actions/runs/46567525491/artifacts/15448187980",
         "https://query1.finance.yahoo.com/v8/finance/chart/TSLA?period1=1795564800&period2=1796083200&interval=1d&events=splits",
-        "https://api.nasdaq.com/api/quote/TSLA/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10"
+        "https://api.nasdaq.com/api/quote/TSLA/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/47478687704"
       ],
-      "independent_fetched_at": "2026-12-01"
+      "independent_fetched_at": "2026-12-01",
+      "reviewedObservations": [
+        {
+          "date": "2026-11-27",
+          "open": 391.34,
+          "high": 401.18,
+          "low": 384.66,
+          "close": 400.45,
+          "volume": 26634592
+        }
+      ],
+      "reviewedAnchors": [
+        {
+          "date": "2026-11-30",
+          "open": 415.02,
+          "high": 417,
+          "low": 404.11,
+          "close": 413.73,
+          "volume": 46547311
+        }
+      ]
     },
     {
       "id": "vrt-nyse-2026-11-27-early-close",
@@ -906,9 +1012,20 @@
         "https://github.com/powerpower2005/buyORsell/actions/runs/46567525491/artifacts/15448187980",
         "https://github.com/powerpower2005/buyORsell/blob/a0cfbc432d49b030ed62d86dd7dc11cbc4272d10/data/VRT-NYSE/1d.json",
         "https://query1.finance.yahoo.com/v8/finance/chart/VRT?period1=1795564800&period2=1796083200&interval=1d&events=splits",
-        "https://api.nasdaq.com/api/quote/VRT/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10"
+        "https://api.nasdaq.com/api/quote/VRT/historical?assetclass=stocks&fromdate=2026-11-25&todate=2026-11-30&limit=10",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/47478687704"
       ],
-      "independent_fetched_at": "2026-12-01"
+      "independent_fetched_at": "2026-12-01",
+      "reviewedObservations": [
+        {
+          "date": "2026-11-27",
+          "open": 180.96,
+          "high": 181.56,
+          "low": 173.9,
+          "close": 178.71,
+          "volume": 3609114
+        }
+      ]
     },
     {
       "id": "ndx-indexnasdaq-2025-09-25-retain-verified-session",

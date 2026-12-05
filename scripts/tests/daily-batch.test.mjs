@@ -45,6 +45,9 @@ test('a second pass queries only failed series and a bound complete failure repo
   write('report.json',{...result,run_id:'123',source_sha:sha});
   assert.equal(previousFailedBatch(path.join(root,'report.json'),'123',sha).retried_series,1);
   assert.equal(previousFailedBatch(path.join(root,'report.json'),'124',sha),null);
+  result.series.find(row=>row.status==='failed').reason='Independent price/basis disagreement: CRM:NYSE 2026-11-27';
+  write('report.json',{...result,run_id:'123',source_sha:sha});
+  assert.equal(previousFailedBatch(path.join(root,'report.json'),'123',sha),null);
 });
 
 test('equivalent verified data only updates the hash-bound index entry', t => {
@@ -118,13 +121,17 @@ test('non-trading dates are not invented and revisions are distinguished from ad
 test('failure annotations retain only structured values when GitHub masks braces', () => {
   const message = batchFailureAnnotation({series: [
     {ticker: 'NDX:INDEXNASDAQ', status: 'failed', reason: 'Invalid OHLC price bounds', error_date: '2023-07-25'},
-    {ticker: '<@other>', status: 'failed', reason: 'unrecognized raw error', error_date: 'raw error'},
+    {ticker: '010120:KRX', status: 'failed', reason: 'Independent price/basis disagreement: 010120:KRX 2026-12-04',
+      error_date: '2026-12-04', attempts: 3, details: ['price', 'close', 160600, 155700, 'yahoo']},
+    {ticker: '<@other>', status: 'failed', reason: 'unrecognized raw error', error_date: 'raw error',
+      details: ['price', 'close', 'arbitrary value', 99, 'yahoo']},
     {ticker: 'AAPL:NASDAQ', status: 'verified'},
   ]});
   const masked = message.replace(/[{}]/g, '***');
   assert.deepEqual(JSON.parse(masked), [
-    ['NDX:INDEXNASDAQ', 'ohlc_bounds', '2023-07-25'],
-    [null, 'collection_or_validation', null],
+    ['NDX:INDEXNASDAQ', 'ohlc_bounds', '2023-07-25', null, null],
+    ['010120:KRX', 'price_mismatch', '2026-12-04', 3, ['price', 'close', 160600, 155700, 'yahoo']],
+    [null, 'collection_or_validation', null, null, null],
   ]);
 });
 test('batch range covers the full retention window and every already-retained split basis',()=>{

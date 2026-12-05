@@ -107,3 +107,9 @@ Yahoo로 검증하지 못한 17개 국내 봉을 식별자가 일치하는 Naver
 CRM·INTC·LITE·VRT는 Yahoo와 Nasdaq 가격으로 확인한 기존 Google Finance 일봉을 보존한다. 아직 게시되지 않은 AAPL·BE·TSLA는 Yahoo의 가격과 대조한 Nasdaq OHLCV를 사용하며 시세 파일에 `Nasdaq:api.nasdaq.com`을 기록한다. 일봉 복구는 종목·거래일별로 등록하며 11월 25일과 30일의 Google Finance OHLCV가 조회에서 모두 일치할 때만 누락일을 삽입한다. 삽입 뒤에도 전체 구간을 독립 가격과 대조한다. 각 종목의 정확한 가격·거래량과 조회 링크는 [수집 무결성 설정](../config/collection-integrity.json)에 있다.
 
 2026-12-01 검증에서 격리 조회의 양옆 일봉으로 7개 보정을 재현하고 전후 3거래일의 OHLC를 Yahoo와 대조했다. 수집 테스트 36개, 거래일 최신성 검사, 활성 일봉 20개와 주봉·월봉을 포함한 60개 파일 검사, 워크플로 구문 검사가 통과했다.
+
+## 2026-12-05 공급자 재조회 — 검사 정책 1.1.8
+
+12월 5일에는 GOOGLEFINANCE가 11월 27일 단축장 일봉을 다시 반환했다. AAPL의 값은 승인본과 일치했다. BE·INTC·LITE·TSLA의 값에는 종가 차이가 있었고 CRM·VRT는 거래량이 달랐다. AAPL·CRM·INTC·LITE·TSLA의 11월 30일 기준봉은 OHLC가 같고 거래량만 갱신됐다. Yahoo의 11월 27일 OHLC와 대조해 기존 승인 일봉을 유지하고, 재현한 공급자 행과 기준봉만 정확한 값으로 등록했다. 등록 값과 같은 날의 미검토 응답 및 가격 기준이 달라진 기준봉은 계속 중단한다. [실패 보고서](https://github.com/powerpower2005/buyORsell/actions/runs/47391591535#artifacts) · [공급자 재조회](https://github.com/powerpower2005/buyORsell/actions/runs/47478687704#artifacts) · [보정 근거](../config/collection-integrity.json)
+
+LS ELECTRIC의 12월 4일은 GOOGLEFINANCE와 Yahoo의 재조회에서 정규장 OHLC `172700 / 173900 / 154500 / 155700`이 일치했다. Naver 차트 응답의 종가는 `160600`으로 달랐다. 회복한 공급자값은 전체 보관 구간의 검사를 다시 거치며 가격 불일치 예외를 추가하지 않았다. [Yahoo 일봉](https://query1.finance.yahoo.com/v8/finance/chart/010120.KS?period1=1796342400&period2=1796428800&interval=1d) · [Naver 일봉](https://fchart.stock.naver.com/sise.nhn?symbol=010120&timeframe=day&count=12&requestType=0)

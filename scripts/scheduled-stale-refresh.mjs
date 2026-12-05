@@ -8,6 +8,8 @@ import {integrityPolicy} from './lib/universe-integrity.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const fields=['open','high','low','close','volume'];
+const batchVersion='2.2.0';
+const retryable = /^(GOOGLEFINANCE returned no parseable OHLCV rows$|Independent price\/basis disagreement: |Missing trading dates confirmed by independent provider: |Full-history refresh missing \d+ stored dates; explicit data repair required$)/;
 export function historyChanges(before,after) {
   const old=new Map((before?.ohlcv??[]).map(b=>[b.date,b]));
   const added=after.ohlcv.filter(b=>!old.has(b.date)).map(b=>b.date);
@@ -20,7 +22,6 @@ export function historyChanges(before,after) {
 function safeReason(error){return /^(Invalid |Independent |Reviewed |Missing |Cross-symbol |Unreviewed |Resolved |Quote |Full-history |GOOGLEFINANCE returned|Quarantined |Unsupported |No bars)/.test(error.message)?error.message:'Collection or validation failed; no batch data committed';}
 
 async function refreshDaily(pipeline, row) {
-  const retryable = /^(GOOGLEFINANCE returned no parseable OHLCV rows$|Independent price\/basis disagreement: |Missing trading dates confirmed by independent provider: |Full-history refresh missing \d+ stored dates; explicit data repair required$)/;
   for (let attempt = 1; ; attempt++) {
     row.attempts = attempt;
     try {
@@ -39,7 +40,7 @@ export async function runScheduledStaleRefresh({root=ROOT,pipeline=runFetchPipel
   const tickers=[...new Set(index.entries.map(e=>e.ticker))].sort();
   const timeframes=read(path.join(root,'config/timeframes.json')).timeframes;
   const tfs=['1d',...Object.entries(timeframes).filter(([,c])=>c.enabled&&c.aggregateFrom==='1d').map(([tf])=>tf)];
-  const report={version:'2.1.0',mode:'full-history-batch',ranAt:new Date().toISOString(),source_tags:[],totals:{scanned:0,checked:0,failed:0,excluded:0,restoredFiles:0,historicalAdded:0,newBars:0,revisedBars:0},series:[]};
+  const report={version:batchVersion,mode:'full-history-batch',ranAt:new Date().toISOString(),source_tags:[],totals:{scanned:0,checked:0,failed:0,excluded:0,restoredFiles:0,historicalAdded:0,newBars:0,revisedBars:0},series:[]};
   const retry = [];
   async function check(row, before) {
     const slug=row.ticker.replaceAll(':','-');
@@ -53,6 +54,7 @@ export async function runScheduledStaleRefresh({root=ROOT,pipeline=runFetchPipel
     } catch (error) {
       row.status = 'failed';
       row.reason = safeReason(error);
+      row.details = error.details;
       if (Array.isArray(error.missingDates)) row.missing_dates = error.missingDates;
       row.error_date = error.barDate ?? row.reason.match(/\b\d{4}-\d{2}-\d{2}\b/)?.[0];
     }
@@ -77,6 +79,7 @@ export async function runScheduledStaleRefresh({root=ROOT,pipeline=runFetchPipel
   for (const {row,before} of retry) {
     row.first_pass_attempts = row.attempts;
     delete row.reason;
+    delete row.details;
     delete row.error_date;
     delete row.missing_dates;
     await check(row,before);
@@ -103,8 +106,23 @@ const failureCodes = [
   [/^Independent price verification unavailable/, 'reference_unavailable'],
   [/^GOOGLEFINANCE returned no (?:parseable OHLCV rows|bars)/, 'empty_provider'],
   [/^Missing trading dates confirmed|^Full-history.*missing/i, 'missing_dates'],
-  [/^Reviewed correction no longer matches provider|^Reviewed addition/, 'changed_observation'],
+  [/^Reviewed addition requires unchanged full-history anchors:/, 'changed_anchors'],
+  [/^Reviewed addition changed:/, 'changed_recovery_bar'],
+  [/^Reviewed correction no longer matches provider/, 'changed_observation'],
 ];
+
+function annotationDetails(details) {
+  if (!Array.isArray(details)) return null;
+  const [kind,...values] = details;
+  if (kind === 'price') {
+    const [field, primary, reference, source] = values;
+    if (values.length === 4 && fields.includes(field) && Number.isFinite(primary) && Number.isFinite(reference)
+        && ['yahoo','naver'].includes(source)) return [kind,field,primary,reference,source];
+  }
+  if (kind === 'anchors') return [kind,...values.filter(date=>typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)).slice(0,2)];
+  if (kind === 'fields') return [kind,...fields.filter(field=>values.includes(field))];
+  return null;
+}
 
 export function batchFailureAnnotation(report) {
   // GitHub Actions secret masking can replace braces inside workflow commands.
@@ -112,7 +130,8 @@ export function batchFailureAnnotation(report) {
     const code = failureCodes.find(([match]) => match.test(row.reason))?.[1] ?? 'collection_or_validation';
     const ticker = /^[A-Z0-9.]+:[A-Z0-9]+$/.test(row.ticker) ? row.ticker : null;
     const date = /^\d{4}-\d{2}-\d{2}$/.test(row.error_date ?? '') ? row.error_date : null;
-    return [ticker, code, date];
+    const attempts = Number.isSafeInteger(row.attempts) && row.attempts > 0 ? row.attempts : null;
+    return [ticker, code, date, attempts, annotationDetails(row.details)];
   });
   return JSON.stringify(failed);
 }
@@ -125,12 +144,13 @@ export function previousFailedBatch(file, runId, sourceSha) {
   if (!file || !/^\d+$/.test(runId ?? '') || !/^[a-f0-9]{40}$/.test(sourceSha ?? '')) return null;
   try {
     const previous=read(file);
-    if (previous.version!=='2.1.0' || previous.mode!=='full-history-batch' ||
+    if (previous.version!==batchVersion || previous.mode!=='full-history-batch' ||
         previous.run_id!==runId || previous.source_sha!==sourceSha ||
         previous.failed_series_retry_complete!==true || previous.complete!==false ||
         !Number.isInteger(previous.totals?.failed) || previous.totals.failed<1 ||
         !Number.isInteger(previous.retried_series) || previous.retried_series<previous.totals.failed ||
-        !Array.isArray(previous.series) || previous.series.filter(row=>row.status==='failed').length!==previous.totals.failed) return null;
+        !Array.isArray(previous.series) || previous.series.filter(row=>row.status==='failed').length!==previous.totals.failed ||
+        previous.series.some(row=>row.status==='failed' && retryable.test(row.reason))) return null;
     return previous;
   } catch {
     return null;
@@ -149,7 +169,7 @@ async function main(){
   console.log(JSON.stringify(report.totals));
   if (!report.complete) {
     if (process.env.GITHUB_ACTIONS === 'true') {
-      console.error('::error title=Quote collection failure v2::' + batchFailureAnnotation(report));
+      console.error('::error title=Quote collection failure v3::' + batchFailureAnnotation(report));
     }
     process.exitCode = 1;
   }
