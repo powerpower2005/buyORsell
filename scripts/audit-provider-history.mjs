@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fetchQuote} from './fetch-quote.mjs';
+import {batchHistoryOptions} from './lib/history-refresh.mjs';
 export const digest = bars => createHash('sha256').update(JSON.stringify(bars)).digest('hex');
 export const fields = ['date','open','high','low','close','volume'];
 export const fingerprint = bar => fields.map(k=>bar[k]).join('|');
@@ -12,11 +13,17 @@ export function compareBars(before,after) {
 }
 async function main() {
   const out='artifacts/universe-audit'; fs.mkdirSync(out,{recursive:true});
-  const quotes=fs.readdirSync('data').filter(s=>fs.existsSync(`data/${s}/1d.json`)).map(s=>JSON.parse(fs.readFileSync(`data/${s}/1d.json`,'utf8')));
+  const allQuotes=fs.readdirSync('data').filter(s=>fs.existsSync(`data/${s}/1d.json`)).map(s=>JSON.parse(fs.readFileSync(`data/${s}/1d.json`,'utf8')));
+  const selected=new Set((process.env.AUDIT_TICKERS??'').split(',').map(ticker=>ticker.trim()).filter(Boolean));
+  const quotes=selected.size?allQuotes.filter(quote=>selected.has(quote.ticker)):allQuotes;
+  if(selected.size&&quotes.length!==selected.size)throw new Error('Audit selection includes an unknown ticker');
+  const batchRange=process.env.AUDIT_BATCH_RANGE==='true';
+  const dailyConfig=JSON.parse(fs.readFileSync('config/timeframes.json','utf8')).timeframes['1d'];
   const report={version:'1.0.0',verified_at:new Date().toISOString(),source_tags:['GoogleFinance:GOOGLEFINANCE','GoogleSheets:sheets.googleapis.com'],series:[]};
   for(const stored of quotes) {
     const slug=stored.ticker.replaceAll(':','-');
-    const entry={ticker:stored.ticker,start:stored.ohlcv[0].date,end:stored.lastBarDate,stored_count:stored.barCount,stored_sha256:digest(stored.ohlcv)};
+    const range=batchRange?batchHistoryOptions(stored,dailyConfig):{start:stored.ohlcv[0].date,end:stored.lastBarDate};
+    const entry={ticker:stored.ticker,...range,stored_count:stored.barCount,stored_sha256:digest(stored.ohlcv)};
     if(stored.ticker==='CRD:NTYSE') {entry.status='unresolved_identity'; entry.reason='Unknown NTYSE exchange; all 484 stored bars match 000660:KRX. Do not guess replacement.';}
     else try {
       const quote=await fetchQuote(stored.ticker,'1d',{start:entry.start,end:entry.end,symbolCandidates:[stored.ticker.split(':').reverse().join(':')],onObservation:bars=>fs.writeFileSync(`${out}/${slug}.observation.json`,JSON.stringify(bars,null,2)+'\n'),auditSingleAttempt:true});

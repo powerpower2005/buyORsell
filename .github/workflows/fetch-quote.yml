@@ -41,6 +41,14 @@ on:
         description: "Fail audit if any active quote differs or cannot be verified"
         type: boolean
         default: false
+      audit_tickers:
+        description: "Optional comma-separated tickers for a read-only audit"
+        type: string
+        required: false
+      audit_batch_range:
+        description: "Audit the current full batch range, including newer dates"
+        type: boolean
+        default: false
       batch_refresh:
         description: "Run the same full-history batch as the schedule (ticker input ignored)"
         type: boolean
@@ -76,6 +84,8 @@ jobs:
       - name: Audit all stored history against isolated provider requests
         env:
           AUDIT_REQUIRE_MATCH: ${{ inputs.audit_require_match }}
+          AUDIT_TICKERS: ${{ inputs.audit_tickers }}
+          AUDIT_BATCH_RANGE: ${{ inputs.audit_batch_range }}
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/audit-provider-history.mjs
