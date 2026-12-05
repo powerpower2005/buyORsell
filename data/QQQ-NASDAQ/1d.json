@@ -6,27 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:QQQ",
-  "fetchedAt": "2026-12-01T04:25:27.238Z",
-  "lastBarDate": "2026-11-30",
-  "barCount": 1029,
-  "checksum": "ea40fdc4",
+  "fetchedAt": "2026-12-05T04:40:45.853Z",
+  "lastBarDate": "2026-12-04",
+  "barCount": 1031,
+  "checksum": "53f37ff3",
   "ohlcv": [
-    {
-      "date": "2022-10-24",
-      "open": 275.69,
-      "high": 279.4,
-      "low": 271.97,
-      "close": 278.45,
-      "volume": 63963569
-    },
-    {
-      "date": "2022-10-25",
-      "open": 279.41,
-      "high": 284.6,
-      "low": 277.9,
-      "close": 284.21,
-      "volume": 59014494
-    },
     {
       "date": "2022-10-26",
       "open": 278.46,
@@ -8242,22 +8226,54 @@
       "low": 653.39,
       "close": 658.15,
       "volume": 50402643
+    },
+    {
+      "date": "2026-12-01",
+      "open": 661.38,
+      "high": 671.01,
+      "low": 659.5,
+      "close": 670.01,
+      "volume": 50007446
+    },
+    {
+      "date": "2026-12-02",
+      "open": 665.46,
+      "high": 669.61,
+      "low": 662.01,
+      "close": 666.26,
+      "volume": 37640379
+    },
+    {
+      "date": "2026-12-03",
+      "open": 663.53,
+      "high": 675.47,
+      "low": 663.42,
+      "close": 672.16,
+      "volume": 39673339
+    },
+    {
+      "date": "2026-12-04",
+      "open": 660.76,
+      "high": 663.93,
+      "low": 652.06,
+      "close": 654.41,
+      "volume": 50830078
     }
   ],
-  "collection_version": "3.1.1",
+  "collection_version": "3.1.2",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
     "Validation:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1029,
+    "checked": 1033,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-01T04:25:27.458Z"
+    "verified_at": "2026-12-05T04:40:46.001Z"
   },
   "provider_corrections": [
     "universe-v1-QQQ-NASDAQ-2024-10-15"

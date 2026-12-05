@@ -6,27 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:GLW",
-  "fetchedAt": "2026-12-01T04:23:01.738Z",
-  "lastBarDate": "2026-11-30",
-  "barCount": 1029,
-  "checksum": "be1de02d",
+  "fetchedAt": "2026-12-05T04:38:19.040Z",
+  "lastBarDate": "2026-12-04",
+  "barCount": 1031,
+  "checksum": "c5db0869",
   "ohlcv": [
-    {
-      "date": "2022-10-24",
-      "open": 32.21,
-      "high": 32.45,
-      "low": 31.79,
-      "close": 32.33,
-      "volume": 7771906
-    },
-    {
-      "date": "2022-10-25",
-      "open": 29.83,
-      "high": 31.78,
-      "low": 29.63,
-      "close": 31.73,
-      "volume": 15604585
-    },
     {
       "date": "2022-10-26",
       "open": 31.43,
@@ -8241,23 +8225,55 @@
       "high": 109.97,
       "low": 106.16,
       "close": 108.6,
-      "volume": 11684157
+      "volume": 11760321
+    },
+    {
+      "date": "2026-12-01",
+      "open": 111.72,
+      "high": 119.25,
+      "low": 110.45,
+      "close": 118.17,
+      "volume": 10976824
+    },
+    {
+      "date": "2026-12-02",
+      "open": 115.11,
+      "high": 118.13,
+      "low": 114.55,
+      "close": 115.73,
+      "volume": 5507226
+    },
+    {
+      "date": "2026-12-03",
+      "open": 117.4,
+      "high": 122.2,
+      "low": 116.63,
+      "close": 119.63,
+      "volume": 7049528
+    },
+    {
+      "date": "2026-12-04",
+      "open": 113.28,
+      "high": 114.09,
+      "low": 110.13,
+      "close": 112.93,
+      "volume": 5595338
     }
   ],
-  "collection_version": "3.1.1",
+  "collection_version": "3.1.2",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
     "Validation:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1029,
+    "checked": 1033,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-01T04:23:02.061Z"
+    "verified_at": "2026-12-05T04:38:19.245Z"
   },
   "provider_corrections": [],
   "data_recovery": {

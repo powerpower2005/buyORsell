@@ -6,27 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "KRX:009150",
-  "fetchedAt": "2026-12-01T04:21:39.083Z",
-  "lastBarDate": "2026-11-30",
-  "barCount": 1003,
-  "checksum": "10370ddd",
+  "fetchedAt": "2026-12-05T04:36:54.762Z",
+  "lastBarDate": "2026-12-04",
+  "barCount": 1005,
+  "checksum": "d250b4d8",
   "ohlcv": [
-    {
-      "date": "2022-10-24",
-      "open": 119500,
-      "high": 121000,
-      "low": 118000,
-      "close": 119000,
-      "volume": 288745
-    },
-    {
-      "date": "2022-10-25",
-      "open": 119500,
-      "high": 123000,
-      "low": 118500,
-      "close": 121000,
-      "volume": 428477
-    },
     {
       "date": "2022-10-26",
       "open": 121500,
@@ -7097,7 +7081,7 @@
       "high": 1945000,
       "low": 1746000,
       "close": 1805000,
-      "volume": 229
+      "volume": 1295394
     },
     {
       "date": "2026-06-11",
@@ -8034,9 +8018,41 @@
       "low": 830000,
       "close": 915000,
       "volume": 1277917
+    },
+    {
+      "date": "2026-12-01",
+      "open": 929000,
+      "high": 975000,
+      "low": 903000,
+      "close": 941000,
+      "volume": 1086767
+    },
+    {
+      "date": "2026-12-02",
+      "open": 980000,
+      "high": 1035500,
+      "low": 971000,
+      "close": 995000,
+      "volume": 1036537
+    },
+    {
+      "date": "2026-12-03",
+      "open": 989000,
+      "high": 1096000,
+      "low": 986500,
+      "close": 1060000,
+      "volume": 1139331
+    },
+    {
+      "date": "2026-12-04",
+      "open": 1097000,
+      "high": 1104000,
+      "low": 959000,
+      "close": 965000,
+      "volume": 1563435
     }
   ],
-  "collection_version": "3.1.1",
+  "collection_version": "3.1.2",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
@@ -8044,7 +8060,7 @@
     "Validation:fchart.stock.naver.com"
   ],
   "integrity_verification": {
-    "checked": 1003,
+    "checked": 1007,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
@@ -8058,7 +8074,7 @@
       "2025-09-19",
       "2026-03-27"
     ],
-    "verified_at": "2026-12-01T04:21:40.581Z"
+    "verified_at": "2026-12-05T04:36:56.257Z"
   },
   "provider_corrections": []
 }

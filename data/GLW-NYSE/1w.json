@@ -11,7 +11,7 @@
     "Validation:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.1",
+  "collection_version": "3.1.2",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -21,10 +21,10 @@
     "after_sha256": "b9c2e5f6b57d8baa1d3ef7452da953032bd13f62daea2d22cdb3ff7661f93f9e"
   },
   "resolvedSymbol": "NYSE:GLW",
-  "fetchedAt": "2026-12-01T04:23:01.738Z",
-  "lastBarDate": "2026-11-30",
+  "fetchedAt": "2026-12-05T04:38:19.040Z",
+  "lastBarDate": "2026-12-04",
   "barCount": 200,
-  "checksum": "be1de02d",
+  "checksum": "1a27654d",
   "ohlcv": [
     {
       "date": "2023-02-10",
@@ -1619,12 +1619,12 @@
       "volume": 35478925
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-12-04",
       "open": 107.17,
-      "high": 109.97,
+      "high": 122.2,
       "low": 106.16,
-      "close": 108.6,
-      "volume": 11684157
+      "close": 112.93,
+      "volume": 40889237
     }
   ],
   "aggregatedFrom": "1d"

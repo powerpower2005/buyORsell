@@ -12,7 +12,7 @@
     "YahooFinance:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.1",
+  "collection_version": "3.1.2",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -22,16 +22,16 @@
     "after_sha256": "26b553361724d8a172773df6e85f5f4ca45d842b71b397d5d2c4a7bfc4699c0f"
   },
   "resolvedSymbol": "INDEXNASDAQ:NDX",
-  "fetchedAt": "2026-12-01T04:24:39.328Z",
-  "lastBarDate": "2026-11-30",
-  "barCount": 50,
-  "checksum": "30f92c95",
+  "fetchedAt": "2026-12-05T04:39:57.361Z",
+  "lastBarDate": "2026-12-04",
+  "barCount": 51,
+  "checksum": "72f11c43",
   "ohlcv": [
     {
       "date": "2022-10-31",
-      "open": 11321.11,
-      "high": 11681.85,
-      "low": 11166.49,
+      "open": 11409.79,
+      "high": 11657.06,
+      "low": 11176.99,
       "close": 11405.57,
       "volume": 0
     },
@@ -425,6 +425,14 @@
       "high": 28829.66,
       "low": 24910.48,
       "close": 27065.43,
+      "volume": 0
+    },
+    {
+      "date": "2026-12-04",
+      "open": 27203.94,
+      "high": 27747.08,
+      "low": 26791.54,
+      "close": 26895.39,
       "volume": 0
     }
   ],

@@ -6,27 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:TSLA",
-  "fetchedAt": "2026-12-01T04:25:59.220Z",
-  "lastBarDate": "2026-11-30",
-  "barCount": 1029,
-  "checksum": "31c1d7fc",
+  "fetchedAt": "2026-12-05T04:41:18.389Z",
+  "lastBarDate": "2026-12-04",
+  "barCount": 1031,
+  "checksum": "936efeec",
   "ohlcv": [
-    {
-      "date": "2022-10-24",
-      "open": 205.82,
-      "high": 213.5,
-      "low": 198.59,
-      "close": 211.25,
-      "volume": 100446765
-    },
-    {
-      "date": "2022-10-25",
-      "open": 210.1,
-      "high": 224.35,
-      "low": 210,
-      "close": 222.42,
-      "volume": 96507870
-    },
     {
       "date": "2022-10-26",
       "open": 219.4,
@@ -8241,10 +8225,42 @@
       "high": 417,
       "low": 404.11,
       "close": 413.73,
-      "volume": 45267715
+      "volume": 46547311
+    },
+    {
+      "date": "2026-12-01",
+      "open": 417.75,
+      "high": 425.66,
+      "low": 413.13,
+      "close": 424.46,
+      "volume": 35038924
+    },
+    {
+      "date": "2026-12-02",
+      "open": 419.93,
+      "high": 427.86,
+      "low": 415.43,
+      "close": 424.59,
+      "volume": 26108363
+    },
+    {
+      "date": "2026-12-03",
+      "open": 420.07,
+      "high": 430.5,
+      "low": 418.08,
+      "close": 424.76,
+      "volume": 25044440
+    },
+    {
+      "date": "2026-12-04",
+      "open": 420.31,
+      "high": 424.57,
+      "low": 408.35,
+      "close": 410.65,
+      "volume": 30305585
     }
   ],
-  "collection_version": "3.1.1",
+  "collection_version": "3.1.2",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
@@ -8253,13 +8269,13 @@
     "Nasdaq:api.nasdaq.com"
   ],
   "integrity_verification": {
-    "checked": 1029,
+    "checked": 1033,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-01T04:25:59.474Z"
+    "verified_at": "2026-12-05T04:41:18.510Z"
   },
   "provider_corrections": [
     "universe-v1-TSLA-NASDAQ-2025-05-22",

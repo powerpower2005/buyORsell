@@ -11,7 +11,7 @@
     "Validation:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.1",
+  "collection_version": "3.1.2",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -21,18 +21,18 @@
     "after_sha256": "96cdf16369da222a4ca12b0fc32ddff14522cb6e59dd31c3a0bda039c19d9d5d"
   },
   "resolvedSymbol": "NASDAQ:HOOD",
-  "fetchedAt": "2026-12-01T04:23:17.831Z",
-  "lastBarDate": "2026-11-30",
-  "barCount": 50,
-  "checksum": "24314ab2",
+  "fetchedAt": "2026-12-05T04:38:35.199Z",
+  "lastBarDate": "2026-12-04",
+  "barCount": 51,
+  "checksum": "4aad7eb1",
   "ohlcv": [
     {
       "date": "2022-10-31",
-      "open": 10.15,
+      "open": 10.8,
       "high": 12.36,
-      "low": 9.7,
+      "low": 10.75,
       "close": 11.68,
-      "volume": 50240532
+      "volume": 37188365
     },
     {
       "date": "2022-11-30",
@@ -425,6 +425,14 @@
       "low": 61.26,
       "close": 69.31,
       "volume": 382091628
+    },
+    {
+      "date": "2026-12-04",
+      "open": 73.42,
+      "high": 75.87,
+      "low": 68.95,
+      "close": 69.06,
+      "volume": 93324809
     }
   ],
   "aggregatedFrom": "1d"

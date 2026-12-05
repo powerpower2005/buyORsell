@@ -12,20 +12,20 @@
     "Validation:fchart.stock.naver.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.1",
+  "collection_version": "3.1.2",
   "resolvedSymbol": "KRX:009150",
-  "fetchedAt": "2026-12-01T04:21:39.083Z",
-  "lastBarDate": "2026-11-30",
-  "barCount": 50,
-  "checksum": "9cf16dfb",
+  "fetchedAt": "2026-12-05T04:36:54.762Z",
+  "lastBarDate": "2026-12-04",
+  "barCount": 51,
+  "checksum": "5111b53e",
   "ohlcv": [
     {
       "date": "2022-10-31",
-      "open": 119500,
+      "open": 121500,
       "high": 124000,
       "low": 117000,
       "close": 121000,
-      "volume": 2948192
+      "volume": 2230970
     },
     {
       "date": "2022-11-30",
@@ -377,7 +377,7 @@
       "high": 2417000,
       "low": 1552000,
       "close": 2184000,
-      "volume": 26589354
+      "volume": 27884519
     },
     {
       "date": "2026-07-31",
@@ -418,6 +418,14 @@
       "low": 743000,
       "close": 915000,
       "volume": 19442058
+    },
+    {
+      "date": "2026-12-04",
+      "open": 929000,
+      "high": 1104000,
+      "low": 903000,
+      "close": 965000,
+      "volume": 4826070
     }
   ],
   "aggregatedFrom": "1d"

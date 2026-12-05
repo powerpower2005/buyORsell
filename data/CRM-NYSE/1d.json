@@ -6,27 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:CRM",
-  "fetchedAt": "2026-12-01T04:22:45.584Z",
-  "lastBarDate": "2026-11-30",
-  "barCount": 1029,
-  "checksum": "8aa875b",
+  "fetchedAt": "2026-12-05T04:38:02.635Z",
+  "lastBarDate": "2026-12-04",
+  "barCount": 1031,
+  "checksum": "d33ba18b",
   "ohlcv": [
-    {
-      "date": "2022-10-24",
-      "open": 161.18,
-      "high": 161.57,
-      "low": 158.4,
-      "close": 160.65,
-      "volume": 6259152
-    },
-    {
-      "date": "2022-10-25",
-      "open": 161.7,
-      "high": 166.03,
-      "low": 161.69,
-      "close": 165.27,
-      "volume": 5804513
-    },
     {
       "date": "2022-10-26",
       "open": 159.8,
@@ -8241,10 +8225,42 @@
       "high": 197.9,
       "low": 193.54,
       "close": 193.56,
-      "volume": 11588102
+      "volume": 11698987
+    },
+    {
+      "date": "2026-12-01",
+      "open": 191.43,
+      "high": 195.4,
+      "low": 190.32,
+      "close": 194.49,
+      "volume": 6500537
+    },
+    {
+      "date": "2026-12-02",
+      "open": 193.97,
+      "high": 196.57,
+      "low": 191,
+      "close": 192.37,
+      "volume": 15495272
+    },
+    {
+      "date": "2026-12-03",
+      "open": 172.44,
+      "high": 183.14,
+      "low": 167.88,
+      "close": 182.88,
+      "volume": 25216583
+    },
+    {
+      "date": "2026-12-04",
+      "open": 183.36,
+      "high": 189.9,
+      "low": 178.97,
+      "close": 180.23,
+      "volume": 10880142
     }
   ],
-  "collection_version": "3.1.1",
+  "collection_version": "3.1.2",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
@@ -8252,13 +8268,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1029,
+    "checked": 1033,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-01T04:22:45.850Z"
+    "verified_at": "2026-12-05T04:38:02.783Z"
   },
   "provider_corrections": [
     "crm-nyse-2026-11-27-early-close"

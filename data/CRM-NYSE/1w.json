@@ -12,12 +12,12 @@
     "YahooFinance:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.1",
+  "collection_version": "3.1.2",
   "resolvedSymbol": "NYSE:CRM",
-  "fetchedAt": "2026-12-01T04:22:45.584Z",
-  "lastBarDate": "2026-11-30",
+  "fetchedAt": "2026-12-05T04:38:02.635Z",
+  "lastBarDate": "2026-12-04",
   "barCount": 200,
-  "checksum": "8aa875b",
+  "checksum": "e61f0abf",
   "ohlcv": [
     {
       "date": "2023-02-10",
@@ -1612,12 +1612,12 @@
       "volume": 23700974
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-12-04",
       "open": 196.08,
       "high": 197.9,
-      "low": 193.54,
-      "close": 193.56,
-      "volume": 11588102
+      "low": 167.88,
+      "close": 180.23,
+      "volume": 69791521
     }
   ],
   "aggregatedFrom": "1d"

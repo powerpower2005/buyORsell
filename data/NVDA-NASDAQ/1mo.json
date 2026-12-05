@@ -12,7 +12,7 @@
     "YahooFinance:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
-  "collection_version": "3.1.1",
+  "collection_version": "3.1.2",
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",
@@ -22,18 +22,18 @@
     "after_sha256": "1a5416edec11da3a69d14d09dad9c8e20097882021ed000a18c826ab5d3e85a6"
   },
   "resolvedSymbol": "NASDAQ:NVDA",
-  "fetchedAt": "2026-12-01T04:24:55.244Z",
-  "lastBarDate": "2026-11-30",
-  "barCount": 50,
-  "checksum": "3890e1f8",
+  "fetchedAt": "2026-12-05T04:40:13.624Z",
+  "lastBarDate": "2026-12-04",
+  "barCount": 51,
+  "checksum": "db15986a",
   "ohlcv": [
     {
       "date": "2022-10-31",
-      "open": 12.51,
+      "open": 12.87,
       "high": 13.85,
-      "low": 12.06,
+      "low": 12.71,
       "close": 13.5,
-      "volume": 314896702
+      "volume": 212602729
     },
     {
       "date": "2022-11-30",
@@ -425,7 +425,15 @@
       "high": 209.98,
       "low": 124.5,
       "close": 152.55,
-      "volume": 7237734218
+      "volume": 7242264227
+    },
+    {
+      "date": "2026-12-04",
+      "open": 157.04,
+      "high": 159.98,
+      "low": 136.51,
+      "close": 138.81,
+      "volume": 1050790517
     }
   ],
   "aggregatedFrom": "1d"
