@@ -6,10 +6,10 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:AAPL",
-  "fetchedAt": "2026-12-05T04:37:29.867Z",
+  "fetchedAt": "2026-12-05T07:55:22.597Z",
   "lastBarDate": "2026-12-04",
   "barCount": 1031,
-  "checksum": "6cfbe7ed",
+  "checksum": "fc29453b",
   "ohlcv": [
     {
       "date": "2022-10-26",
@@ -8257,7 +8257,7 @@
       "high": 350.92,
       "low": 344.27,
       "close": 345.87,
-      "volume": 33381713
+      "volume": 34402411
     }
   ],
   "collection_version": "3.1.2",
@@ -8268,13 +8268,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1033,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-05T04:37:30.036Z"
+    "verified_at": "2026-12-05T07:55:22.839Z"
   },
   "provider_corrections": [
     "universe-v1-AAPL-NASDAQ-2025-05-22"

@@ -6,10 +6,10 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:MU",
-  "fetchedAt": "2026-12-05T04:39:41.188Z",
+  "fetchedAt": "2026-12-05T07:57:30.094Z",
   "lastBarDate": "2026-12-04",
   "barCount": 1031,
-  "checksum": "4144fe01",
+  "checksum": "d5ccf1c8",
   "ohlcv": [
     {
       "date": "2022-10-26",
@@ -8257,7 +8257,7 @@
       "high": 743.43,
       "low": 705.61,
       "close": 727.08,
-      "volume": 35380456
+      "volume": 36435987
     }
   ],
   "collection_version": "3.1.2",
@@ -8268,13 +8268,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1033,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-05T04:39:41.409Z"
+    "verified_at": "2026-12-05T07:57:30.277Z"
   },
   "provider_corrections": [
     "universe-v1-MU-NASDAQ-2025-05-22"
