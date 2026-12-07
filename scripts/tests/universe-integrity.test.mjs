@@ -127,6 +127,16 @@ test('independent checks reject hidden basis changes and missing trading session
   assert.throws(()=>compareIndependent('AAPL:NASDAQ',[a,c],[a,b,c],policy),/Missing trading/);
   assert.equal(compareIndependent('AAPL:NASDAQ',[a,c],[a,b,c],{...policy,nonTradingDates:[{ticker:'AAPL:NASDAQ',date:b.date}]}).checked,2);
 });
+test('collection records Yahoo OHLC differences without replacing a valid Google bar', async()=>{
+  const date='2024-10-15';
+  const primary={date,open:46.38,high:47.05,low:46.15,close:46.83,volume:100};
+  const independent={open:[47.10],high:[47.23],low:[45.70],close:[45.76],volume:[200]};
+  const yahoo={chart:{result:[{meta:{symbol:'GLW'},timestamp:[Date.parse(date)/1000],indicators:{quote:[independent]}}]}};
+  const result=await verifyIndependent('GLW:NYSE',[primary],{policy,fetchImpl:async()=>({ok:true,json:async()=>yahoo})});
+  assert.equal(result.checked,0);
+  assert.deepEqual(result.yahoo_price_differences,[{date,prices:[{field:'close',primary:46.83,yahoo:45.76}]}]);
+  assert.equal(primary.close,46.83);
+});
 test('independent missing or malformed prices are reported, never used to rewrite history',()=>{
   const bars=Array.from({length:100},(_,i)=>bar(new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10)));
   const ref=structuredClone(bars);ref[0].close=1000;

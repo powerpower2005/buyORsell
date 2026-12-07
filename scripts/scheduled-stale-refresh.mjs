@@ -59,7 +59,7 @@ export async function runScheduledStaleRefresh({root=ROOT,pipeline=runFetchPipel
       row.error_date = error.barDate ?? row.reason.match(/\b\d{4}-\d{2}-\d{2}\b/)?.[0];
     }
     if (firstPassAttempts) row.attempts += firstPassAttempts;
-    console.log(JSON.stringify({ticker:row.ticker,status:row.status,historicalAdded:row.historical_added_dates?.length,revised:row.revised_dates?.length,reason:row.reason}));
+    console.log(JSON.stringify({ticker:row.ticker,status:row.status,historicalAdded:row.historical_added_dates?.length,revised:row.revised_dates?.length,yahooPriceDifferences:row.integrity_verification?.yahoo_price_differences?.length,reason:row.reason}));
   }
   for(const ticker of tickers){
     if(policy.quarantined[ticker]){report.totals.excluded++;report.series.push({ticker,status:'excluded',reason:policy.quarantined[ticker].reason});continue;}

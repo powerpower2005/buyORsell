@@ -1,10 +1,10 @@
 {
-  "releasedOn": "2026-12-05",
+  "releasedOn": "2026-12-07",
   "items": {
     "sheets_fetch": {
-      "version": "3.1.2",
-      "previous": "3.1.1",
-      "change": "Apply exact reviewed provider observations and alternate anchor observations for the November 27 early-close bars."
+      "version": "3.2.0",
+      "previous": "3.1.2",
+      "change": "Keep validated GOOGLEFINANCE bars when Yahoo OHLC differs beyond tolerance and record the discrepancy in collection verification and batch reports."
     },
     "history_refresh": {
       "version": "2.1.0",

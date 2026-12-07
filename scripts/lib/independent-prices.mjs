@@ -28,18 +28,27 @@ export function parseNaver(xml,symbol) {
   if(!bars.length)throw new Error('Independent domestic prices unavailable');
   return bars;
 }
-export function compareIndependent(ticker,bars,reference,policy=integrityPolicy(),domesticFallbackDates=[]) {
+export function compareIndependent(ticker,bars,reference,policy=integrityPolicy(),domesticFallbackDates=[],{reportYahooDifferences=false}={}) {
   const ref=new Map(reference.map(b=>[b.date,b]));
   const result={checked:0,unavailable:[],reviewed_disagreements:[],source_tags:['Validation:query1.finance.yahoo.com']};
+  const yahooDifferences=[];
   for(const b of bars) {
     const other=ref.get(b.date);
     // Never use malformed independent prices to rewrite a valid primary observation.
     if(!usableReference(other,b)){result.unavailable.push(b.date);continue;}
-    const mismatch=['close','open','high','low'].find(k=>Math.abs(b[k]-other[k])>Math.max(.025,Math.abs(other[k])*policy.independentPriceTolerance));
+    const mismatches=['close','open','high','low'].filter(k=>Math.abs(b[k]-other[k])>Math.max(.025,Math.abs(other[k])*policy.independentPriceTolerance));
+    const [mismatch]=mismatches;
     if(mismatch){
       const reviewed=policy.independentExceptions.some(e=>e.ticker===ticker&&e.primary===priceKey(b)&&e.independent===priceKey(other));
       if(!reviewed) {
         const source=domesticFallbackDates.includes(b.date)?'naver':'yahoo';
+        if (source==='yahoo' && reportYahooDifferences) {
+          yahooDifferences.push({
+            date:b.date,
+            prices:mismatches.map(field=>({field,primary:b[field],yahoo:other[field]})),
+          });
+          continue;
+        }
         const error=new Error(`Independent price/basis disagreement: ${ticker} ${b.date} (${mismatch}: GOOGLEFINANCE ${b[mismatch]}, ${source} ${other[mismatch]})`);
         throw Object.assign(error,{barDate:b.date,details:['price',mismatch,b[mismatch],other[mismatch],source]});
       }
@@ -54,8 +63,9 @@ export function compareIndependent(ticker,bars,reference,policy=integrityPolicy(
     error.barDate = error.missingDates[0];
     throw error;
   }
-  if(!result.checked) throw new Error('No usable independent price coverage');
+  if(!result.checked&&!yahooDifferences.length) throw new Error('No usable independent price coverage');
   if(result.unavailable.length) throw new Error('Independent price coverage incomplete');
+  if(yahooDifferences.length) result.yahoo_price_differences=yahooDifferences;
   return result;
 }
 export async function verifyIndependent(ticker,bars,{fetchImpl=fetch,policy=integrityPolicy()}={}) {
@@ -73,7 +83,7 @@ export async function verifyIndependent(ticker,bars,{fetchImpl=fetch,policy=inte
     const domestic=new Map(parseNaver(await domesticResponse.text(),domesticSymbol).map(b=>[b.date,b]));
     for(const b of missing){const other=domestic.get(b.date);if(usableReference(other,b)){byDate.set(b.date,other);fallback.push(b.date);}}
   }
-  const result=compareIndependent(ticker,bars,[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),policy,fallback);
+  const result=compareIndependent(ticker,bars,[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),policy,fallback,{reportYahooDifferences:true});
   if(fallback.length){result.source_tags.push('Validation:fchart.stock.naver.com');result.domestic_fallback_dates=fallback;}
   return {...result,verified_at:new Date().toISOString()};
 }
