@@ -14,10 +14,10 @@
   ],
   "collection_version": "3.1.2",
   "resolvedSymbol": "KRX:005930",
-  "fetchedAt": "2026-12-08T03:17:05.104Z",
-  "lastBarDate": "2026-12-07",
+  "fetchedAt": "2026-12-08T21:02:01.078Z",
+  "lastBarDate": "2026-12-08",
   "barCount": 51,
-  "checksum": "bb650482",
+  "checksum": "7257b72d",
   "ohlcv": [
     {
       "date": "2022-10-31",
@@ -420,12 +420,12 @@
       "volume": 387094347
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "open": 194100,
       "high": 210500,
-      "low": 183100,
-      "close": 185500,
-      "volume": 90934859
+      "low": 180300,
+      "close": 187000,
+      "volume": 103363726
     }
   ],
   "aggregatedFrom": "1d"

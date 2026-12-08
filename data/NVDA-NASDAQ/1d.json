@@ -6,10 +6,10 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:NVDA",
-  "fetchedAt": "2026-12-08T03:20:42.077Z",
+  "fetchedAt": "2026-12-08T21:05:37.860Z",
   "lastBarDate": "2026-12-07",
   "barCount": 1029,
-  "checksum": "1e7fa7a0",
+  "checksum": "137bbc65",
   "ohlcv": [
     {
       "date": "2022-10-31",
@@ -8241,7 +8241,7 @@
       "high": 132.46,
       "low": 126.54,
       "close": 130.87,
-      "volume": 325826975
+      "volume": 330566287
     }
   ],
   "collection_version": "3.1.2",
@@ -8252,13 +8252,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1032,
+    "checked": 1029,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-08T03:20:42.245Z"
+    "verified_at": "2026-12-08T21:05:38.131Z"
   },
   "provider_corrections": [
     "universe-v1-NVDA-NASDAQ-2025-05-22"
