@@ -22,19 +22,11 @@
     "after_sha256": "bb429ad746a51aba47026e86ca85233eac4ec9e56a711dc681594c5d76096f1a"
   },
   "resolvedSymbol": "NASDAQ:INTC",
-  "fetchedAt": "2026-12-05T04:38:51.285Z",
-  "lastBarDate": "2026-12-04",
+  "fetchedAt": "2026-12-08T03:19:19.602Z",
+  "lastBarDate": "2026-12-07",
   "barCount": 200,
-  "checksum": "7ba2f536",
+  "checksum": "9d0604de",
   "ohlcv": [
-    {
-      "date": "2023-02-10",
-      "open": 29.55,
-      "high": 29.65,
-      "low": 27.34,
-      "close": 27.8,
-      "volume": 211125180
-    },
     {
       "date": "2023-02-17",
       "open": 27.87,
@@ -1626,6 +1618,14 @@
       "low": 57.52,
       "close": 58.51,
       "volume": 533821203
+    },
+    {
+      "date": "2026-12-07",
+      "open": 55.98,
+      "high": 56.2,
+      "low": 54.36,
+      "close": 55.64,
+      "volume": 84215901
     }
   ],
   "aggregatedFrom": "1d"

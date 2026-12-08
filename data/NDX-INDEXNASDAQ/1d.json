@@ -6,35 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "INDEXNASDAQ:NDX",
-  "fetchedAt": "2026-12-05T04:39:57.361Z",
-  "lastBarDate": "2026-12-04",
-  "barCount": 1031,
-  "checksum": "5a76e11b",
+  "fetchedAt": "2026-12-08T03:20:25.967Z",
+  "lastBarDate": "2026-12-07",
+  "barCount": 1029,
+  "checksum": "1244d1a",
   "ohlcv": [
-    {
-      "date": "2022-10-26",
-      "open": 11409.79,
-      "high": 11657.06,
-      "low": 11388.34,
-      "close": 11405.9,
-      "volume": 0
-    },
-    {
-      "date": "2022-10-27",
-      "open": 11387.71,
-      "high": 11417.04,
-      "low": 11179.9,
-      "close": 11191.63,
-      "volume": 0
-    },
-    {
-      "date": "2022-10-28",
-      "open": 11176.99,
-      "high": 11563.16,
-      "low": 11176.99,
-      "close": 11546.21,
-      "volume": 0
-    },
     {
       "date": "2022-10-31",
       "open": 11465.21,
@@ -8258,6 +8234,14 @@
       "low": 26791.54,
       "close": 26895.39,
       "volume": 0
+    },
+    {
+      "date": "2026-12-07",
+      "open": 26555.09,
+      "high": 26635.73,
+      "low": 26342.65,
+      "close": 26454.18,
+      "volume": 0
     }
   ],
   "collection_version": "3.1.2",
@@ -8268,13 +8252,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1033,
+    "checked": 1032,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-05T04:39:57.499Z"
+    "verified_at": "2026-12-08T03:20:26.109Z"
   },
   "provider_corrections": [
     "ndx-indexnasdaq-2023-07-25-open-outside-range",

@@ -24,18 +24,18 @@
     "after_sha256": "d80207cfd270a89ae7ef7b977f3d44079f0d0c014bb54a30106f8bb7b22500e0"
   },
   "resolvedSymbol": "KRX:KOSPI",
-  "fetchedAt": "2026-12-05T04:39:07.663Z",
-  "lastBarDate": "2026-12-04",
+  "fetchedAt": "2026-12-08T03:19:35.879Z",
+  "lastBarDate": "2026-12-07",
   "barCount": 51,
-  "checksum": "e122de1b",
+  "checksum": "f0211dab",
   "ohlcv": [
     {
       "date": "2022-10-31",
-      "open": 2240.7,
+      "open": 2293.75,
       "high": 2295.51,
-      "low": 2234.49,
+      "low": 2273.73,
       "close": 2293.61,
-      "volume": 1979957
+      "volume": 401399
     },
     {
       "date": "2022-11-30",
@@ -430,12 +430,12 @@
       "volume": 4781345
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "open": 5275.4,
       "high": 5682.55,
-      "low": 5220.55,
-      "close": 5241.55,
-      "volume": 1079884
+      "low": 5128.12,
+      "close": 5223.94,
+      "volume": 1278562
     }
   ],
   "aggregatedFrom": "1d"
