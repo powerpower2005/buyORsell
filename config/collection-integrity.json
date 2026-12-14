@@ -1,5 +1,5 @@
 {
-  "version": "1.1.8",
+  "version": "1.1.9",
   "quarantined": {
     "CRD:NTYSE": {
       "reason": "Invalid exchange and all 484 OHLCV rows copied from 000660:KRX; retain existing exclusion, do not infer replacement."
@@ -17,6 +17,110 @@
   "independentPriceTolerance": 0.02,
   "independentExceptions": [],
   "providerCorrections": [
+    {
+      "id": "ndx-indexnasdaq-2022-11-09-open-outside-range",
+      "symbol": "INDEXNASDAQ:NDX",
+      "before": {
+        "date": "2022-11-09",
+        "open": 11059.5,
+        "high": 11012.66,
+        "low": 10790.35,
+        "close": 10797.55,
+        "volume": 0
+      },
+      "after": {
+        "date": "2022-11-09",
+        "open": 10971.43,
+        "high": 11012.66,
+        "low": 10790.35,
+        "close": 10797.55,
+        "volume": 0
+      },
+      "reason": "GOOGLEFINANCE repeated the previous close outside the session range. Yahoo confirms the stored OHLC. Keep index volume zero.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/actions/runs/49342714593/artifacts/16783633948",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1667260800&period2=1706227200&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2026-12-15"
+    },
+    {
+      "id": "ndx-indexnasdaq-2022-12-22-open-outside-range",
+      "symbol": "INDEXNASDAQ:NDX",
+      "before": {
+        "date": "2022-12-22",
+        "open": 11235.88,
+        "high": 11114.23,
+        "low": 10784.02,
+        "close": 10956.14,
+        "volume": 0
+      },
+      "after": {
+        "date": "2022-12-22",
+        "open": 11099.36,
+        "high": 11114.23,
+        "low": 10784.02,
+        "close": 10956.14,
+        "volume": 0
+      },
+      "reason": "GOOGLEFINANCE repeated the previous close outside the session range. Yahoo confirms the stored OHLC. Keep index volume zero.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/actions/runs/49342714593/artifacts/16783633948",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1667260800&period2=1706227200&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2026-12-15"
+    },
+    {
+      "id": "ndx-indexnasdaq-2023-02-13-open-outside-range",
+      "symbol": "INDEXNASDAQ:NDX",
+      "before": {
+        "date": "2023-02-13",
+        "open": 12304.92,
+        "high": 12522.78,
+        "low": 12313.45,
+        "close": 12502.31,
+        "volume": 0
+      },
+      "after": {
+        "date": "2023-02-13",
+        "open": 12356.5,
+        "high": 12522.78,
+        "low": 12313.45,
+        "close": 12502.31,
+        "volume": 0
+      },
+      "reason": "GOOGLEFINANCE repeated the previous close outside the session range. Yahoo confirms the stored OHLC. Keep index volume zero.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/actions/runs/49342714593/artifacts/16783633948",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1667260800&period2=1706227200&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2026-12-15"
+    },
+    {
+      "id": "ndx-indexnasdaq-2024-01-24-open-outside-range",
+      "symbol": "INDEXNASDAQ:NDX",
+      "before": {
+        "date": "2024-01-24",
+        "open": 17404.21,
+        "high": 17665.26,
+        "low": 17481.97,
+        "close": 17499.3,
+        "volume": 0
+      },
+      "after": {
+        "date": "2024-01-24",
+        "open": 17562.32,
+        "high": 17665.26,
+        "low": 17481.97,
+        "close": 17499.3,
+        "volume": 0
+      },
+      "reason": "GOOGLEFINANCE repeated the previous close outside the session range. Yahoo confirms the stored OHLC. Keep index volume zero.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/actions/runs/49342714593/artifacts/16783633948",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1667260800&period2=1706227200&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2026-12-15"
+    },
     {
       "id": "ndx-indexnasdaq-2023-07-25-open-outside-range",
       "symbol": "INDEXNASDAQ:NDX",

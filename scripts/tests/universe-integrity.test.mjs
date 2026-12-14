@@ -73,6 +73,18 @@ test('reviewed NDX and MU rows keep the stored independently verified history', 
     assert.throws(() => applyReviewedCorrections([{...before,open:before.open+1}],symbol), /no longer matches/);
   }
 });
+test('December audit reconciles only the four exact NDX opening errors', () => {
+  const stored = JSON.parse(fs.readFileSync(new URL('../../data/NDX-INDEXNASDAQ/1d.json',import.meta.url)));
+  for (const date of ['2022-11-09','2022-12-22','2023-02-13','2024-01-24']) {
+    const i = stored.ohlcv.findIndex(b => b.date === date);
+    const bar = stored.ohlcv[i];
+    const raw = {...bar,open:stored.ohlcv[i-1].close};
+    assert.throws(() => assertFetchedBars([raw]), /Invalid OHLC/);
+    assert.deepEqual(applyReviewedCorrections([raw],stored.resolvedSymbol).bars,[bar]);
+    assert.deepEqual(applyReviewedCorrections([bar],stored.resolvedSymbol).applied,[]);
+    assert.throws(() => applyReviewedCorrections([{...raw,close:raw.close+1}],stored.resolvedSymbol),/no longer matches/);
+  }
+});
 test('NDX 2023-07-25 correction matches only the observed prior-close opening error', () => {
   const raw = {date:'2023-07-25',open:15448.02,high:15622.69,low:15482.04,close:15561.42,volume:0};
   const stored = JSON.parse(fs.readFileSync(new URL('../../data/NDX-INDEXNASDAQ/1d.json', import.meta.url)));

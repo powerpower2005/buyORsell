@@ -115,3 +115,7 @@ GitHub Pages는 원본 시세 `data/`와 웹 소스, 빌드 설정 등 배포 �
 버전: `batch_audit` 미버전 v1 → **2.0.0**, `history_refresh` **2.0.0 → 2.1.0**. Sheets 수집기/독립 검증 버전 3.1.0, 지표·시그널·추적 공식과 버전은 유지합니다.
 
 실제 배치 검증: [2026-11-16 실행](https://github.com/powerpower2005/buyORsell/actions/runs/43740333116)에서 20개 종목 전부 통과, 실패 0, 과거 날짜 보충 889개(보관 기간 앞부분 확장 포함), 새 거래일 봉 15개, 기존 봉 정정 0개를 확인했습니다. 검증 후 배치 데이터 커밋 `96de61d`가 생성됐습니다. 파일 누락·중간 거래일 누락·실패 시 커밋 금지는 26개 회귀 테스트에서 검증했습니다.
+
+## 2026-12-15 · 무결성 정책 1.1.9
+
+[전체 구간 재조회](https://github.com/powerpower2005/buyORsell/actions/runs/49342714593)에서 NDX의 2022-11-09, 2022-12-22, 2023-02-13, 2024-01-24 시가가 전일 종가로 반복되어 고가·저가 범위를 벗어났다. [Yahoo 일봉](https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1667260800&period2=1706227200&interval=1d&events=splits)과 저장 OHLC가 센트 단위까지 일치했다. 각 원본 OHLCV가 모두 일치할 때만 저장 시가를 적용한다. 다른 값은 재검토하며 지수 거래량 0과 독립 검증을 유지한다.
