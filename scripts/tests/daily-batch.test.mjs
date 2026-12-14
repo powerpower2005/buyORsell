@@ -146,3 +146,33 @@ test('committed recovery metadata survives missing-file restoration, mismatched 
   assert.throws(()=>committedHistory('root','file','AAPL:NASDAQ','1d',()=>JSON.stringify(original)),/identity/);
   assert.throws(()=>committedHistory('root','file','SOXX:NASDAQ','1d',()=>{throw Error('missing');}),/no readable/);
 });
+
+test('batch keeps dated evidence for absent and malformed references even after recovery',async t=>{
+  const {root,write}=fixture(t),ticker='AAPL:NASDAQ';
+  const q=quote(ticker,['2026-11-10','2026-11-11','2026-11-12']);
+  write('data/index.json',{entries:[{ticker,timeframe:'1d'}]});
+  for(const tf of ['1d','1w','1mo'])write('data/AAPL-NASDAQ/'+tf+'.json',q);
+  let calls=0;
+  const report=await runScheduledStaleRefresh({root,policy,retryFailed:true,pipeline:async()=>{
+    if(!calls++) compareIndependent(ticker,q.ohlcv,[q.ohlcv[0],{...q.ohlcv[2],close:null}],policy);
+    return {quote:q};
+  }});
+  const row=report.series[0];
+  assert.equal(row.status,'verified');
+  assert.equal(row.error_date,undefined);
+  assert.deepEqual(row.failed_attempts[0].reference_gaps,[{date:'2026-11-11',kind:'absent'},{date:'2026-11-12',kind:'invalid'}]);
+  assert.equal(row.failed_attempts[0].stored.close,100);
+  assert.ok(report.source_tags.includes("Validation:query1.finance.yahoo.com"));
+});
+test('failed attempts keep only allowed numeric fields and retain pass numbering',async t=>{
+  const {root,write}=fixture(t),ticker='GLW:NYSE';
+  write('data/index.json',{entries:[{ticker,timeframe:'1d'}]});
+  const report=await runScheduledStaleRefresh({root,policy,retryFailed:true,pipeline:async()=>{
+    throw Object.assign(Error('Invalid OHLC price bounds'),{barDate:'2024-10-15',primaryBar:{...bar('2024-10-15'),open:105,secret:'PRIVATE'},previousClose:105,details:['PRIVATE']});
+  }});
+  const row=report.series[0];
+  assert.deepEqual(row.failed_attempts.map(a=>a.attempt),[1,2]);
+  assert.equal(row.failed_attempts[0].primary.open,105);
+  assert.equal(row.failed_attempts[0].previous_close,105);
+  assert.ok(!JSON.stringify(report).includes('PRIVATE'));
+});

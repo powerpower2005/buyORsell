@@ -10,6 +10,8 @@ export function assertFetchedBars(bars, { start, end } = {}) {
     if (![bar.open,bar.high,bar.low,bar.close].every(v=>Number.isFinite(v)&&v>0) || bar.low>Math.min(bar.open,bar.close) || bar.high<Math.max(bar.open,bar.close) || bar.low>bar.high) {
       const error = new Error('Invalid OHLC price bounds');
       error.barDate = bar.date;
+      error.primaryBar = bar;
+      error.previousClose = bars[bars.indexOf(bar)-1]?.close;
       throw error;
     }
     if (bar.volume != null && (!Number.isFinite(bar.volume)||bar.volume<0)) throw new Error('Invalid OHLCV volume');

@@ -31,7 +31,7 @@ export function parseNaver(xml,symbol) {
 export function compareIndependent(ticker,bars,reference,policy=integrityPolicy(),domesticFallbackDates=[]) {
   const ref=new Map(reference.map(b=>[b.date,b]));
   const result={checked:0,unavailable:[],reviewed_disagreements:[],source_tags:['Validation:query1.finance.yahoo.com']};
-  for(const b of bars) {
+  for(const [index,b] of bars.entries()) {
     const other=ref.get(b.date);
     // Never use malformed independent prices to rewrite a valid primary observation.
     if(!usableReference(other,b)){result.unavailable.push(b.date);continue;}
@@ -41,7 +41,7 @@ export function compareIndependent(ticker,bars,reference,policy=integrityPolicy(
       if(!reviewed) {
         const source=domesticFallbackDates.includes(b.date)?'naver':'yahoo';
         const error=new Error(`Independent price/basis disagreement: ${ticker} ${b.date} (${mismatch}: GOOGLEFINANCE ${b[mismatch]}, ${source} ${other[mismatch]})`);
-        throw Object.assign(error,{barDate:b.date,details:['price',mismatch,b[mismatch],other[mismatch],source]});
+        throw Object.assign(error,{barDate:b.date,primaryBar:b,previousClose:bars[index-1]?.close,details:['price',mismatch,b[mismatch],other[mismatch],source]});
       }
       result.reviewed_disagreements.push(b.date);
     } else result.checked++;
@@ -54,8 +54,14 @@ export function compareIndependent(ticker,bars,reference,policy=integrityPolicy(
     error.barDate = error.missingDates[0];
     throw error;
   }
-  if(!result.checked) throw new Error('No usable independent price coverage');
-  if(result.unavailable.length) throw new Error('Independent price coverage incomplete');
+  if (!result.checked || result.unavailable.length) {
+    const error = new Error(result.checked ? 'Independent price coverage incomplete' : 'No usable independent price coverage');
+    error.barDate = result.unavailable[0];
+    error.referenceGaps = result.unavailable.map(date => ({
+      date, kind: ref.has(date) ? 'invalid' : 'absent',
+    }));
+    throw error;
+  }
   return result;
 }
 export async function verifyIndependent(ticker,bars,{fetchImpl=fetch,policy=integrityPolicy()}={}) {
