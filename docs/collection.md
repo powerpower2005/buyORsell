@@ -119,3 +119,7 @@ GitHub Pages는 원본 시세 `data/`와 웹 소스, 빌드 설정 등 배포 �
 ## 2026-12-15 · 무결성 정책 1.1.9
 
 [전체 구간 재조회](https://github.com/powerpower2005/buyORsell/actions/runs/49342714593)에서 NDX의 2022-11-09, 2022-12-22, 2023-02-13, 2024-01-24 시가가 전일 종가로 반복되어 고가·저가 범위를 벗어났다. [Yahoo 일봉](https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1667260800&period2=1706227200&interval=1d&events=splits)과 저장 OHLC가 센트 단위까지 일치했다. 각 원본 OHLCV가 모두 일치할 때만 저장 시가를 적용한다. 다른 값은 재검토하며 지수 거래량 0과 독립 검증을 유지한다.
+
+## 2026-12-15 · 무결성 정책 1.1.10
+
+[후속 검증](https://github.com/powerpower2005/buyORsell/actions/runs/49344011374)에서 NDX 2024-10-28의 가격 불일치와 29일 누락을 확인했다. Yahoo와 저장본의 28~30일 OHLC가 모두 일치했다. 28일은 확인한 원본 OHLCV만 정정하고, 정정 후 28일과 30일이 모두 일치해야 29일 저장본을 유지한다.

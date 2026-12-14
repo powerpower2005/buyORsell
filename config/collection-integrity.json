@@ -1,5 +1,5 @@
 {
-  "version": "1.1.9",
+  "version": "1.1.10",
   "quarantined": {
     "CRD:NTYSE": {
       "reason": "Invalid exchange and all 484 OHLCV rows copied from 000660:KRX; retain existing exclusion, do not infer replacement."
@@ -17,6 +17,32 @@
   "independentPriceTolerance": 0.02,
   "independentExceptions": [],
   "providerCorrections": [
+    {
+      "id": "ndx-indexnasdaq-2024-10-28-ohlc",
+      "symbol": "INDEXNASDAQ:NDX",
+      "before": {
+        "date": "2024-10-28",
+        "open": 20442.77,
+        "high": 20484.31,
+        "low": 20083.56,
+        "close": 20352.02,
+        "volume": 0
+      },
+      "after": {
+        "date": "2024-10-28",
+        "open": 20455.01,
+        "high": 20470.43,
+        "low": 20344.82,
+        "close": 20351.07,
+        "volume": 0
+      },
+      "reason": "The provider repeated the previous close with different OHLC before a missing session. Yahoo confirms all stored prices.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/actions/runs/49344011374/artifacts/16786011634",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1667260800&period2=1732233600&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2026-12-15"
+    },
     {
       "id": "ndx-indexnasdaq-2022-11-09-open-outside-range",
       "symbol": "INDEXNASDAQ:NDX",
@@ -742,6 +768,41 @@
     }
   ],
   "providerAdditions": [
+    {
+      "id": "ndx-indexnasdaq-2024-10-29-retain-verified-session",
+      "symbol": "INDEXNASDAQ:NDX",
+      "bar": {
+        "date": "2024-10-29",
+        "open": 20369.08,
+        "high": 20600.1,
+        "low": 20294.58,
+        "close": 20550.65,
+        "volume": 0
+      },
+      "anchors": [
+        {
+          "date": "2024-10-28",
+          "open": 20455.01,
+          "high": 20470.43,
+          "low": 20344.82,
+          "close": 20351.07,
+          "volume": 0
+        },
+        {
+          "date": "2024-10-30",
+          "open": 20510.92,
+          "high": 20559.52,
+          "low": 20378.75,
+          "close": 20387.7,
+          "volume": 0
+        }
+      ],
+      "reason": "Retain the independently verified session only between the verified October 28 and 30 bars.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/actions/runs/49344011374/artifacts/16786011634",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1667260800&period2=1732233600&interval=1d&events=splits"
+      ]
+    },
     {
       "id": "aapl-nasdaq-2026-11-27-early-close",
       "symbol": "NASDAQ:AAPL",

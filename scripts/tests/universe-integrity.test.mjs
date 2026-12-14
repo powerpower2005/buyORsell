@@ -104,6 +104,16 @@ test('missing-session insertion requires current neighbor evidence and respects 
   assert.throws(()=>applyReviewedCorrections([{...a,close:100.5},c],'KRX:010120',p),/anchors/);
   assert.deepEqual(applyReviewedCorrections([c],'KRX:010120',p).bars,[c]);
 });
+test('October 2024 NDX gap requires verified neighbors after exact correction', () => {
+  const stored = JSON.parse(fs.readFileSync(new URL('../../data/NDX-INDEXNASDAQ/1d.json',import.meta.url)));
+  const [p,q,r] = stored.ohlcv.filter(b=>b.date>='2024-10-28' && b.date<='2024-10-30');
+  const raw = {...p,open:20442.77,high:20484.31,low:20083.56,close:20352.02};
+  const apply = bars=>applyReviewedCorrections(bars,stored.resolvedSymbol);
+  assert.deepEqual(apply([raw,r]).bars,[p,q,r]);
+  assert.deepEqual(apply([p,q,r]).applied,[]);
+  assert.throws(()=>apply([{...raw,low:20084},r]),/no longer matches/);
+  assert.throws(()=>apply([raw,{...r,high:20560}]),/anchors/);
+});
 test('retain the verified NDX session only with matching neighboring bars', () => {
   const stored = JSON.parse(fs.readFileSync(new URL('../../data/NDX-INDEXNASDAQ/1d.json',import.meta.url)));
   const dates = ['2025-09-24', '2025-09-25', '2025-09-26'];
