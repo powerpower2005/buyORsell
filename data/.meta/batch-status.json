@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "run_id": "49646019349",
+  "checked_at": "2026-12-15T20:59:46.382Z",
+  "blocked": [],
+  "source_tags": [
+    "GitHub:powerpower2005/buyORsell",
+    "GoogleFinance:GOOGLEFINANCE",
+    "GoogleSheets:sheets.googleapis.com",
+    "Validation:query1.finance.yahoo.com",
+    "Validation:fchart.stock.naver.com",
+    "YahooFinance:query1.finance.yahoo.com",
+    "NaverFinance:fchart.stock.naver.com",
+    "Nasdaq:api.nasdaq.com"
+  ]
+}
