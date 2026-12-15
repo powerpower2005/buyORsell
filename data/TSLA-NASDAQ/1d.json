@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:TSLA",
-  "fetchedAt": "2026-12-08T21:06:42.871Z",
-  "lastBarDate": "2026-12-07",
+  "fetchedAt": "2026-12-15T13:33:15.931Z",
+  "lastBarDate": "2026-12-14",
   "barCount": 1029,
-  "checksum": "dfbac747",
+  "checksum": "a3bc017e",
   "ohlcv": [
-    {
-      "date": "2022-10-31",
-      "open": 226.19,
-      "high": 229.85,
-      "low": 221.94,
-      "close": 227.54,
-      "volume": 61554341
-    },
-    {
-      "date": "2022-11-01",
-      "open": 234.05,
-      "high": 237.4,
-      "low": 227.28,
-      "close": 227.82,
-      "volume": 62688822
-    },
-    {
-      "date": "2022-11-02",
-      "open": 226.04,
-      "high": 227.87,
-      "low": 214.82,
-      "close": 214.98,
-      "volume": 63070293
-    },
-    {
-      "date": "2022-11-03",
-      "open": 211.36,
-      "high": 221.2,
-      "low": 210.14,
-      "close": 215.31,
-      "volume": 56538848
-    },
-    {
-      "date": "2022-11-04",
-      "open": 222.6,
-      "high": 223.8,
-      "low": 203.08,
-      "close": 207.47,
-      "volume": 98622212
-    },
     {
       "date": "2022-11-07",
       "open": 208.65,
@@ -3941,11 +3901,11 @@
     },
     {
       "date": "2024-10-15",
-      "open": 220.13,
-      "high": 221.91,
-      "low": 213.74,
-      "close": 219.16,
-      "volume": 1875459
+      "open": 220.01,
+      "high": 224.26,
+      "low": 217.12,
+      "close": 219.57,
+      "volume": 62988787
     },
     {
       "date": "2024-10-16",
@@ -8242,6 +8202,46 @@
       "low": 357.7,
       "close": 368.12,
       "volume": 73632411
+    },
+    {
+      "date": "2026-12-08",
+      "open": 360.03,
+      "high": 366.54,
+      "low": 351.93,
+      "close": 364.7,
+      "volume": 41209608
+    },
+    {
+      "date": "2026-12-09",
+      "open": 359.58,
+      "high": 361.2,
+      "low": 348.17,
+      "close": 349.02,
+      "volume": 38895940
+    },
+    {
+      "date": "2026-12-10",
+      "open": 349.3,
+      "high": 362.45,
+      "low": 345.75,
+      "close": 347.87,
+      "volume": 32809229
+    },
+    {
+      "date": "2026-12-11",
+      "open": 345.82,
+      "high": 352.95,
+      "low": 343.6,
+      "close": 349.17,
+      "volume": 31272602
+    },
+    {
+      "date": "2026-12-14",
+      "open": 357.1,
+      "high": 370.58,
+      "low": 349.03,
+      "close": 362.57,
+      "volume": 44133589
     }
   ],
   "collection_version": "3.1.2",
@@ -8253,13 +8253,13 @@
     "Nasdaq:api.nasdaq.com"
   ],
   "integrity_verification": {
-    "checked": 1029,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-08T21:06:43.055Z"
+    "verified_at": "2026-12-15T13:33:16.108Z"
   },
   "provider_corrections": [
     "universe-v1-TSLA-NASDAQ-2025-05-22",

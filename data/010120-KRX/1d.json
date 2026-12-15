@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "KRX:010120",
-  "fetchedAt": "2026-12-08T21:02:36.253Z",
-  "lastBarDate": "2026-12-08",
+  "fetchedAt": "2026-12-15T13:29:15.519Z",
+  "lastBarDate": "2026-12-15",
   "barCount": 1001,
-  "checksum": "d7bf411d",
+  "checksum": "27aa6a58",
   "ohlcv": [
-    {
-      "date": "2022-10-31",
-      "open": 10560,
-      "high": 11040,
-      "low": 10460,
-      "close": 11000,
-      "volume": 279953
-    },
-    {
-      "date": "2022-11-01",
-      "open": 11040,
-      "high": 11520,
-      "low": 10820,
-      "close": 11280,
-      "volume": 205975
-    },
-    {
-      "date": "2022-11-02",
-      "open": 11200,
-      "high": 11380,
-      "low": 10700,
-      "close": 10720,
-      "volume": 166515
-    },
-    {
-      "date": "2022-11-03",
-      "open": 10580,
-      "high": 10900,
-      "low": 10540,
-      "close": 10820,
-      "volume": 86508
-    },
-    {
-      "date": "2022-11-04",
-      "open": 10720,
-      "high": 11040,
-      "low": 10660,
-      "close": 10800,
-      "volume": 64150
-    },
     {
       "date": "2022-11-07",
       "open": 10800,
@@ -8018,6 +7978,46 @@
       "low": 146800,
       "close": 153400,
       "volume": 685485
+    },
+    {
+      "date": "2026-12-09",
+      "open": 149200,
+      "high": 155300,
+      "low": 147600,
+      "close": 153000,
+      "volume": 532168
+    },
+    {
+      "date": "2026-12-10",
+      "open": 159000,
+      "high": 159600,
+      "low": 151000,
+      "close": 153500,
+      "volume": 600989
+    },
+    {
+      "date": "2026-12-11",
+      "open": 145300,
+      "high": 147000,
+      "low": 142100,
+      "close": 142900,
+      "volume": 623330
+    },
+    {
+      "date": "2026-12-14",
+      "open": 144100,
+      "high": 145600,
+      "low": 140200,
+      "close": 143900,
+      "volume": 436709
+    },
+    {
+      "date": "2026-12-15",
+      "open": 142000,
+      "high": 145800,
+      "low": 140300,
+      "close": 145600,
+      "volume": 481247
     }
   ],
   "collection_version": "3.1.2",
@@ -8030,7 +8030,7 @@
     "NaverFinance:fchart.stock.naver.com"
   ],
   "integrity_verification": {
-    "checked": 1001,
+    "checked": 1006,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
@@ -8041,10 +8041,9 @@
       "2024-01-15",
       "2024-10-14",
       "2024-11-07",
-      "2025-09-19",
-      "2026-12-08"
+      "2025-09-19"
     ],
-    "verified_at": "2026-12-08T21:02:37.727Z"
+    "verified_at": "2026-12-15T13:29:16.625Z"
   },
   "provider_corrections": [
     "universe-v2-010120-KRX-2024-11-07",

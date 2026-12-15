@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:HOOD",
-  "fetchedAt": "2026-12-08T21:03:58.972Z",
-  "lastBarDate": "2026-12-07",
+  "fetchedAt": "2026-12-15T13:30:35.839Z",
+  "lastBarDate": "2026-12-14",
   "barCount": 1029,
-  "checksum": "338757ea",
+  "checksum": "16d62546",
   "ohlcv": [
-    {
-      "date": "2022-10-31",
-      "open": 11.45,
-      "high": 12.36,
-      "low": 11.36,
-      "close": 11.68,
-      "volume": 12545251
-    },
-    {
-      "date": "2022-11-01",
-      "open": 12.02,
-      "high": 12.16,
-      "low": 11.63,
-      "close": 11.92,
-      "volume": 8745142
-    },
-    {
-      "date": "2022-11-02",
-      "open": 11.88,
-      "high": 12.02,
-      "low": 11.32,
-      "close": 11.4,
-      "volume": 14620355
-    },
-    {
-      "date": "2022-11-03",
-      "open": 11.85,
-      "high": 12.76,
-      "low": 11.5,
-      "close": 12.33,
-      "volume": 22831723
-    },
-    {
-      "date": "2022-11-04",
-      "open": 12.47,
-      "high": 12.59,
-      "low": 11.82,
-      "close": 12.28,
-      "volume": 10887043
-    },
     {
       "date": "2022-11-07",
       "open": 12.4,
@@ -8242,6 +8202,46 @@
       "low": 66.6,
       "close": 69.09,
       "volume": 19124551
+    },
+    {
+      "date": "2026-12-08",
+      "open": 70.13,
+      "high": 70.16,
+      "low": 67.29,
+      "close": 69.38,
+      "volume": 16746876
+    },
+    {
+      "date": "2026-12-09",
+      "open": 70.85,
+      "high": 74.49,
+      "low": 70.7,
+      "close": 74.35,
+      "volume": 24344507
+    },
+    {
+      "date": "2026-12-10",
+      "open": 73.08,
+      "high": 75.3,
+      "low": 69.08,
+      "close": 69.2,
+      "volume": 18853424
+    },
+    {
+      "date": "2026-12-11",
+      "open": 67.77,
+      "high": 68.69,
+      "low": 66.48,
+      "close": 67.13,
+      "volume": 17077322
+    },
+    {
+      "date": "2026-12-14",
+      "open": 67.07,
+      "high": 68.43,
+      "low": 66.53,
+      "close": 66.95,
+      "volume": 13310818
     }
   ],
   "collection_version": "3.1.2",
@@ -8251,13 +8251,13 @@
     "Validation:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1029,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-08T21:03:59.127Z"
+    "verified_at": "2026-12-15T13:30:36.034Z"
   },
   "provider_corrections": [],
   "data_recovery": {

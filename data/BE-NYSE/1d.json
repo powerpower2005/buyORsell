@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:BE",
-  "fetchedAt": "2026-12-08T21:03:10.011Z",
-  "lastBarDate": "2026-12-07",
+  "fetchedAt": "2026-12-15T13:29:48.175Z",
+  "lastBarDate": "2026-12-14",
   "barCount": 1029,
-  "checksum": "d63fac27",
+  "checksum": "bf6b6f95",
   "ohlcv": [
-    {
-      "date": "2022-10-31",
-      "open": 18.3,
-      "high": 18.88,
-      "low": 18.2,
-      "close": 18.71,
-      "volume": 1998373
-    },
-    {
-      "date": "2022-11-01",
-      "open": 19.42,
-      "high": 19.72,
-      "low": 18.24,
-      "close": 18.27,
-      "volume": 2601694
-    },
-    {
-      "date": "2022-11-02",
-      "open": 18.25,
-      "high": 18.45,
-      "low": 17.27,
-      "close": 17.33,
-      "volume": 2326522
-    },
-    {
-      "date": "2022-11-03",
-      "open": 17.2,
-      "high": 17.73,
-      "low": 17.03,
-      "close": 17.23,
-      "volume": 2812843
-    },
-    {
-      "date": "2022-11-04",
-      "open": 19.33,
-      "high": 20.94,
-      "low": 18.05,
-      "close": 19.24,
-      "volume": 6136576
-    },
     {
       "date": "2022-11-07",
       "open": 19.5,
@@ -8242,6 +8202,46 @@
       "low": 189.64,
       "close": 195.27,
       "volume": 14917399
+    },
+    {
+      "date": "2026-12-08",
+      "open": 196.96,
+      "high": 197.5,
+      "low": 182.02,
+      "close": 188.74,
+      "volume": 12357803
+    },
+    {
+      "date": "2026-12-09",
+      "open": 188.04,
+      "high": 198.42,
+      "low": 187.68,
+      "close": 193.59,
+      "volume": 10847747
+    },
+    {
+      "date": "2026-12-10",
+      "open": 189.32,
+      "high": 194.8,
+      "low": 179.81,
+      "close": 180.31,
+      "volume": 11780572
+    },
+    {
+      "date": "2026-12-11",
+      "open": 180,
+      "high": 181.33,
+      "low": 170.91,
+      "close": 175.94,
+      "volume": 9918111
+    },
+    {
+      "date": "2026-12-14",
+      "open": 176.46,
+      "high": 186.68,
+      "low": 174.8,
+      "close": 176.65,
+      "volume": 10114846
     }
   ],
   "collection_version": "3.1.2",
@@ -8253,13 +8253,13 @@
     "Nasdaq:api.nasdaq.com"
   ],
   "integrity_verification": {
-    "checked": 1029,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-08T21:03:10.188Z"
+    "verified_at": "2026-12-15T13:29:48.347Z"
   },
   "provider_corrections": [
     "universe-v1-BE-NYSE-2025-05-22",

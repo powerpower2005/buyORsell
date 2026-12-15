@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:MU",
-  "fetchedAt": "2026-12-08T21:05:05.308Z",
-  "lastBarDate": "2026-12-07",
+  "fetchedAt": "2026-12-15T13:31:40.666Z",
+  "lastBarDate": "2026-12-14",
   "barCount": 1029,
-  "checksum": "49f0ea3c",
+  "checksum": "ee6936c4",
   "ohlcv": [
-    {
-      "date": "2022-10-31",
-      "open": 53.91,
-      "high": 54.93,
-      "low": 53.17,
-      "close": 54.1,
-      "volume": 15932482
-    },
-    {
-      "date": "2022-11-01",
-      "open": 55.09,
-      "high": 55.44,
-      "low": 54.11,
-      "close": 54.86,
-      "volume": 11729707
-    },
-    {
-      "date": "2022-11-02",
-      "open": 54.74,
-      "high": 56.27,
-      "low": 53.42,
-      "close": 53.45,
-      "volume": 17305837
-    },
-    {
-      "date": "2022-11-03",
-      "open": 52.71,
-      "high": 54.37,
-      "low": 51.91,
-      "close": 53.48,
-      "volume": 12769249
-    },
-    {
-      "date": "2022-11-04",
-      "open": 55.26,
-      "high": 56.91,
-      "low": 54.82,
-      "close": 56.16,
-      "volume": 18882663
-    },
     {
       "date": "2022-11-07",
       "open": 56.43,
@@ -8242,6 +8202,46 @@
       "low": 653.88,
       "close": 678.12,
       "volume": 31041094
+    },
+    {
+      "date": "2026-12-08",
+      "open": 682.31,
+      "high": 688.56,
+      "low": 658.35,
+      "close": 665.15,
+      "volume": 25349153
+    },
+    {
+      "date": "2026-12-09",
+      "open": 664.65,
+      "high": 739.76,
+      "low": 664.01,
+      "close": 739.08,
+      "volume": 50329145
+    },
+    {
+      "date": "2026-12-10",
+      "open": 725.61,
+      "high": 776.73,
+      "low": 705,
+      "close": 709.77,
+      "volume": 46845293
+    },
+    {
+      "date": "2026-12-11",
+      "open": 727.78,
+      "high": 764.42,
+      "low": 719.56,
+      "close": 756.75,
+      "volume": 43555776
+    },
+    {
+      "date": "2026-12-14",
+      "open": 765.26,
+      "high": 806.34,
+      "low": 738.27,
+      "close": 739.65,
+      "volume": 42083412
     }
   ],
   "collection_version": "3.1.2",
@@ -8252,13 +8252,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1029,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-08T21:05:05.488Z"
+    "verified_at": "2026-12-15T13:31:40.864Z"
   },
   "provider_corrections": [
     "universe-v1-MU-NASDAQ-2025-05-22"

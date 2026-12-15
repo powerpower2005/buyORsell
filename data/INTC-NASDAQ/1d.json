@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:INTC",
-  "fetchedAt": "2026-12-08T21:04:15.110Z",
-  "lastBarDate": "2026-12-07",
+  "fetchedAt": "2026-12-15T13:30:51.656Z",
+  "lastBarDate": "2026-12-14",
   "barCount": 1029,
-  "checksum": "7023fc77",
+  "checksum": "6bd85460",
   "ohlcv": [
-    {
-      "date": "2022-10-31",
-      "open": 29.08,
-      "high": 29.18,
-      "low": 28.05,
-      "close": 28.43,
-      "volume": 59507744
-    },
-    {
-      "date": "2022-11-01",
-      "open": 28.8,
-      "high": 28.85,
-      "low": 27.89,
-      "close": 28.3,
-      "volume": 44418730
-    },
-    {
-      "date": "2022-11-02",
-      "open": 28.27,
-      "high": 28.85,
-      "low": 27.41,
-      "close": 27.42,
-      "volume": 51956099
-    },
-    {
-      "date": "2022-11-03",
-      "open": 27.45,
-      "high": 27.88,
-      "low": 27.17,
-      "close": 27.39,
-      "volume": 39678189
-    },
-    {
-      "date": "2022-11-04",
-      "open": 27.57,
-      "high": 28.24,
-      "low": 27.41,
-      "close": 28.2,
-      "volume": 43051927
-    },
     {
       "date": "2022-11-07",
       "open": 28.36,
@@ -8242,6 +8202,46 @@
       "low": 54.36,
       "close": 55.64,
       "volume": 86234914
+    },
+    {
+      "date": "2026-12-08",
+      "open": 56.17,
+      "high": 56.38,
+      "low": 54.08,
+      "close": 55.35,
+      "volume": 67559299
+    },
+    {
+      "date": "2026-12-09",
+      "open": 54.71,
+      "high": 57.61,
+      "low": 54.62,
+      "close": 57.55,
+      "volume": 84250869
+    },
+    {
+      "date": "2026-12-10",
+      "open": 55.67,
+      "high": 56.99,
+      "low": 53.18,
+      "close": 53.28,
+      "volume": 91293898
+    },
+    {
+      "date": "2026-12-11",
+      "open": 53.68,
+      "high": 55.22,
+      "low": 52.9,
+      "close": 54.65,
+      "volume": 80294830
+    },
+    {
+      "date": "2026-12-14",
+      "open": 54.24,
+      "high": 55.3,
+      "low": 51.78,
+      "close": 51.86,
+      "volume": 88454240
     }
   ],
   "collection_version": "3.1.2",
@@ -8252,13 +8252,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1029,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-08T21:04:15.312Z"
+    "verified_at": "2026-12-15T13:30:51.856Z"
   },
   "provider_corrections": [
     "intc-nasdaq-2024-10-15-repeated-prior-session",

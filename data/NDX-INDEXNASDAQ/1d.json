@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "INDEXNASDAQ:NDX",
-  "fetchedAt": "2026-12-08T03:20:25.967Z",
-  "lastBarDate": "2026-12-07",
+  "fetchedAt": "2026-12-15T13:31:56.631Z",
+  "lastBarDate": "2026-12-14",
   "barCount": 1029,
-  "checksum": "1244d1a",
+  "checksum": "58028b67",
   "ohlcv": [
-    {
-      "date": "2022-10-31",
-      "open": 11465.21,
-      "high": 11482.99,
-      "low": 11331.26,
-      "close": 11405.57,
-      "volume": 0
-    },
-    {
-      "date": "2022-11-01",
-      "open": 11571.53,
-      "high": 11574.39,
-      "low": 11278.28,
-      "close": 11288.95,
-      "volume": 0
-    },
-    {
-      "date": "2022-11-02",
-      "open": 11300.27,
-      "high": 11410.91,
-      "low": 10903.48,
-      "close": 10906.34,
-      "volume": 0
-    },
-    {
-      "date": "2022-11-03",
-      "open": 10769.43,
-      "high": 10852.18,
-      "low": 10680.83,
-      "close": 10690.6,
-      "volume": 0
-    },
-    {
-      "date": "2022-11-04",
-      "open": 10911.99,
-      "high": 10934.62,
-      "low": 10632.39,
-      "close": 10857.03,
-      "volume": 0
-    },
     {
       "date": "2022-11-07",
       "open": 10900.84,
@@ -3661,7 +3621,7 @@
     },
     {
       "date": "2024-08-26",
-      "open": 19720.87,
+      "open": 19679.24,
       "high": 19726.9,
       "low": 19437.34,
       "close": 19516.44,
@@ -5541,7 +5501,7 @@
     },
     {
       "date": "2025-08-05",
-      "open": 23188.61,
+      "open": 23235.32,
       "high": 23286.05,
       "low": 23008.14,
       "close": 23018.56,
@@ -8242,6 +8202,46 @@
       "low": 26342.65,
       "close": 26454.18,
       "volume": 0
+    },
+    {
+      "date": "2026-12-08",
+      "open": 26560.38,
+      "high": 26785.72,
+      "low": 26456.17,
+      "close": 26691.38,
+      "volume": 0
+    },
+    {
+      "date": "2026-12-09",
+      "open": 26573.71,
+      "high": 26914.26,
+      "low": 26352.27,
+      "close": 26852.44,
+      "volume": 0
+    },
+    {
+      "date": "2026-12-10",
+      "open": 26588.46,
+      "high": 26995,
+      "low": 25946.64,
+      "close": 25980.12,
+      "volume": 0
+    },
+    {
+      "date": "2026-12-11",
+      "open": 26015.51,
+      "high": 26496.61,
+      "low": 25946.83,
+      "close": 26312.85,
+      "volume": 0
+    },
+    {
+      "date": "2026-12-14",
+      "open": 26348.99,
+      "high": 26700.73,
+      "low": 25947.61,
+      "close": 25951.63,
+      "volume": 0
     }
   ],
   "collection_version": "3.1.2",
@@ -8252,17 +8252,16 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1032,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-08T03:20:26.109Z"
+    "verified_at": "2026-12-15T13:31:56.862Z"
   },
   "provider_corrections": [
-    "ndx-indexnasdaq-2023-07-25-open-outside-range",
-    "universe-v1-NDX-INDEXNASDAQ-2024-01-24"
+    "ndx-indexnasdaq-2024-01-24-open-outside-range"
   ],
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",

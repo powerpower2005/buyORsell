@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "KRX:009150",
-  "fetchedAt": "2026-12-08T21:02:18.692Z",
-  "lastBarDate": "2026-12-08",
-  "barCount": 1004,
-  "checksum": "f9e4c50d",
+  "fetchedAt": "2026-12-15T13:28:58.661Z",
+  "lastBarDate": "2026-12-14",
+  "barCount": 1003,
+  "checksum": "74fe1d17",
   "ohlcv": [
-    {
-      "date": "2022-10-31",
-      "open": 119000,
-      "high": 122500,
-      "low": 118000,
-      "close": 121000,
-      "volume": 490204
-    },
-    {
-      "date": "2022-11-01",
-      "open": 121000,
-      "high": 121500,
-      "low": 117500,
-      "close": 121000,
-      "volume": 507305
-    },
-    {
-      "date": "2022-11-02",
-      "open": 119500,
-      "high": 121500,
-      "low": 118500,
-      "close": 121000,
-      "volume": 418288
-    },
-    {
-      "date": "2022-11-03",
-      "open": 118500,
-      "high": 122000,
-      "low": 117000,
-      "close": 120500,
-      "volume": 427625
-    },
-    {
-      "date": "2022-11-04",
-      "open": 119000,
-      "high": 124000,
-      "low": 118500,
-      "close": 123500,
-      "volume": 395605
-    },
     {
       "date": "2022-11-07",
       "open": 124000,
@@ -8042,6 +8002,38 @@
       "low": 915000,
       "close": 968000,
       "volume": 715331
+    },
+    {
+      "date": "2026-12-09",
+      "open": 938000,
+      "high": 974000,
+      "low": 930000,
+      "close": 947000,
+      "volume": 386450
+    },
+    {
+      "date": "2026-12-10",
+      "open": 999000,
+      "high": 1010000,
+      "low": 950000,
+      "close": 975000,
+      "volume": 737926
+    },
+    {
+      "date": "2026-12-11",
+      "open": 910000,
+      "high": 915000,
+      "low": 891000,
+      "close": 895000,
+      "volume": 548283
+    },
+    {
+      "date": "2026-12-14",
+      "open": 916000,
+      "high": 924000,
+      "low": 905000,
+      "close": 914000,
+      "volume": 282448
     }
   ],
   "collection_version": "3.1.2",
@@ -8052,7 +8044,7 @@
     "Validation:fchart.stock.naver.com"
   ],
   "integrity_verification": {
-    "checked": 1004,
+    "checked": 1008,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
@@ -8064,10 +8056,9 @@
       "2023-02-01",
       "2023-02-06",
       "2025-09-19",
-      "2026-03-27",
-      "2026-12-08"
+      "2026-03-27"
     ],
-    "verified_at": "2026-12-08T21:02:20.210Z"
+    "verified_at": "2026-12-15T13:28:59.868Z"
   },
   "provider_corrections": []
 }

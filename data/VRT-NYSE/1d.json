@@ -6,51 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:VRT",
-  "fetchedAt": "2026-12-08T21:06:59.611Z",
-  "lastBarDate": "2026-12-07",
+  "fetchedAt": "2026-12-15T13:33:31.844Z",
+  "lastBarDate": "2026-12-14",
   "barCount": 1029,
-  "checksum": "a226bac1",
+  "checksum": "748b0eef",
   "ohlcv": [
-    {
-      "date": "2022-10-31",
-      "open": 14.88,
-      "high": 15.03,
-      "low": 14.26,
-      "close": 14.31,
-      "volume": 4395228
-    },
-    {
-      "date": "2022-11-01",
-      "open": 14.65,
-      "high": 14.93,
-      "low": 14.2,
-      "close": 14.84,
-      "volume": 4321223
-    },
-    {
-      "date": "2022-11-02",
-      "open": 14.72,
-      "high": 14.85,
-      "low": 14.05,
-      "close": 14.08,
-      "volume": 3673477
-    },
-    {
-      "date": "2022-11-03",
-      "open": 13.8,
-      "high": 14.37,
-      "low": 13.74,
-      "close": 13.92,
-      "volume": 5025904
-    },
-    {
-      "date": "2022-11-04",
-      "open": 14.31,
-      "high": 14.41,
-      "low": 13.64,
-      "close": 14.18,
-      "volume": 3230830
-    },
     {
       "date": "2022-11-07",
       "open": 14.83,
@@ -8242,6 +8202,46 @@
       "low": 172.9,
       "close": 174.77,
       "volume": 7883967
+    },
+    {
+      "date": "2026-12-08",
+      "open": 175.79,
+      "high": 179.06,
+      "low": 170.05,
+      "close": 178.85,
+      "volume": 5008078
+    },
+    {
+      "date": "2026-12-09",
+      "open": 178.33,
+      "high": 185.59,
+      "low": 177.68,
+      "close": 185.03,
+      "volume": 4128316
+    },
+    {
+      "date": "2026-12-10",
+      "open": 180.4,
+      "high": 185.06,
+      "low": 170.1,
+      "close": 170.46,
+      "volume": 6043468
+    },
+    {
+      "date": "2026-12-11",
+      "open": 171.22,
+      "high": 173.51,
+      "low": 166.16,
+      "close": 172.29,
+      "volume": 4852352
+    },
+    {
+      "date": "2026-12-14",
+      "open": 171.38,
+      "high": 179.06,
+      "low": 170.25,
+      "close": 170.58,
+      "volume": 4331881
     }
   ],
   "collection_version": "3.1.2",
@@ -8252,13 +8252,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1029,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-08T21:06:59.796Z"
+    "verified_at": "2026-12-15T13:33:32.084Z"
   },
   "provider_corrections": [
     "universe-v1-VRT-NYSE-2025-05-22",

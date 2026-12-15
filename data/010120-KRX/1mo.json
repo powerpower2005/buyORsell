@@ -32,26 +32,18 @@
     }
   },
   "resolvedSymbol": "KRX:010120",
-  "fetchedAt": "2026-12-08T21:02:36.253Z",
-  "lastBarDate": "2026-12-08",
-  "barCount": 51,
-  "checksum": "91bed6b7",
+  "fetchedAt": "2026-12-15T13:29:15.519Z",
+  "lastBarDate": "2026-12-15",
+  "barCount": 50,
+  "checksum": "43d8bdf2",
   "ohlcv": [
     {
-      "date": "2022-10-31",
-      "open": 10560,
-      "high": 11040,
-      "low": 10460,
-      "close": 11000,
-      "volume": 279953
-    },
-    {
       "date": "2022-11-30",
-      "open": 11040,
+      "open": 10800,
       "high": 12240,
       "low": 10460,
       "close": 11540,
-      "volume": 2578778
+      "volume": 2055630
     },
     {
       "date": "2022-12-29",
@@ -438,12 +430,12 @@
       "volume": 14808081
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-15",
       "open": 136100,
       "high": 174900,
       "low": 134600,
-      "close": 153400,
-      "volume": 7189369
+      "close": 145600,
+      "volume": 9863812
     }
   ],
   "aggregatedFrom": "1d"
