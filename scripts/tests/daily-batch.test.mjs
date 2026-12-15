@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {runScheduledStaleRefresh,historyChanges,buildMarkdown,batchFailureAnnotation,previousFailedBatch} from '../scheduled-stale-refresh.mjs';
+import {writeBatchStatus,runScheduledStaleRefresh,historyChanges,buildMarkdown,batchFailureAnnotation,previousFailedBatch} from '../scheduled-stale-refresh.mjs';
 import {persistQuote,quoteHash} from '../validate-and-merge.mjs';
 import {batchHistoryOptions,committedHistory} from '../lib/history-refresh.mjs';
 import {compareIndependent} from '../lib/independent-prices.mjs';
@@ -175,4 +175,32 @@ test('failed attempts keep only allowed numeric fields and retain pass numbering
   assert.equal(row.failed_attempts[0].primary.open,105);
   assert.equal(row.failed_attempts[0].previous_close,105);
   assert.ok(!JSON.stringify(report).includes('PRIVATE'));
+});
+
+test('partial publication restores failed daily, aggregates, metadata and index across retries',async t=>{
+  const {root,write}=fixture(t), good='AAPL:NASDAQ',bad='TSLA:NASDAQ';
+  const entries=[good,bad].map(ticker=>({ticker,timeframe:'1d'}));
+  const read=file=>JSON.parse(fs.readFileSync(path.join(root,file)));
+  write('data/index.json',{entries});
+  write('data/TSLA-NASDAQ/1d.json',{old:true});
+  const report=await runScheduledStaleRefresh({root,policy,retryFailed:true,pipeline:async({ticker})=>{
+    const q=quote(ticker,['2026-12-11']);
+    if(ticker===bad) assert.deepEqual(read('data/TSLA-NASDAQ/1d.json'),{old:true});
+    const index=read('data/index.json');
+    index.entries.find(x=>x.ticker===ticker).fresh=true;
+    write('data/index.json',index);
+    for(const tf of ['1d','1w','1mo']) write('data/'+ticker.replace(':','-')+'/'+tf+'.json',q);
+    if(ticker===bad){
+      write('data/.meta/TSLA-NASDAQ/1d.status.json',{status:'ready'});
+      throw Error('Invalid aggregate');
+    }
+    return {quote:q};
+  }});
+  writeBatchStatus(root,report);
+  assert.deepEqual(read('data/.meta/batch-status.json').blocked,[bad]);
+  assert.deepEqual(read('data/index.json').entries,[{...entries[0],fresh:true},entries[1]]);
+  assert.deepEqual(read('data/TSLA-NASDAQ/1d.json'),{old:true});
+  assert.ok(!fs.existsSync(path.join(root,'data/TSLA-NASDAQ/1w.json')));
+  assert.ok(!fs.existsSync(path.join(root,'data/.meta/TSLA-NASDAQ/1d.status.json')));
+  assert.equal(read('data/AAPL-NASDAQ/1mo.json').ticker,good);
 });

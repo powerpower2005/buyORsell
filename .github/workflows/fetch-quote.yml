@@ -357,6 +357,10 @@ jobs:
           # Sync onto origin before commit; merge shared catalog JSON on retry.
           bash scripts/git-commit-push-data.sh "$MSG" data/
 
+      - name: Report blocked series after verified publication
+        if: steps.cron_refresh.outputs.partial == 'true'
+        run: exit 1
+
       - name: Comment on issue
         if: github.event_name == 'issues' && steps.parse.outputs.skip == 'false'
         uses: actions/github-script@v7

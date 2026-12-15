@@ -8,7 +8,7 @@ import {integrityPolicy} from './lib/universe-integrity.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const fields=['open','high','low','close','volume'];
-const batchVersion='2.3.0';
+const batchVersion='2.4.0';
 const retryable = /^(GOOGLEFINANCE returned no parseable OHLCV rows$|Independent price\/basis disagreement: |Missing trading dates confirmed by independent provider: |Full-history refresh missing \d+ stored dates; explicit data repair required$)/;
 export function historyChanges(before,after) {
   const old=new Map((before?.ohlcv??[]).map(b=>[b.date,b]));
@@ -43,12 +43,33 @@ function attemptEvidence(error, attempt, before) {
   };
 }
 
-async function refreshDaily(pipeline, row, before) {
+// A daily write can succeed before a derived timeframe fails. Undo just
+// this attempt, including catalog changes, before any retry or publication.
+function snapshotSeries(root, ticker, tfs) {
+  const slug = ticker.replaceAll(':','-');
+  if (!/^[A-Za-z0-9.^_-]+$/.test(slug) || slug==='..' || slug==='.') throw new Error('Invalid series slug');
+  const paths = ['data/index.json', ...tfs.flatMap(tf=>[
+    'data/'+slug+'/'+tf+'.json','data/.meta/'+slug+'/'+tf+'.status.json',
+  ])];
+  const saved = paths.map(rel=>{
+    const file=path.join(root,rel);
+    return [file,fs.existsSync(file) ? fs.readFileSync(file) : null];
+  });
+  return () => {
+    for (const [file,content] of saved) {
+      if (content===null) fs.rmSync(file,{force:true});
+      else fs.writeFileSync(file,content);
+    }
+  };
+}
+
+async function refreshDaily(pipeline, row, before, restore) {
   for (let attempt = 1; ; attempt++) {
     row.attempts = attempt;
     try {
       return await pipeline({ticker:row.ticker,timeframe:'1d',force:true,fullHistory:true});
     } catch (error) {
+      restore();
       (row.failed_attempts ??= []).push(attemptEvidence(error, attempt + (row.first_pass_attempts ?? 0), before));
       // Each attempt refetches the entire range in a newly allocated sheet and independently verifies it.
       if (attempt === 3 || !retryable.test(error.message)) throw error;
@@ -68,13 +89,15 @@ export async function runScheduledStaleRefresh({root=ROOT,pipeline=runFetchPipel
   async function check(row, before) {
     const slug=row.ticker.replaceAll(':','-');
     const firstPassAttempts = row.first_pass_attempts;
+    const restore = snapshotSeries(root,row.ticker,tfs);
     try {
-      const {quote}=await refreshDaily(pipeline,row,before);
+      const {quote}=await refreshDaily(pipeline,row,before,restore);
       if(!quote?.ohlcv?.length)throw new Error('Missing verified daily result');
       const remaining=tfs.filter(tf=>!fs.existsSync(path.join(root,'data',slug,`${tf}.json`)));
       if(remaining.length)throw new Error('Missing regenerated files: '+remaining.join(', '));
       Object.assign(row,{status:'verified',before_count:before?.barCount??0,after_count:quote.barCount,lastBarDate:quote.lastBarDate,...historyChanges(before,quote),source_tags:quote.source_tags??[],integrity_verification:quote.integrity_verification??null});
     } catch (error) {
+      restore();
       row.status = 'failed';
       row.reason = safeReason(error);
       row.details = annotationDetails(error.details);
@@ -162,7 +185,7 @@ export function batchFailureAnnotation(report) {
 
 export function buildMarkdown(report){
   const esc=v=>String(v??'').replaceAll('|','\\|');
-  return ['# 전체 보관 이력 배치 검사','',`- 확인 시각(UTC): ${report.ranAt}`,`- 검사 ${report.totals.scanned}종목 / 통과 ${report.totals.checked} / 실패 ${report.totals.failed} / 격리 제외 ${report.totals.excluded}`,`- 과거 날짜 보충 ${report.totals.historicalAdded} / 신규 봉 ${report.totals.newBars} / 기존 봉 변경 ${report.totals.revisedBars} / 파일 복구 ${report.totals.restoredFiles}`,`- 출처: ${report.source_tags.map(t=>`[${t}]`).join(' ')}`,'',report.complete?'전체 검사 통과 후 최종 데이터 검증·커밋을 진행합니다.':'실패한 종목이 있어 이 배치의 데이터는 커밋하지 않습니다. 기존 원격 데이터를 유지합니다.','','| 종목 | 상태 | 과거 날짜 보충 | 신규 봉 | 변경 봉 | 복구 파일 | 사유 |','| --- | --- | ---: | ---: | ---: | --- | --- |',...report.series.map(r=>`| ${esc(r.ticker)} | ${r.status} | ${r.historical_added_dates?.length??0} | ${r.new_dates?.length??0} | ${r.revised_dates?.length??0} | ${esc(r.missing_files_before?.join(', '))} | ${esc(r.reason)} |`),'','과거 날짜 보충에는 보관 기간의 앞부분 확장도 포함합니다. 휴장일을 평일 달력으로 추정해 채우지 않습니다. 날짜별 결과는 JSON 보고서를 확인하세요.',''].join('\n');
+  return ['# 전체 보관 이력 배치 검사','',`- 확인 시각(UTC): ${report.ranAt}`,`- 검사 ${report.totals.scanned}종목 / 통과 ${report.totals.checked} / 실패 ${report.totals.failed} / 격리 제외 ${report.totals.excluded}`,`- 과거 날짜 보충 ${report.totals.historicalAdded} / 신규 봉 ${report.totals.newBars} / 기존 봉 변경 ${report.totals.revisedBars} / 파일 복구 ${report.totals.restoredFiles}`,`- 출처: ${report.source_tags.map(t=>`[${t}]`).join(' ')}`,'',report.complete?'전체 검사 통과 후 최종 데이터 검증·커밋을 진행합니다.':'실패 종목의 변경은 커밋하지 않습니다. 정상 종목과 보류 목록은 최종 검증 후 함께 게시합니다.','','| 종목 | 상태 | 과거 날짜 보충 | 신규 봉 | 변경 봉 | 복구 파일 | 사유 |','| --- | --- | ---: | ---: | ---: | --- | --- |',...report.series.map(r=>`| ${esc(r.ticker)} | ${r.status} | ${r.historical_added_dates?.length??0} | ${r.new_dates?.length??0} | ${r.revised_dates?.length??0} | ${esc(r.missing_files_before?.join(', '))} | ${esc(r.reason)} |`),'','과거 날짜 보충에는 보관 기간의 앞부분 확장도 포함합니다. 휴장일을 평일 달력으로 추정해 채우지 않습니다. 날짜별 결과는 JSON 보고서를 확인하세요.',''].join('\n');
 }
 export function previousFailedBatch(file, runId, sourceSha) {
   if (!file || !/^\d+$/.test(runId ?? '') || !/^[a-f0-9]{40}$/.test(sourceSha ?? '')) return null;
@@ -181,6 +204,17 @@ export function previousFailedBatch(file, runId, sourceSha) {
   }
 }
 
+export function writeBatchStatus(root,report) {
+  const blocked=report.series.filter(row=>row.status!=='verified').map(row=>row.ticker);
+  if (!report.totals.scanned || blocked.length!==report.totals.failed+report.totals.excluded)
+    throw new Error('Invalid batch result');
+  const file=path.join(root,'data/.meta/batch-status.json');
+  fs.mkdirSync(path.dirname(file),{recursive:true});
+  const status={version:1,run_id:report.run_id,checked_at:report.ranAt,blocked,
+    source_tags:[...new Set(['GitHub:powerpower2005/buyORsell',...report.source_tags])]};
+  fs.writeFileSync(file,JSON.stringify(status,null,2)+'\n');
+}
+
 async function main(){
   const previous=previousFailedBatch(process.env.FAILED_BATCH_REPORT,process.env.FAILED_BATCH_RUN,process.env.FAILED_BATCH_SHA);
   const report=previous ? {...previous,failed_batch_run:previous.run_id} : await runScheduledStaleRefresh({retryFailed:true});
@@ -191,11 +225,15 @@ async function main(){
   const md=buildMarkdown(report);fs.writeFileSync(path.join(out,'fetch-run-report.md'),md);
   if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md);
   console.log(JSON.stringify(report.totals));
+  if (process.env.GITHUB_OUTPUT && !previous) {
+    writeBatchStatus(ROOT,report);
+    fs.appendFileSync(process.env.GITHUB_OUTPUT,'partial='+(!report.complete)+'\n');
+  }
   if (!report.complete) {
     if (process.env.GITHUB_ACTIONS === 'true') {
       console.error('::error title=Quote collection failure v3::' + batchFailureAnnotation(report));
     }
-    process.exitCode = 1;
+    if (!process.env.GITHUB_OUTPUT || previous) process.exitCode = 1;
   }
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(()=>{console.error('Full-history batch failed before completion; no data commit permitted');process.exitCode=1;});

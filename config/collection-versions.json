@@ -27,9 +27,9 @@
       "change": "Naver confirms 16 of 17 unverified domestic bars; correct LS ELECTRIC 2024-11-07 and preserve raw share-volume convention and prior audit lineage."
     },
     "batch_audit": {
-      "version": "2.3.0",
-      "previous": "2.2.0",
-      "change": "Keep per-attempt numeric evidence and distinguish absent from malformed references even after a successful retry."
+      "version": "2.4.0",
+      "previous": "2.3.0",
+      "change": "Roll back a failed series before retry and publish verified series with a block list before signaling partial failure."
     },
     "batch_schedule": {
       "version": "1.0.0",
