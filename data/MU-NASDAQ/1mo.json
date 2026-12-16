@@ -22,10 +22,10 @@
     "after_sha256": "f7521b3c3c926478c5f5d8e906a121cbd065d86677139c7501bc768f82f2aa67"
   },
   "resolvedSymbol": "NASDAQ:MU",
-  "fetchedAt": "2026-12-15T13:31:40.666Z",
-  "lastBarDate": "2026-12-14",
+  "fetchedAt": "2026-12-16T22:02:13.064Z",
+  "lastBarDate": "2026-12-15",
   "barCount": 50,
-  "checksum": "25db569e",
+  "checksum": "b9650401",
   "ohlcv": [
     {
       "date": "2022-11-30",
@@ -420,12 +420,12 @@
       "volume": 756439769
     },
     {
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "open": 707.58,
       "high": 806.34,
       "low": 653.88,
-      "close": 739.65,
-      "volume": 380558788
+      "close": 743.26,
+      "volume": 422992109
     }
   ],
   "aggregatedFrom": "1d"

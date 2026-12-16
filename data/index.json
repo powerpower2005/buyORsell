@@ -1,274 +1,258 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T13:03:14.548Z",
+  "updatedAt": "2026-12-16T22:04:03.625Z",
   "entries": [
     {
       "ticker": "000660:KRX",
       "timeframe": "1d",
       "path": "data/000660-KRX/1d.json",
-      "fetchedAt": "2026-12-16T13:00:29.376Z",
-      "lastBarDate": "2026-12-15",
-      "barCount": 1004
+      "fetchedAt": "2026-12-16T21:58:56.080Z",
+      "lastBarDate": "2026-12-16",
+      "barCount": 1005
     },
     {
       "ticker": "000660:KRX",
       "timeframe": "1mo",
       "path": "data/000660-KRX/1mo.json",
-      "fetchedAt": "2026-12-16T13:00:29.376Z",
-      "lastBarDate": "2026-12-15",
-      "barCount": 50,
-      "quoteSha256": "4d2698f873ec995b8484109d347815de752e89d93bde4a3f0fce2278a4a62a01"
+      "fetchedAt": "2026-12-16T21:58:56.080Z",
+      "lastBarDate": "2026-12-16",
+      "barCount": 50
     },
     {
       "ticker": "000660:KRX",
       "timeframe": "1w",
       "path": "data/000660-KRX/1w.json",
-      "fetchedAt": "2026-12-16T13:00:29.376Z",
-      "lastBarDate": "2026-12-15",
-      "barCount": 200,
-      "quoteSha256": "389357279eb2990901260e299a8375eb8915d8a2d42455e06ae860e6b27ee7f0"
+      "fetchedAt": "2026-12-16T21:58:56.080Z",
+      "lastBarDate": "2026-12-16",
+      "barCount": 200
     },
     {
       "ticker": "005930:KRX",
       "timeframe": "1d",
       "path": "data/005930-KRX/1d.json",
-      "fetchedAt": "2026-12-16T13:00:46.895Z",
-      "lastBarDate": "2026-12-15",
-      "barCount": 1004
+      "fetchedAt": "2026-12-16T21:59:15.103Z",
+      "lastBarDate": "2026-12-16",
+      "barCount": 1005
     },
     {
       "ticker": "005930:KRX",
       "timeframe": "1mo",
       "path": "data/005930-KRX/1mo.json",
-      "fetchedAt": "2026-12-16T13:00:46.895Z",
-      "lastBarDate": "2026-12-15",
-      "barCount": 50,
-      "quoteSha256": "f398b5c1db042afcfa845ac34b010ac9ebc57dcc248f1469dc0fb3ef6a16e236"
+      "fetchedAt": "2026-12-16T21:59:15.103Z",
+      "lastBarDate": "2026-12-16",
+      "barCount": 50
     },
     {
       "ticker": "005930:KRX",
       "timeframe": "1w",
       "path": "data/005930-KRX/1w.json",
-      "fetchedAt": "2026-12-16T13:00:46.895Z",
-      "lastBarDate": "2026-12-15",
-      "barCount": 200,
-      "quoteSha256": "01f94efece8b67e708adfed833b46cd2cdc5f31cfc87518cb71b2b58d11e48a5"
+      "fetchedAt": "2026-12-16T21:59:15.103Z",
+      "lastBarDate": "2026-12-16",
+      "barCount": 200
     },
     {
       "ticker": "009150:KRX",
       "timeframe": "1d",
       "path": "data/009150-KRX/1d.json",
-      "fetchedAt": "2026-12-16T13:01:03.886Z",
+      "fetchedAt": "2026-12-16T21:59:31.949Z",
       "lastBarDate": "2026-12-16",
-      "barCount": 1005
+      "barCount": 1005,
+      "quoteSha256": "d9a498c5741287529ae8be69a4c54883977aeb3aa3bdf02ed4565baefaf52490"
     },
     {
       "ticker": "009150:KRX",
       "timeframe": "1mo",
       "path": "data/009150-KRX/1mo.json",
-      "fetchedAt": "2026-12-16T13:01:03.886Z",
+      "fetchedAt": "2026-12-16T21:59:31.949Z",
       "lastBarDate": "2026-12-16",
-      "barCount": 50
+      "barCount": 50,
+      "quoteSha256": "b83feb1c16087d80f22646aae1fbf8945463f12a676b4e1114efccb23a49247b"
     },
     {
       "ticker": "009150:KRX",
       "timeframe": "1w",
       "path": "data/009150-KRX/1w.json",
-      "fetchedAt": "2026-12-16T13:01:03.886Z",
+      "fetchedAt": "2026-12-16T21:59:31.949Z",
       "lastBarDate": "2026-12-16",
-      "barCount": 200
+      "barCount": 200,
+      "quoteSha256": "79065af396c5e03fb0a27ecc6ded3de72549c4b80951ae46281e1933fc8e17b9"
     },
     {
       "ticker": "010120:KRX",
       "timeframe": "1d",
       "path": "data/010120-KRX/1d.json",
-      "fetchedAt": "2026-12-16T13:01:20.965Z",
+      "fetchedAt": "2026-12-16T21:59:48.914Z",
       "lastBarDate": "2026-12-16",
-      "barCount": 1002
+      "barCount": 1002,
+      "quoteSha256": "3f36ad0bd52448c2f50a35b2d803212e3d772a0f603879fe74cafac2b56a5aa3"
     },
     {
       "ticker": "010120:KRX",
       "timeframe": "1mo",
       "path": "data/010120-KRX/1mo.json",
-      "fetchedAt": "2026-12-16T13:01:20.965Z",
+      "fetchedAt": "2026-12-16T21:59:48.914Z",
       "lastBarDate": "2026-12-16",
-      "barCount": 50
+      "barCount": 50,
+      "quoteSha256": "6d37d5f9561002490e5661555b3dedc2154af486737f4a3f213172815467c339"
     },
     {
       "ticker": "010120:KRX",
       "timeframe": "1w",
       "path": "data/010120-KRX/1w.json",
-      "fetchedAt": "2026-12-16T13:01:20.965Z",
+      "fetchedAt": "2026-12-16T21:59:48.914Z",
       "lastBarDate": "2026-12-16",
-      "barCount": 200
+      "barCount": 200,
+      "quoteSha256": "4ec25138af8399a8bde194fd4f05c47e7b49c9605742fc98af5e4258dc278ded"
     },
     {
       "ticker": "AAPL:NASDAQ",
       "timeframe": "1d",
       "path": "data/AAPL-NASDAQ/1d.json",
-      "fetchedAt": "2026-12-15T21:01:13.569Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "68d0c1727c437282d05d43b36642a94cc6e41148b72a4041c2e2af64e9cf76cd"
+      "fetchedAt": "2026-12-16T22:00:05.698Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "AAPL:NASDAQ",
       "timeframe": "1mo",
       "path": "data/AAPL-NASDAQ/1mo.json",
-      "fetchedAt": "2026-12-15T21:01:13.569Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "e8f11acf7c17b5850d9b02035b61eb4cbcbf9191daafdcb1a175f6643a39e563"
+      "fetchedAt": "2026-12-16T22:00:05.698Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "AAPL:NASDAQ",
       "timeframe": "1w",
       "path": "data/AAPL-NASDAQ/1w.json",
-      "fetchedAt": "2026-12-15T21:01:13.569Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "d95e07c9986a36ac9d3ab8ddbbdcaefed18003f558dd0454c3f4fa7980bfb02a"
+      "fetchedAt": "2026-12-16T22:00:05.698Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "BE:NYSE",
       "timeframe": "1d",
       "path": "data/BE-NYSE/1d.json",
-      "fetchedAt": "2026-12-15T21:01:29.779Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "4c7ebfd348e31ca47240ba713a174925c8d2b66a50851fa9fbdfd9555b21bf80"
+      "fetchedAt": "2026-12-16T22:00:21.445Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "BE:NYSE",
       "timeframe": "1mo",
       "path": "data/BE-NYSE/1mo.json",
-      "fetchedAt": "2026-12-15T21:01:29.779Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "87a32b88017c06ad162f1fc2198a2959a81b88b66558ea8772af29f3e3d80be2"
+      "fetchedAt": "2026-12-16T22:00:21.445Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "BE:NYSE",
       "timeframe": "1w",
       "path": "data/BE-NYSE/1w.json",
-      "fetchedAt": "2026-12-15T21:01:29.779Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "db5ddfae46678b31af15473e4181696cdc0687aaf6f7d96003e275d2fc1b2e6f"
+      "fetchedAt": "2026-12-16T22:00:21.445Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "CRM:NYSE",
       "timeframe": "1d",
       "path": "data/CRM-NYSE/1d.json",
-      "fetchedAt": "2026-12-15T21:01:45.785Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "12fa503f5ff3e57cf42139e9df6cad7b033e448b8498a77a0808f37316e6db97"
+      "fetchedAt": "2026-12-16T22:00:37.576Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "CRM:NYSE",
       "timeframe": "1mo",
       "path": "data/CRM-NYSE/1mo.json",
-      "fetchedAt": "2026-12-15T21:01:45.785Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "52ab69f4edac39e8b75194b082478346cd27919ed696e00a1d4b4dc9cba81dba"
+      "fetchedAt": "2026-12-16T22:00:37.576Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "CRM:NYSE",
       "timeframe": "1w",
       "path": "data/CRM-NYSE/1w.json",
-      "fetchedAt": "2026-12-15T21:01:45.785Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "a5e4717e7ae1a371b1769030df7d53496d699107667bfe78e80524c046259757"
+      "fetchedAt": "2026-12-16T22:00:37.576Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "GLW:NYSE",
       "timeframe": "1d",
       "path": "data/GLW-NYSE/1d.json",
-      "fetchedAt": "2026-12-15T21:02:02.227Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "b4f253154ee92e4545f3878eb12e5092cb45b9f4825f12b2dac622c0edd38c61"
+      "fetchedAt": "2026-12-16T22:00:53.245Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "GLW:NYSE",
       "timeframe": "1mo",
       "path": "data/GLW-NYSE/1mo.json",
-      "fetchedAt": "2026-12-15T21:02:02.227Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "43b073eea3cee0562e6b1e7cb54f15f0c4b8061d9c288e1a539352b7df33a176"
+      "fetchedAt": "2026-12-16T22:00:53.245Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "GLW:NYSE",
       "timeframe": "1w",
       "path": "data/GLW-NYSE/1w.json",
-      "fetchedAt": "2026-12-15T21:02:02.227Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "9aa2665fbcc6cf52bf658ee4cb88e5a5c9b1bf67e3d596812ebba51921aca7be"
+      "fetchedAt": "2026-12-16T22:00:53.245Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "HOOD:NASDAQ",
       "timeframe": "1d",
       "path": "data/HOOD-NASDAQ/1d.json",
-      "fetchedAt": "2026-12-15T21:02:18.478Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "93554749eb92186eb5c4cdb8fd1fa39bf1b762df58e2a1db517e9aa57e3171eb"
+      "fetchedAt": "2026-12-16T22:01:08.961Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "HOOD:NASDAQ",
       "timeframe": "1mo",
       "path": "data/HOOD-NASDAQ/1mo.json",
-      "fetchedAt": "2026-12-15T21:02:18.478Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "f15ce3eb6f0645de2baa0dafae92db46b3cd6eeda36d582c2089ff5b25effa61"
+      "fetchedAt": "2026-12-16T22:01:08.961Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "HOOD:NASDAQ",
       "timeframe": "1w",
       "path": "data/HOOD-NASDAQ/1w.json",
-      "fetchedAt": "2026-12-15T21:02:18.478Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "448aa5ce9cda64d18d55bf8730021db9c8293b64a061e1d80c0a1f61a406cdf6"
+      "fetchedAt": "2026-12-16T22:01:08.961Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "INTC:NASDAQ",
       "timeframe": "1d",
       "path": "data/INTC-NASDAQ/1d.json",
-      "fetchedAt": "2026-12-15T21:02:34.505Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "68d91de0d133c0ac2b47ed36f391ba284f305d59f5d96a116b5028b3b67f409f"
+      "fetchedAt": "2026-12-16T22:01:24.602Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "INTC:NASDAQ",
       "timeframe": "1mo",
       "path": "data/INTC-NASDAQ/1mo.json",
-      "fetchedAt": "2026-12-15T21:02:34.505Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "105a65318a61ed4317e3b68aa7a915c5690c7463957c417169e73bbb755b28e1"
+      "fetchedAt": "2026-12-16T22:01:24.602Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "INTC:NASDAQ",
       "timeframe": "1w",
       "path": "data/INTC-NASDAQ/1w.json",
-      "fetchedAt": "2026-12-15T21:02:34.505Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "160774cd07354437c7c1bebb08ebf586ad8660875f627e610e3f44089d835e7f"
+      "fetchedAt": "2026-12-16T22:01:24.602Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "KOSPI:KRX",
       "timeframe": "1d",
       "path": "data/KOSPI-KRX/1d.json",
-      "fetchedAt": "2026-12-16T13:03:13.049Z",
+      "fetchedAt": "2026-12-16T22:01:40.392Z",
       "lastBarDate": "2026-12-16",
       "barCount": 1005
     },
@@ -276,260 +260,235 @@
       "ticker": "KOSPI:KRX",
       "timeframe": "1mo",
       "path": "data/KOSPI-KRX/1mo.json",
-      "fetchedAt": "2026-12-16T13:03:13.049Z",
+      "fetchedAt": "2026-12-16T22:01:40.392Z",
       "lastBarDate": "2026-12-16",
-      "barCount": 50
+      "barCount": 50,
+      "quoteSha256": "f6647ae3419f849afe73a01886b65189c1d5b316eda9a9e50efee2cb5e4c4a05"
     },
     {
       "ticker": "KOSPI:KRX",
       "timeframe": "1w",
       "path": "data/KOSPI-KRX/1w.json",
-      "fetchedAt": "2026-12-16T13:03:13.049Z",
+      "fetchedAt": "2026-12-16T22:01:40.392Z",
       "lastBarDate": "2026-12-16",
-      "barCount": 200
+      "barCount": 200,
+      "quoteSha256": "e6fea9a389b2a4a4445a51f414168d092a9635bf4c35894affd4bb96f6d39b83"
     },
     {
       "ticker": "LITE:NASDAQ",
       "timeframe": "1d",
       "path": "data/LITE-NASDAQ/1d.json",
-      "fetchedAt": "2026-12-15T21:03:08.076Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "4ab2d33c6666aff3e052e2b8b5784475691721d42fa4fece45f754397e1cda63"
+      "fetchedAt": "2026-12-16T22:01:57.354Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "LITE:NASDAQ",
       "timeframe": "1mo",
       "path": "data/LITE-NASDAQ/1mo.json",
-      "fetchedAt": "2026-12-15T21:03:08.076Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "881d78ee297ff01df1219871d3d02e53a27ebc411abd866d9dd51909fb1933bb"
+      "fetchedAt": "2026-12-16T22:01:57.354Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "LITE:NASDAQ",
       "timeframe": "1w",
       "path": "data/LITE-NASDAQ/1w.json",
-      "fetchedAt": "2026-12-15T21:03:08.076Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "54acca756b9c50d46cb3afd8e0ccfe02e3b3ec93190cf43300ef8b9581d3f969"
+      "fetchedAt": "2026-12-16T22:01:57.354Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "MU:NASDAQ",
       "timeframe": "1d",
       "path": "data/MU-NASDAQ/1d.json",
-      "fetchedAt": "2026-12-15T21:03:24.362Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "d613dbd54d21ca03dd5c142be8c4ac756289f17421f2330cd665861b341238c8"
+      "fetchedAt": "2026-12-16T22:02:13.064Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "MU:NASDAQ",
       "timeframe": "1mo",
       "path": "data/MU-NASDAQ/1mo.json",
-      "fetchedAt": "2026-12-15T21:03:24.362Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "8f3d2cc181ea09227cdac737480214f2452c034fbc83ce1fdafbf0372db294e7"
+      "fetchedAt": "2026-12-16T22:02:13.064Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "MU:NASDAQ",
       "timeframe": "1w",
       "path": "data/MU-NASDAQ/1w.json",
-      "fetchedAt": "2026-12-15T21:03:24.362Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "2e7c56cba76c23eaec7dfedb51b05dddda8888086a1b73cf0aad4a2b966bcb62"
+      "fetchedAt": "2026-12-16T22:02:13.064Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "NDX:INDEXNASDAQ",
       "timeframe": "1d",
       "path": "data/NDX-INDEXNASDAQ/1d.json",
-      "fetchedAt": "2026-12-15T21:03:40.685Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "8ee7160f81a4d81c4ef14bcf4a97832078864dffa272ff91541ee663a2b33178"
+      "fetchedAt": "2026-12-16T22:02:28.777Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "NDX:INDEXNASDAQ",
       "timeframe": "1mo",
       "path": "data/NDX-INDEXNASDAQ/1mo.json",
-      "fetchedAt": "2026-12-15T21:03:40.685Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "fd88cfb1b43d8b1cf069b1777291b3a752fa6346fac7378dd1393af52535f58f"
+      "fetchedAt": "2026-12-16T22:02:28.777Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "NDX:INDEXNASDAQ",
       "timeframe": "1w",
       "path": "data/NDX-INDEXNASDAQ/1w.json",
-      "fetchedAt": "2026-12-15T21:03:40.685Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "8a0d5998a509e1bd010b5a20e4bbf5ce36d47180d35e498eb2910e8846726756"
+      "fetchedAt": "2026-12-16T22:02:28.777Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "NVDA:NASDAQ",
       "timeframe": "1d",
       "path": "data/NVDA-NASDAQ/1d.json",
-      "fetchedAt": "2026-12-15T21:03:57.240Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "94f18501de27f0b2d2891307a5bbe612aa9e337b3ea064e2dceffbee1c803d64"
+      "fetchedAt": "2026-12-16T22:02:44.419Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "NVDA:NASDAQ",
       "timeframe": "1mo",
       "path": "data/NVDA-NASDAQ/1mo.json",
-      "fetchedAt": "2026-12-15T21:03:57.240Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "4de25dacf7e3bed11545cb851e531c8f186588cf4b3086560dc0e5c985d887cb"
+      "fetchedAt": "2026-12-16T22:02:44.419Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "NVDA:NASDAQ",
       "timeframe": "1w",
       "path": "data/NVDA-NASDAQ/1w.json",
-      "fetchedAt": "2026-12-15T21:03:57.240Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "7802f5c5f709be6c8f713a9f273a981b6d46fa3da73cd74076b6c722c1e1457d"
+      "fetchedAt": "2026-12-16T22:02:44.419Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "PLTR:NASDAQ",
       "timeframe": "1d",
       "path": "data/PLTR-NASDAQ/1d.json",
-      "fetchedAt": "2026-12-15T21:04:13.761Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "4ef167e92552cbe67a4bd4a43654bb479c32b00941f43c38d7b4b05b51cad4e2"
+      "fetchedAt": "2026-12-16T22:03:00.109Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "PLTR:NASDAQ",
       "timeframe": "1mo",
       "path": "data/PLTR-NASDAQ/1mo.json",
-      "fetchedAt": "2026-12-15T21:04:13.761Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "270da8a7d44492c1a9ce08856030fba3ffb3f32852906c8f241c6679afedff41"
+      "fetchedAt": "2026-12-16T22:03:00.109Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "PLTR:NASDAQ",
       "timeframe": "1w",
       "path": "data/PLTR-NASDAQ/1w.json",
-      "fetchedAt": "2026-12-15T21:04:13.761Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "4343f28eb4f2c2c405a513f72beeae9dbafbdf3ffb2b3a54d453babdf224a7ef"
+      "fetchedAt": "2026-12-16T22:03:00.109Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "QQQ:NASDAQ",
       "timeframe": "1d",
       "path": "data/QQQ-NASDAQ/1d.json",
-      "fetchedAt": "2026-12-15T21:04:29.926Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "caae5db39c2ea80c5c4f5042494831d2d0a0667a01c76c6b3fcbd4229c6eecac"
+      "fetchedAt": "2026-12-16T22:03:15.906Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "QQQ:NASDAQ",
       "timeframe": "1mo",
       "path": "data/QQQ-NASDAQ/1mo.json",
-      "fetchedAt": "2026-12-15T21:04:29.926Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "116d016482d30c55ef9d1d95c095788930d143bd012cc28f2ec09fc9a9170b13"
+      "fetchedAt": "2026-12-16T22:03:15.906Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "QQQ:NASDAQ",
       "timeframe": "1w",
       "path": "data/QQQ-NASDAQ/1w.json",
-      "fetchedAt": "2026-12-15T21:04:29.926Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "204c0d57cf50cd8161b6070858c1561aa11ddd6df82ad319e57a43963de5a4b1"
+      "fetchedAt": "2026-12-16T22:03:15.906Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "SOXX:NASDAQ",
       "timeframe": "1d",
       "path": "data/SOXX-NASDAQ/1d.json",
-      "fetchedAt": "2026-12-15T21:04:46.300Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "938c769a3d187503a863ae5aec6280af1d842c7eeec0fb4b28f8eeab53069db4"
+      "fetchedAt": "2026-12-16T22:03:31.613Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "SOXX:NASDAQ",
       "timeframe": "1mo",
       "path": "data/SOXX-NASDAQ/1mo.json",
-      "fetchedAt": "2026-12-15T21:04:46.300Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "bb1ffcdfb01bb839a938d1619f265bc3de488f9d74622d61fd018de479ba9dfc"
+      "fetchedAt": "2026-12-16T22:03:31.613Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "SOXX:NASDAQ",
       "timeframe": "1w",
       "path": "data/SOXX-NASDAQ/1w.json",
-      "fetchedAt": "2026-12-15T21:04:46.300Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "5466838f715f5caafcbea37ac14f2831d56931f9eab3ce94a3863a387c618c78"
+      "fetchedAt": "2026-12-16T22:03:31.613Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "TSLA:NASDAQ",
       "timeframe": "1d",
       "path": "data/TSLA-NASDAQ/1d.json",
-      "fetchedAt": "2026-12-15T21:05:02.470Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "2dca820ec902e0e4cace8ead5c20fa4d5f6a8b48c6eb54cb72def46610b56c6a"
+      "fetchedAt": "2026-12-16T22:03:47.573Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "TSLA:NASDAQ",
       "timeframe": "1mo",
       "path": "data/TSLA-NASDAQ/1mo.json",
-      "fetchedAt": "2026-12-15T21:05:02.470Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "ca1b3e6e56ed50c288041e00f91652a87ba0ab9c351f618bb043395940aa51b7"
+      "fetchedAt": "2026-12-16T22:03:47.573Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "TSLA:NASDAQ",
       "timeframe": "1w",
       "path": "data/TSLA-NASDAQ/1w.json",
-      "fetchedAt": "2026-12-15T21:05:02.470Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "4151c9b04ac6bbb2b84b90571af91938229e96b7ef3f833c2ea8ea0fa86fbf11"
+      "fetchedAt": "2026-12-16T22:03:47.573Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     },
     {
       "ticker": "VRT:NYSE",
       "timeframe": "1d",
       "path": "data/VRT-NYSE/1d.json",
-      "fetchedAt": "2026-12-15T21:05:18.878Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 1029,
-      "quoteSha256": "16e0911e94fc1bd3edfc07c0c4be6770b81cf99f796546fec80598fceb073ce7"
+      "fetchedAt": "2026-12-16T22:04:03.393Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 1030
     },
     {
       "ticker": "VRT:NYSE",
       "timeframe": "1mo",
       "path": "data/VRT-NYSE/1mo.json",
-      "fetchedAt": "2026-12-15T21:05:18.878Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 50,
-      "quoteSha256": "9fdccc8aac094773d1f21a7411088d54cb585ae042a608ac63af67808cf8d507"
+      "fetchedAt": "2026-12-16T22:04:03.393Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 50
     },
     {
       "ticker": "VRT:NYSE",
       "timeframe": "1w",
       "path": "data/VRT-NYSE/1w.json",
-      "fetchedAt": "2026-12-15T21:05:18.878Z",
-      "lastBarDate": "2026-12-14",
-      "barCount": 200,
-      "quoteSha256": "e8ee10cb126786bfbec37e52dfbf721e96408863650c34046844d09761142ba4"
+      "fetchedAt": "2026-12-16T22:04:03.393Z",
+      "lastBarDate": "2026-12-15",
+      "barCount": 200
     }
   ]
 }
