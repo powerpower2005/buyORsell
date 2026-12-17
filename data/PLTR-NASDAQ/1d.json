@@ -6,10 +6,10 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:PLTR",
-  "fetchedAt": "2026-12-16T22:03:00.109Z",
-  "lastBarDate": "2026-12-15",
-  "barCount": 1030,
-  "checksum": "568646e",
+  "fetchedAt": "2026-12-17T08:00:00.657Z",
+  "lastBarDate": "2026-12-16",
+  "barCount": 1031,
+  "checksum": "307fb030",
   "ohlcv": [
     {
       "date": "2022-11-07",
@@ -8250,6 +8250,14 @@
       "low": 175.5,
       "close": 177.96,
       "volume": 12796531
+    },
+    {
+      "date": "2026-12-16",
+      "open": 179.81,
+      "high": 184.04,
+      "low": 177.23,
+      "close": 182.96,
+      "volume": 17661192
     }
   ],
   "collection_version": "3.1.2",
@@ -8259,13 +8267,13 @@
     "Validation:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1030,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-16T22:03:00.230Z"
+    "verified_at": "2026-12-17T08:00:00.910Z"
   },
   "provider_corrections": [
     "pltr-nasdaq-2024-10-15-repeated-prior-session"

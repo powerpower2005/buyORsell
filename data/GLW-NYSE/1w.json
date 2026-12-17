@@ -21,10 +21,10 @@
     "after_sha256": "b9c2e5f6b57d8baa1d3ef7452da953032bd13f62daea2d22cdb3ff7661f93f9e"
   },
   "resolvedSymbol": "NYSE:GLW",
-  "fetchedAt": "2026-12-16T22:00:53.245Z",
-  "lastBarDate": "2026-12-15",
+  "fetchedAt": "2026-12-17T07:57:51.344Z",
+  "lastBarDate": "2026-12-16",
   "barCount": 200,
-  "checksum": "f1c37969",
+  "checksum": "96961426",
   "ohlcv": [
     {
       "date": "2023-02-24",
@@ -1619,12 +1619,12 @@
       "volume": 34810380
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "open": 101.39,
-      "high": 104.53,
+      "high": 106.39,
       "low": 98.56,
-      "close": 99.16,
-      "volume": 14398353
+      "close": 105.59,
+      "volume": 24203721
     }
   ],
   "aggregatedFrom": "1d"

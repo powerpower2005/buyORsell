@@ -6,10 +6,10 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "INDEXNASDAQ:NDX",
-  "fetchedAt": "2026-12-16T22:02:28.777Z",
-  "lastBarDate": "2026-12-15",
-  "barCount": 1030,
-  "checksum": "e77e1aa7",
+  "fetchedAt": "2026-12-17T07:59:28.679Z",
+  "lastBarDate": "2026-12-16",
+  "barCount": 1031,
+  "checksum": "4bfa652b",
   "ohlcv": [
     {
       "date": "2022-11-07",
@@ -8250,6 +8250,14 @@
       "low": 25725.86,
       "close": 25728.48,
       "volume": 0
+    },
+    {
+      "date": "2026-12-16",
+      "open": 26119.1,
+      "high": 26359.29,
+      "low": 25786.48,
+      "close": 26252.68,
+      "volume": 0
     }
   ],
   "collection_version": "3.1.2",
@@ -8260,15 +8268,16 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1030,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-16T22:02:28.882Z"
+    "verified_at": "2026-12-17T07:59:29.128Z"
   },
   "provider_corrections": [
+    "ndx-indexnasdaq-2022-12-22-open-outside-range",
     "ndx-indexnasdaq-2024-01-24-open-outside-range"
   ],
   "data_recovery": {

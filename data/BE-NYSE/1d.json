@@ -6,10 +6,10 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:BE",
-  "fetchedAt": "2026-12-16T22:00:21.445Z",
-  "lastBarDate": "2026-12-15",
-  "barCount": 1030,
-  "checksum": "ea0ae0b1",
+  "fetchedAt": "2026-12-17T07:57:19.620Z",
+  "lastBarDate": "2026-12-16",
+  "barCount": 1031,
+  "checksum": "3fe712c1",
   "ohlcv": [
     {
       "date": "2022-11-07",
@@ -8250,6 +8250,14 @@
       "low": 177.22,
       "close": 178.16,
       "volume": 6928642
+    },
+    {
+      "date": "2026-12-16",
+      "open": 187.61,
+      "high": 193.84,
+      "low": 182.3,
+      "close": 192.02,
+      "volume": 12345978
     }
   ],
   "collection_version": "3.1.2",
@@ -8261,13 +8269,13 @@
     "Nasdaq:api.nasdaq.com"
   ],
   "integrity_verification": {
-    "checked": 1030,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-16T22:00:21.690Z"
+    "verified_at": "2026-12-17T07:57:19.865Z"
   },
   "provider_corrections": [
     "universe-v1-BE-NYSE-2025-05-22",

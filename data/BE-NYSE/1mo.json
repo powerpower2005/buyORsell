@@ -23,10 +23,10 @@
     "after_sha256": "5b63894d05af3c760b0645a1042b40476b18a6294e9e5dc8263212d430ae77b3"
   },
   "resolvedSymbol": "NYSE:BE",
-  "fetchedAt": "2026-12-16T22:00:21.445Z",
-  "lastBarDate": "2026-12-15",
+  "fetchedAt": "2026-12-17T07:57:19.620Z",
+  "lastBarDate": "2026-12-16",
   "barCount": 50,
-  "checksum": "6a25b78f",
+  "checksum": "78a68c1a",
   "ohlcv": [
     {
       "date": "2022-11-30",
@@ -421,12 +421,12 @@
       "volume": 370677855
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "open": 211.07,
       "high": 234.15,
       "low": 170.91,
-      "close": 178.16,
-      "volume": 163583362
+      "close": 192.02,
+      "volume": 175929340
     }
   ],
   "aggregatedFrom": "1d"

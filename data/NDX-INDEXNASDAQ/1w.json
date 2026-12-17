@@ -22,10 +22,10 @@
     "after_sha256": "26b553361724d8a172773df6e85f5f4ca45d842b71b397d5d2c4a7bfc4699c0f"
   },
   "resolvedSymbol": "INDEXNASDAQ:NDX",
-  "fetchedAt": "2026-12-16T22:02:28.777Z",
-  "lastBarDate": "2026-12-15",
+  "fetchedAt": "2026-12-17T07:59:28.679Z",
+  "lastBarDate": "2026-12-16",
   "barCount": 200,
-  "checksum": "576cf72e",
+  "checksum": "d72de62",
   "ohlcv": [
     {
       "date": "2023-02-24",
@@ -1620,11 +1620,11 @@
       "volume": 0
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "open": 26348.99,
       "high": 26700.73,
       "low": 25725.86,
-      "close": 25728.48,
+      "close": 26252.68,
       "volume": 0
     }
   ],

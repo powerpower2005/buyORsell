@@ -22,10 +22,10 @@
     "after_sha256": "ab34b6025825ebc4cd576c2c81618b6860779f9b49cbdf53156d136eb5c5dfe3"
   },
   "resolvedSymbol": "NASDAQ:LITE",
-  "fetchedAt": "2026-12-16T22:01:57.354Z",
-  "lastBarDate": "2026-12-15",
+  "fetchedAt": "2026-12-17T07:58:56.903Z",
+  "lastBarDate": "2026-12-16",
   "barCount": 200,
-  "checksum": "9ba0d551",
+  "checksum": "234db6d",
   "ohlcv": [
     {
       "date": "2023-02-24",
@@ -1620,12 +1620,12 @@
       "volume": 18298611
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "open": 576,
-      "high": 616.82,
+      "high": 636.51,
       "low": 574.5,
-      "close": 585.28,
-      "volume": 8317467
+      "close": 630.44,
+      "volume": 11479024
     }
   ],
   "aggregatedFrom": "1d"
