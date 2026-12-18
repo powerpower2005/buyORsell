@@ -9,22 +9,23 @@
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
     "Validation:query1.finance.yahoo.com",
+    "YahooFinance:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
   "collection_version": "3.1.2",
   "resolvedSymbol": "NASDAQ:QQQ",
-  "fetchedAt": "2026-12-17T08:00:16.527Z",
-  "lastBarDate": "2026-12-16",
+  "fetchedAt": "2026-12-18T07:37:25.361Z",
+  "lastBarDate": "2026-12-17",
   "barCount": 50,
-  "checksum": "6697ad9a",
+  "checksum": "99788bda",
   "ohlcv": [
     {
       "date": "2022-11-30",
-      "open": 265.75,
+      "open": 269.14,
       "high": 293.47,
       "low": 263.03,
       "close": 293.36,
-      "volume": 921663863
+      "volume": 874330035
     },
     {
       "date": "2022-12-30",
@@ -411,12 +412,12 @@
       "volume": 1235494753
     },
     {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "open": 661.38,
       "high": 675.47,
       "low": 626.34,
-      "close": 638.94,
-      "volume": 543341293
+      "close": 667.39,
+      "volume": 603531848
     }
   ],
   "aggregatedFrom": "1d"
