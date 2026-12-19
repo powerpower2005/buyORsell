@@ -21,18 +21,18 @@
     "after_sha256": "46e5537563a06744e780dc59a831edcf481ccd5d7159e6783e6cdb46afe54955"
   },
   "resolvedSymbol": "NASDAQ:PLTR",
-  "fetchedAt": "2026-12-18T07:37:09.546Z",
-  "lastBarDate": "2026-12-17",
+  "fetchedAt": "2026-12-19T05:23:26.977Z",
+  "lastBarDate": "2026-12-18",
   "barCount": 50,
-  "checksum": "9b0eb577",
+  "checksum": "452bdb9c",
   "ohlcv": [
     {
       "date": "2022-11-30",
-      "open": 7.08,
+      "open": 7.12,
       "high": 8.47,
-      "low": 6.91,
+      "low": 6.95,
       "close": 7.5,
-      "volume": 547274505
+      "volume": 490920571
     },
     {
       "date": "2022-12-30",
@@ -419,12 +419,12 @@
       "volume": 514510178
     },
     {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "open": 170.74,
-      "high": 195.95,
+      "high": 206.32,
       "low": 170.65,
-      "close": 194.8,
-      "volume": 228047024
+      "close": 204.26,
+      "volume": 270281018
     }
   ],
   "aggregatedFrom": "1d"

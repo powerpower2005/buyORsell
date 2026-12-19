@@ -21,18 +21,18 @@
     "after_sha256": "96cdf16369da222a4ca12b0fc32ddff14522cb6e59dd31c3a0bda039c19d9d5d"
   },
   "resolvedSymbol": "NASDAQ:HOOD",
-  "fetchedAt": "2026-12-18T07:35:16.720Z",
-  "lastBarDate": "2026-12-17",
+  "fetchedAt": "2026-12-19T05:21:35.046Z",
+  "lastBarDate": "2026-12-18",
   "barCount": 50,
-  "checksum": "cb71dd3b",
+  "checksum": "df48faf6",
   "ohlcv": [
     {
       "date": "2022-11-30",
-      "open": 11.72,
-      "high": 11.72,
+      "open": 9.57,
+      "high": 10.54,
       "low": 8.29,
       "close": 9.59,
-      "volume": 254451004
+      "volume": 211516005
     },
     {
       "date": "2022-12-30",
@@ -216,7 +216,7 @@
       "high": 28.58,
       "low": 22.05,
       "close": 23.49,
-      "volume": 359287859
+      "volume": 343051006
     },
     {
       "date": "2024-11-29",
@@ -419,12 +419,12 @@
       "volume": 382091628
     },
     {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "open": 73.42,
       "high": 75.87,
       "low": 62.9,
-      "close": 72.43,
-      "volume": 266480804
+      "close": 73.14,
+      "volume": 286539064
     }
   ],
   "aggregatedFrom": "1d"

@@ -6,7 +6,7 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "KRX:KOSPI",
-  "fetchedAt": "2026-12-18T15:33:16.112Z",
+  "fetchedAt": "2026-12-19T05:22:06.703Z",
   "lastBarDate": "2026-12-18",
   "barCount": 1005,
   "checksum": "aed09b00",
@@ -8062,7 +8062,7 @@
     "NaverFinance:fchart.stock.naver.com"
   ],
   "integrity_verification": {
-    "checked": 1006,
+    "checked": 1005,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
@@ -8071,10 +8071,9 @@
     ],
     "domestic_fallback_dates": [
       "2024-09-12",
-      "2026-06-29",
-      "2026-12-18"
+      "2026-06-29"
     ],
-    "verified_at": "2026-12-18T15:33:17.369Z"
+    "verified_at": "2026-12-19T05:22:07.825Z"
   },
   "provider_corrections": [
     "universe-v1-KOSPI-KRX-2025-04-10",
