@@ -22,7 +22,7 @@
     "after_sha256": "26b553361724d8a172773df6e85f5f4ca45d842b71b397d5d2c4a7bfc4699c0f"
   },
   "resolvedSymbol": "INDEXNASDAQ:NDX",
-  "fetchedAt": "2026-12-19T05:22:55.298Z",
+  "fetchedAt": "2026-12-21T08:11:58.020Z",
   "lastBarDate": "2026-12-18",
   "barCount": 200,
   "checksum": "4c61f2f2",
@@ -661,7 +661,7 @@
     },
     {
       "date": "2024-08-30",
-      "open": 19679.24,
+      "open": 19720.87,
       "high": 19726.9,
       "low": 19221.48,
       "close": 19574.64,

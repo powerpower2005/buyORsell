@@ -6,7 +6,7 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "INDEXNASDAQ:NDX",
-  "fetchedAt": "2026-12-19T05:22:55.298Z",
+  "fetchedAt": "2026-12-21T08:11:58.020Z",
   "lastBarDate": "2026-12-18",
   "barCount": 1031,
   "checksum": "25722e41",
@@ -221,7 +221,7 @@
     },
     {
       "date": "2022-12-16",
-      "open": 11345.22,
+      "open": 11313.64,
       "high": 11383.39,
       "low": 11175.54,
       "close": 11243.72,
@@ -3605,7 +3605,7 @@
     },
     {
       "date": "2024-08-26",
-      "open": 19679.24,
+      "open": 19720.87,
       "high": 19726.9,
       "low": 19437.34,
       "close": 19516.44,
@@ -8229,7 +8229,7 @@
     },
     {
       "date": "2026-12-15",
-      "open": 25951.63,
+      "open": 26196.82,
       "high": 26245.02,
       "low": 25725.86,
       "close": 25728.48,
@@ -8268,15 +8268,16 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1032,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-19T05:22:55.447Z"
+    "verified_at": "2026-12-21T08:11:58.271Z"
   },
   "provider_corrections": [
+    "ndx-indexnasdaq-2023-07-25-open-outside-range",
     "ndx-indexnasdaq-2024-01-24-open-outside-range"
   ],
   "data_recovery": {
