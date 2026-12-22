@@ -33,19 +33,11 @@
     }
   },
   "resolvedSymbol": "NASDAQ:SOXX",
-  "fetchedAt": "2026-12-21T08:13:01.614Z",
-  "lastBarDate": "2026-12-18",
+  "fetchedAt": "2026-12-22T08:20:26.225Z",
+  "lastBarDate": "2026-12-21",
   "barCount": 200,
-  "checksum": "b1fc9269",
+  "checksum": "fbecdafb",
   "ohlcv": [
-    {
-      "date": "2023-02-24",
-      "open": 45.49,
-      "high": 46.18,
-      "low": 44.23,
-      "close": 45.14,
-      "volume": 3984586
-    },
     {
       "date": "2023-03-03",
       "open": 45.9,
@@ -1637,6 +1629,14 @@
       "low": 128.34,
       "close": 148.74,
       "volume": 189686679
+    },
+    {
+      "date": "2026-12-21",
+      "open": 147.98,
+      "high": 148.42,
+      "low": 144.1,
+      "close": 147.52,
+      "volume": 40730059
     }
   ],
   "aggregatedFrom": "1d"

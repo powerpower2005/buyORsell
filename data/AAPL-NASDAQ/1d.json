@@ -6,35 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:AAPL",
-  "fetchedAt": "2026-12-21T08:09:32.607Z",
-  "lastBarDate": "2026-12-18",
-  "barCount": 1031,
-  "checksum": "8fcb150a",
+  "fetchedAt": "2026-12-22T08:15:49.344Z",
+  "lastBarDate": "2026-12-21",
+  "barCount": 1029,
+  "checksum": "b307a5b9",
   "ohlcv": [
-    {
-      "date": "2022-11-09",
-      "open": 138.5,
-      "high": 138.55,
-      "low": 134.59,
-      "close": 134.87,
-      "volume": 74917794
-    },
-    {
-      "date": "2022-11-10",
-      "open": 141.24,
-      "high": 146.87,
-      "low": 139.5,
-      "close": 146.87,
-      "volume": 118854028
-    },
-    {
-      "date": "2022-11-11",
-      "open": 145.82,
-      "high": 150.01,
-      "low": 144.37,
-      "close": 149.7,
-      "volume": 93979665
-    },
     {
       "date": "2022-11-14",
       "open": 148.97,
@@ -8258,6 +8234,14 @@
       "low": 326.33,
       "close": 337.76,
       "volume": 146212119
+    },
+    {
+      "date": "2026-12-21",
+      "open": 336.2,
+      "high": 342.59,
+      "low": 336,
+      "close": 342.01,
+      "volume": 39085317
     }
   ],
   "collection_version": "3.1.2",
@@ -8268,13 +8252,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1031,
+    "checked": 1032,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-21T08:09:32.964Z"
+    "verified_at": "2026-12-22T08:15:49.519Z"
   },
   "provider_corrections": [
     "universe-v1-AAPL-NASDAQ-2025-05-22"
