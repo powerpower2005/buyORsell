@@ -6,19 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "KRX:KOSPI",
-  "fetchedAt": "2026-12-24T08:06:21.733Z",
-  "lastBarDate": "2026-12-23",
+  "fetchedAt": "2026-12-24T16:03:25.804Z",
+  "lastBarDate": "2026-12-24",
   "barCount": 1005,
-  "checksum": "9cc055b4",
+  "checksum": "1014eb92",
   "ohlcv": [
-    {
-      "date": "2022-11-14",
-      "open": 2485.18,
-      "high": 2499.43,
-      "low": 2470.6,
-      "close": 2474.65,
-      "volume": 731166
-    },
     {
       "date": "2022-11-15",
       "open": 2482.76,
@@ -5637,8 +5629,8 @@
     },
     {
       "date": "2025-09-26",
-      "open": 3440.39,
-      "high": 3441.91,
+      "open": 3458.98,
+      "high": 3479.42,
       "low": 3365.73,
       "close": 3386.05,
       "volume": 399150
@@ -8050,6 +8042,14 @@
       "low": 5177.49,
       "close": 5223.44,
       "volume": 207095
+    },
+    {
+      "date": "2026-12-24",
+      "open": 5293.32,
+      "high": 5297.6,
+      "low": 5230.48,
+      "close": 5246.43,
+      "volume": 166544
     }
   ],
   "collection_version": "3.1.2",
@@ -8062,7 +8062,7 @@
     "NaverFinance:fchart.stock.naver.com"
   ],
   "integrity_verification": {
-    "checked": 1005,
+    "checked": 1006,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
@@ -8071,9 +8071,10 @@
     ],
     "domestic_fallback_dates": [
       "2024-09-12",
-      "2026-06-29"
+      "2026-06-29",
+      "2026-12-24"
     ],
-    "verified_at": "2026-12-24T08:06:22.938Z"
+    "verified_at": "2026-12-24T16:03:27.362Z"
   },
   "provider_corrections": [
     "universe-v1-KOSPI-KRX-2025-04-10",
