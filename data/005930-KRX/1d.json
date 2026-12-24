@@ -6,7 +6,7 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "KRX:005930",
-  "fetchedAt": "2026-12-23T16:09:07.101Z",
+  "fetchedAt": "2026-12-24T08:03:52.687Z",
   "lastBarDate": "2026-12-23",
   "barCount": 1005,
   "checksum": "e0279f61",
@@ -8069,10 +8069,9 @@
     ],
     "domestic_fallback_dates": [
       "2024-10-14",
-      "2025-09-19",
-      "2026-12-23"
+      "2025-09-19"
     ],
-    "verified_at": "2026-12-23T16:09:08.119Z"
+    "verified_at": "2026-12-24T08:03:54.089Z"
   },
   "provider_corrections": []
 }

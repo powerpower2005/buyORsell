@@ -1,24 +1,8 @@
 {
   "version": 1,
-  "run_id": "51379941815",
-  "checked_at": "2026-12-23T16:19:56.342Z",
-  "blocked": [
-    "AAPL:NASDAQ",
-    "BE:NYSE",
-    "CRM:NYSE",
-    "GLW:NYSE",
-    "HOOD:NASDAQ",
-    "INTC:NASDAQ",
-    "LITE:NASDAQ",
-    "MU:NASDAQ",
-    "NDX:INDEXNASDAQ",
-    "NVDA:NASDAQ",
-    "PLTR:NASDAQ",
-    "QQQ:NASDAQ",
-    "SOXX:NASDAQ",
-    "TSLA:NASDAQ",
-    "VRT:NYSE"
-  ],
+  "run_id": "51541520767",
+  "checked_at": "2026-12-24T08:03:17.823Z",
+  "blocked": [],
   "source_tags": [
     "GitHub:powerpower2005/buyORsell",
     "GoogleFinance:GOOGLEFINANCE",
@@ -26,6 +10,7 @@
     "Validation:query1.finance.yahoo.com",
     "Validation:fchart.stock.naver.com",
     "YahooFinance:query1.finance.yahoo.com",
-    "NaverFinance:fchart.stock.naver.com"
+    "NaverFinance:fchart.stock.naver.com",
+    "Nasdaq:api.nasdaq.com"
   ]
 }

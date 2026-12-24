@@ -6,35 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:BE",
-  "fetchedAt": "2026-12-21T08:09:48.566Z",
-  "lastBarDate": "2026-12-18",
+  "fetchedAt": "2026-12-24T08:05:00.870Z",
+  "lastBarDate": "2026-12-23",
   "barCount": 1031,
-  "checksum": "3401ee7a",
+  "checksum": "e8507b8c",
   "ohlcv": [
-    {
-      "date": "2022-11-09",
-      "open": 19.1,
-      "high": 20.05,
-      "low": 18.24,
-      "close": 18.26,
-      "volume": 2056772
-    },
-    {
-      "date": "2022-11-10",
-      "open": 19.7,
-      "high": 21.81,
-      "low": 19.7,
-      "close": 21.65,
-      "volume": 4566611
-    },
-    {
-      "date": "2022-11-11",
-      "open": 21.75,
-      "high": 22.93,
-      "low": 21.54,
-      "close": 21.83,
-      "volume": 4283817
-    },
     {
       "date": "2022-11-14",
       "open": 21.57,
@@ -8149,7 +8125,7 @@
     },
     {
       "date": "2026-12-01",
-      "open": 211.07,
+      "open": 211.05,
       "high": 232.25,
       "low": 208.68,
       "close": 227.22,
@@ -8258,6 +8234,30 @@
       "low": 208.44,
       "close": 212.87,
       "volume": 10521601
+    },
+    {
+      "date": "2026-12-21",
+      "open": 217.2,
+      "high": 218.2,
+      "low": 206.46,
+      "close": 210.72,
+      "volume": 8732351
+    },
+    {
+      "date": "2026-12-22",
+      "open": 201.42,
+      "high": 207.22,
+      "low": 197.44,
+      "close": 207.01,
+      "volume": 8143812
+    },
+    {
+      "date": "2026-12-23",
+      "open": 204.16,
+      "high": 217.51,
+      "low": 201.08,
+      "close": 217.51,
+      "volume": 10366040
     }
   ],
   "collection_version": "3.1.2",
@@ -8269,13 +8269,13 @@
     "Nasdaq:api.nasdaq.com"
   ],
   "integrity_verification": {
-    "checked": 1031,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-21T08:09:48.813Z"
+    "verified_at": "2026-12-24T08:05:01.026Z"
   },
   "provider_corrections": [
     "universe-v1-BE-NYSE-2025-05-22",

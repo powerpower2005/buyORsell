@@ -6,10 +6,10 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:VRT",
-  "fetchedAt": "2026-12-22T08:20:57.903Z",
-  "lastBarDate": "2026-12-21",
-  "barCount": 1029,
-  "checksum": "ef08ff57",
+  "fetchedAt": "2026-12-24T08:08:48.172Z",
+  "lastBarDate": "2026-12-23",
+  "barCount": 1031,
+  "checksum": "2df0abac",
   "ohlcv": [
     {
       "date": "2022-11-14",
@@ -8242,6 +8242,22 @@
       "low": 192,
       "close": 195.08,
       "volume": 3788157
+    },
+    {
+      "date": "2026-12-22",
+      "open": 184.64,
+      "high": 186.22,
+      "low": 179.55,
+      "close": 181.71,
+      "volume": 5889318
+    },
+    {
+      "date": "2026-12-23",
+      "open": 179.35,
+      "high": 186.97,
+      "low": 177.82,
+      "close": 186.97,
+      "volume": 3615153
     }
   ],
   "collection_version": "3.1.2",
@@ -8252,13 +8268,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1032,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-22T08:20:58.046Z"
+    "verified_at": "2026-12-24T08:08:48.322Z"
   },
   "provider_corrections": [
     "universe-v1-VRT-NYSE-2025-05-22",

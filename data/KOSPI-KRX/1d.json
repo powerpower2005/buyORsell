@@ -6,7 +6,7 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "KRX:KOSPI",
-  "fetchedAt": "2026-12-23T16:11:33.155Z",
+  "fetchedAt": "2026-12-24T08:06:21.733Z",
   "lastBarDate": "2026-12-23",
   "barCount": 1005,
   "checksum": "9cc055b4",
@@ -8071,11 +8071,9 @@
     ],
     "domestic_fallback_dates": [
       "2024-09-12",
-      "2026-06-29",
-      "2026-12-22",
-      "2026-12-23"
+      "2026-06-29"
     ],
-    "verified_at": "2026-12-23T16:11:34.243Z"
+    "verified_at": "2026-12-24T08:06:22.938Z"
   },
   "provider_corrections": [
     "universe-v1-KOSPI-KRX-2025-04-10",

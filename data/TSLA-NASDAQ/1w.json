@@ -23,10 +23,10 @@
     "after_sha256": "c509e1ab1025e5e7165bd38d501f6c99e6abc6fa6f3944b5983e2e05187b35f1"
   },
   "resolvedSymbol": "NASDAQ:TSLA",
-  "fetchedAt": "2026-12-22T08:20:42.076Z",
-  "lastBarDate": "2026-12-21",
+  "fetchedAt": "2026-12-24T08:08:31.858Z",
+  "lastBarDate": "2026-12-23",
   "barCount": 200,
-  "checksum": "97566416",
+  "checksum": "5cea361d",
   "ohlcv": [
     {
       "date": "2023-03-03",
@@ -711,10 +711,10 @@
     {
       "date": "2024-10-18",
       "open": 220.13,
-      "high": 224.26,
+      "high": 222.82,
       "low": 213.74,
       "close": 220.7,
-      "volume": 299317185
+      "volume": 238203857
     },
     {
       "date": "2024-10-25",
@@ -1621,12 +1621,12 @@
       "volume": 186744955
     },
     {
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "open": 401.61,
       "high": 406.2,
-      "low": 391.31,
-      "close": 391.54,
-      "volume": 27121608
+      "low": 382.68,
+      "close": 394.02,
+      "volume": 66472979
     }
   ],
   "aggregatedFrom": "1d"

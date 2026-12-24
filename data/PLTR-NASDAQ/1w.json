@@ -9,7 +9,6 @@
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
     "Validation:query1.finance.yahoo.com",
-    "YahooFinance:query1.finance.yahoo.com",
     "Aggregation:1d"
   ],
   "collection_version": "3.1.2",
@@ -22,10 +21,10 @@
     "after_sha256": "46e5537563a06744e780dc59a831edcf481ccd5d7159e6783e6cdb46afe54955"
   },
   "resolvedSymbol": "NASDAQ:PLTR",
-  "fetchedAt": "2026-12-22T08:19:54.565Z",
-  "lastBarDate": "2026-12-21",
+  "fetchedAt": "2026-12-24T08:07:43.406Z",
+  "lastBarDate": "2026-12-23",
   "barCount": 200,
-  "checksum": "42f1468b",
+  "checksum": "6cb731d6",
   "ohlcv": [
     {
       "date": "2023-03-03",
@@ -1620,12 +1619,12 @@
       "volume": 109953905
     },
     {
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "open": 206.27,
       "high": 210.97,
-      "low": 204.71,
-      "close": 207.04,
-      "volume": 21488036
+      "low": 202,
+      "close": 207.83,
+      "volume": 58609204
     }
   ],
   "aggregatedFrom": "1d"

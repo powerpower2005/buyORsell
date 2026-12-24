@@ -14,10 +14,10 @@
   ],
   "collection_version": "3.1.2",
   "resolvedSymbol": "NYSE:CRM",
-  "fetchedAt": "2026-12-22T08:16:55.550Z",
-  "lastBarDate": "2026-12-21",
+  "fetchedAt": "2026-12-24T08:05:17.119Z",
+  "lastBarDate": "2026-12-23",
   "barCount": 200,
-  "checksum": "60310d3b",
+  "checksum": "bd3f1799",
   "ohlcv": [
     {
       "date": "2023-03-03",
@@ -1612,12 +1612,12 @@
       "volume": 61355283
     },
     {
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "open": 159.71,
       "high": 160.8,
-      "low": 155,
-      "close": 155.35,
-      "volume": 9174143
+      "low": 152.72,
+      "close": 153.8,
+      "volume": 24594762
     }
   ],
   "aggregatedFrom": "1d"

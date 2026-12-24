@@ -6,35 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:GLW",
-  "fetchedAt": "2026-12-21T08:10:20.353Z",
-  "lastBarDate": "2026-12-18",
+  "fetchedAt": "2026-12-24T08:05:33.252Z",
+  "lastBarDate": "2026-12-23",
   "barCount": 1031,
-  "checksum": "47c8edd7",
+  "checksum": "80b2baf0",
   "ohlcv": [
-    {
-      "date": "2022-11-09",
-      "open": 32.79,
-      "high": 32.92,
-      "low": 31.97,
-      "close": 32.06,
-      "volume": 4365807
-    },
-    {
-      "date": "2022-11-10",
-      "open": 33.9,
-      "high": 33.96,
-      "low": 33.17,
-      "close": 33.9,
-      "volume": 5408129
-    },
-    {
-      "date": "2022-11-11",
-      "open": 34.17,
-      "high": 34.88,
-      "low": 34,
-      "close": 34.46,
-      "volume": 3782977
-    },
     {
       "date": "2022-11-14",
       "open": 34.32,
@@ -8253,11 +8229,35 @@
     },
     {
       "date": "2026-12-18",
-      "open": 109.99,
+      "open": 110,
       "high": 111.94,
       "low": 108.5,
       "close": 111.62,
       "volume": 8698397
+    },
+    {
+      "date": "2026-12-21",
+      "open": 111.87,
+      "high": 112.25,
+      "low": 108.7,
+      "close": 110.73,
+      "volume": 4619850
+    },
+    {
+      "date": "2026-12-22",
+      "open": 104.81,
+      "high": 107.24,
+      "low": 103.72,
+      "close": 106.99,
+      "volume": 5621729
+    },
+    {
+      "date": "2026-12-23",
+      "open": 105.23,
+      "high": 109.6,
+      "low": 104.76,
+      "close": 109.1,
+      "volume": 4310914
     }
   ],
   "collection_version": "3.1.2",
@@ -8267,13 +8267,13 @@
     "Validation:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1031,
+    "checked": 1034,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-21T08:10:20.650Z"
+    "verified_at": "2026-12-24T08:05:33.566Z"
   },
   "provider_corrections": [],
   "data_recovery": {
