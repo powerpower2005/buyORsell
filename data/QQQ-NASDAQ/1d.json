@@ -6,19 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:QQQ",
-  "fetchedAt": "2026-12-24T08:07:59.507Z",
-  "lastBarDate": "2026-12-23",
+  "fetchedAt": "2026-12-25T08:27:10.495Z",
+  "lastBarDate": "2026-12-24",
   "barCount": 1031,
-  "checksum": "171dfda7",
+  "checksum": "e20de40e",
   "ohlcv": [
-    {
-      "date": "2022-11-14",
-      "open": 285.86,
-      "high": 289.21,
-      "low": 284.44,
-      "close": 285.44,
-      "volume": 55080048
-    },
     {
       "date": "2022-11-15",
       "open": 292.21,
@@ -8213,7 +8205,7 @@
     },
     {
       "date": "2026-12-16",
-      "open": 635.36,
+      "open": 635.37,
       "high": 641.92,
       "low": 627.83,
       "close": 638.94,
@@ -8221,7 +8213,7 @@
     },
     {
       "date": "2026-12-17",
-      "open": 650.66,
+      "open": 650.7,
       "high": 667.68,
       "low": 650.19,
       "close": 667.39,
@@ -8258,6 +8250,14 @@
       "low": 666.39,
       "close": 677.26,
       "volume": 30678516
+    },
+    {
+      "date": "2026-12-24",
+      "open": 679.05,
+      "high": 683.49,
+      "low": 678.54,
+      "close": 680.84,
+      "volume": 18437087
     }
   ],
   "collection_version": "3.1.2",
@@ -8267,13 +8267,13 @@
     "Validation:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1031,
+    "checked": 1032,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-24T08:07:59.665Z"
+    "verified_at": "2026-12-25T08:27:10.688Z"
   },
   "provider_corrections": [
     "universe-v1-QQQ-NASDAQ-2024-10-15"
