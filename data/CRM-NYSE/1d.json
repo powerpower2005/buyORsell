@@ -6,7 +6,7 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:CRM",
-  "fetchedAt": "2026-12-25T08:24:30.380Z",
+  "fetchedAt": "2026-12-26T06:01:24.067Z",
   "lastBarDate": "2026-12-24",
   "barCount": 1031,
   "checksum": "509e49cb",
@@ -8213,7 +8213,7 @@
     },
     {
       "date": "2026-12-17",
-      "open": 157.16,
+      "open": 156.89,
       "high": 159.57,
       "low": 155.82,
       "close": 159.24,
@@ -8268,13 +8268,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1032,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-25T08:24:30.726Z"
+    "verified_at": "2026-12-26T06:01:24.238Z"
   },
   "provider_corrections": [
     "crm-nyse-2026-11-27-early-close"
