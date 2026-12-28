@@ -6,7 +6,7 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:VRT",
-  "fetchedAt": "2026-12-26T06:04:54.777Z",
+  "fetchedAt": "2026-12-28T09:09:03.623Z",
   "lastBarDate": "2026-12-24",
   "barCount": 1031,
   "checksum": "c54269dd",
@@ -8157,7 +8157,7 @@
     },
     {
       "date": "2026-12-08",
-      "open": 176.4,
+      "open": 175.79,
       "high": 179.06,
       "low": 170.05,
       "close": 178.85,
@@ -8274,7 +8274,7 @@
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-26T06:04:54.912Z"
+    "verified_at": "2026-12-28T09:09:03.886Z"
   },
   "provider_corrections": [
     "universe-v1-VRT-NYSE-2025-05-22",
