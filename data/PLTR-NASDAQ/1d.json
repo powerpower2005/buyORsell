@@ -6,43 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:PLTR",
-  "fetchedAt": "2026-12-25T08:26:54.641Z",
-  "lastBarDate": "2026-12-24",
-  "barCount": 1031,
-  "checksum": "1bf422e0",
+  "fetchedAt": "2026-12-28T23:39:37.155Z",
+  "lastBarDate": "2026-12-28",
+  "barCount": 1028,
+  "checksum": "aea52fb0",
   "ohlcv": [
-    {
-      "date": "2022-11-15",
-      "open": 8.45,
-      "high": 8.47,
-      "low": 8.15,
-      "close": 8.34,
-      "volume": 34454137
-    },
-    {
-      "date": "2022-11-16",
-      "open": 8.18,
-      "high": 8.24,
-      "low": 8,
-      "close": 8.06,
-      "volume": 28435997
-    },
-    {
-      "date": "2022-11-17",
-      "open": 7.83,
-      "high": 7.88,
-      "low": 7.53,
-      "close": 7.62,
-      "volume": 33746453
-    },
-    {
-      "date": "2022-11-18",
-      "open": 7.76,
-      "high": 7.79,
-      "low": 7.31,
-      "close": 7.39,
-      "volume": 27245241
-    },
     {
       "date": "2022-11-21",
       "open": 7.31,
@@ -8258,6 +8226,14 @@
       "low": 206.94,
       "close": 208.16,
       "volume": 7639913
+    },
+    {
+      "date": "2026-12-28",
+      "open": 205.73,
+      "high": 207.65,
+      "low": 203.05,
+      "close": 206.82,
+      "volume": 11747943
     }
   ],
   "collection_version": "3.1.2",
@@ -8273,7 +8249,7 @@
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-25T08:26:54.860Z"
+    "verified_at": "2026-12-28T23:39:37.304Z"
   },
   "provider_corrections": [
     "pltr-nasdaq-2024-10-15-repeated-prior-session"

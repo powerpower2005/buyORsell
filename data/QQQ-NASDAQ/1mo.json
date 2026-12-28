@@ -13,18 +13,18 @@
   ],
   "collection_version": "3.1.2",
   "resolvedSymbol": "NASDAQ:QQQ",
-  "fetchedAt": "2026-12-25T08:27:10.495Z",
-  "lastBarDate": "2026-12-24",
+  "fetchedAt": "2026-12-28T23:39:53.304Z",
+  "lastBarDate": "2026-12-28",
   "barCount": 50,
-  "checksum": "a4d25ca5",
+  "checksum": "fecff108",
   "ohlcv": [
     {
       "date": "2022-11-30",
-      "open": 292.21,
+      "open": 283.4,
       "high": 293.47,
       "low": 279.17,
       "close": 293.36,
-      "volume": 524955629
+      "volume": 293059746
     },
     {
       "date": "2022-12-30",
@@ -411,12 +411,12 @@
       "volume": 1235494753
     },
     {
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "open": 661.38,
       "high": 683.49,
       "low": 626.34,
-      "close": 680.84,
-      "volume": 798729777
+      "close": 678.67,
+      "volume": 825849116
     }
   ],
   "aggregatedFrom": "1d"

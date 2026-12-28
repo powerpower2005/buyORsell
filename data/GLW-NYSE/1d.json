@@ -6,43 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:GLW",
-  "fetchedAt": "2026-12-25T08:24:46.334Z",
-  "lastBarDate": "2026-12-24",
-  "barCount": 1031,
-  "checksum": "f1d9e2f",
+  "fetchedAt": "2026-12-28T23:37:26.592Z",
+  "lastBarDate": "2026-12-28",
+  "barCount": 1028,
+  "checksum": "16a1f0b5",
   "ohlcv": [
-    {
-      "date": "2022-11-15",
-      "open": 34.48,
-      "high": 34.81,
-      "low": 33.72,
-      "close": 34.36,
-      "volume": 4640995
-    },
-    {
-      "date": "2022-11-16",
-      "open": 34.2,
-      "high": 34.2,
-      "low": 33.17,
-      "close": 33.48,
-      "volume": 4376779
-    },
-    {
-      "date": "2022-11-17",
-      "open": 32.66,
-      "high": 33.31,
-      "low": 32.65,
-      "close": 33.29,
-      "volume": 2862156
-    },
-    {
-      "date": "2022-11-18",
-      "open": 33.7,
-      "high": 34.03,
-      "low": 33.65,
-      "close": 33.89,
-      "volume": 3315045
-    },
     {
       "date": "2022-11-21",
       "open": 33.74,
@@ -8258,6 +8226,14 @@
       "low": 106.75,
       "close": 107.11,
       "volume": 2258398
+    },
+    {
+      "date": "2026-12-28",
+      "open": 105,
+      "high": 107.3,
+      "low": 104.8,
+      "close": 107.07,
+      "volume": 3973340
     }
   ],
   "collection_version": "3.1.2",
@@ -8273,7 +8249,7 @@
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-25T08:24:46.538Z"
+    "verified_at": "2026-12-28T23:37:26.760Z"
   },
   "provider_corrections": [],
   "data_recovery": {

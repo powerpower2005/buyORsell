@@ -6,43 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "KRX:009150",
-  "fetchedAt": "2026-12-25T08:22:50.018Z",
-  "lastBarDate": "2026-12-24",
-  "barCount": 1005,
-  "checksum": "ab556b4b",
+  "fetchedAt": "2026-12-28T23:36:03.030Z",
+  "lastBarDate": "2026-12-28",
+  "barCount": 1002,
+  "checksum": "2d1da951",
   "ohlcv": [
-    {
-      "date": "2022-11-15",
-      "open": 140000,
-      "high": 143500,
-      "low": 140000,
-      "close": 143000,
-      "volume": 439847
-    },
-    {
-      "date": "2022-11-16",
-      "open": 144000,
-      "high": 144000,
-      "low": 136000,
-      "close": 139000,
-      "volume": 994910
-    },
-    {
-      "date": "2022-11-17",
-      "open": 137500,
-      "high": 139500,
-      "low": 135500,
-      "close": 138000,
-      "volume": 401698
-    },
-    {
-      "date": "2022-11-18",
-      "open": 138500,
-      "high": 142000,
-      "low": 137500,
-      "close": 138500,
-      "volume": 468953
-    },
     {
       "date": "2022-11-21",
       "open": 138500,
@@ -8050,6 +8018,14 @@
       "low": 927000,
       "close": 940000,
       "volume": 243159
+    },
+    {
+      "date": "2026-12-28",
+      "open": 910000,
+      "high": 940000,
+      "low": 902000,
+      "close": 917000,
+      "volume": 491896
     }
   ],
   "collection_version": "3.1.2",
@@ -8060,7 +8036,7 @@
     "Validation:fchart.stock.naver.com"
   ],
   "integrity_verification": {
-    "checked": 1005,
+    "checked": 1006,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
@@ -8074,7 +8050,7 @@
       "2025-09-19",
       "2026-03-27"
     ],
-    "verified_at": "2026-12-25T08:22:51.292Z"
+    "verified_at": "2026-12-28T23:36:04.266Z"
   },
   "provider_corrections": []
 }

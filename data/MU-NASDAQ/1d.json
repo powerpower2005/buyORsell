@@ -6,43 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:MU",
-  "fetchedAt": "2026-12-25T08:26:07.217Z",
-  "lastBarDate": "2026-12-24",
-  "barCount": 1031,
-  "checksum": "dfb8ff27",
+  "fetchedAt": "2026-12-28T23:38:48.633Z",
+  "lastBarDate": "2026-12-28",
+  "barCount": 1028,
+  "checksum": "26c4f321",
   "ohlcv": [
-    {
-      "date": "2022-11-15",
-      "open": 63.5,
-      "high": 64.44,
-      "low": 62.42,
-      "close": 63.1,
-      "volume": 16324955
-    },
-    {
-      "date": "2022-11-16",
-      "open": 60.53,
-      "high": 61.38,
-      "low": 58.12,
-      "close": 58.87,
-      "volume": 25901919
-    },
-    {
-      "date": "2022-11-17",
-      "open": 57.3,
-      "high": 58.99,
-      "low": 56.51,
-      "close": 58.74,
-      "volume": 14215119
-    },
-    {
-      "date": "2022-11-18",
-      "open": 59.56,
-      "high": 59.66,
-      "low": 58.1,
-      "close": 58.58,
-      "volume": 9703731
-    },
     {
       "date": "2022-11-21",
       "open": 58.02,
@@ -8258,6 +8226,14 @@
       "low": 755.28,
       "close": 760.19,
       "volume": 15601337
+    },
+    {
+      "date": "2026-12-28",
+      "open": 725.78,
+      "high": 752.88,
+      "low": 725.32,
+      "close": 746.26,
+      "volume": 23940955
     }
   ],
   "collection_version": "3.1.2",
@@ -8274,7 +8250,7 @@
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-25T08:26:07.421Z"
+    "verified_at": "2026-12-28T23:38:48.815Z"
   },
   "provider_corrections": [
     "universe-v1-MU-NASDAQ-2025-05-22"
