@@ -22,10 +22,10 @@
     "after_sha256": "1a5416edec11da3a69d14d09dad9c8e20097882021ed000a18c826ab5d3e85a6"
   },
   "resolvedSymbol": "NASDAQ:NVDA",
-  "fetchedAt": "2026-12-28T23:39:20.962Z",
+  "fetchedAt": "2026-12-29T09:01:42.316Z",
   "lastBarDate": "2026-12-28",
   "barCount": 50,
-  "checksum": "9cdcd491",
+  "checksum": "a7de0626",
   "ohlcv": [
     {
       "date": "2022-11-30",
@@ -425,7 +425,7 @@
       "high": 159.98,
       "low": 118.25,
       "close": 141.85,
-      "volume": 4937389970
+      "volume": 4939971736
     }
   ],
   "aggregatedFrom": "1d"

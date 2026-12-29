@@ -6,7 +6,7 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "KRX:KOSPI",
-  "fetchedAt": "2026-12-28T23:38:15.039Z",
+  "fetchedAt": "2026-12-29T09:00:37.052Z",
   "lastBarDate": "2026-12-28",
   "barCount": 1002,
   "checksum": "79af3a28",
@@ -5597,8 +5597,8 @@
     },
     {
       "date": "2025-09-26",
-      "open": 3440.39,
-      "high": 3441.91,
+      "open": 3458.98,
+      "high": 3479.42,
       "low": 3365.73,
       "close": 3386.05,
       "volume": 399150
@@ -8038,7 +8038,7 @@
     "NaverFinance:fchart.stock.naver.com"
   ],
   "integrity_verification": {
-    "checked": 1006,
+    "checked": 1002,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
@@ -8047,10 +8047,9 @@
     ],
     "domestic_fallback_dates": [
       "2024-09-12",
-      "2026-06-29",
-      "2026-12-28"
+      "2026-06-29"
     ],
-    "verified_at": "2026-12-28T23:38:16.420Z"
+    "verified_at": "2026-12-29T09:00:38.341Z"
   },
   "provider_corrections": [
     "universe-v1-KOSPI-KRX-2025-04-10",

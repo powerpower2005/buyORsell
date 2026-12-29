@@ -6,10 +6,10 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:TSLA",
-  "fetchedAt": "2026-12-28T23:40:26.538Z",
+  "fetchedAt": "2026-12-29T09:02:47.225Z",
   "lastBarDate": "2026-12-28",
   "barCount": 1028,
-  "checksum": "1f45907f",
+  "checksum": "b8e8a943",
   "ohlcv": [
     {
       "date": "2022-11-21",
@@ -3821,11 +3821,11 @@
     },
     {
       "date": "2024-10-15",
-      "open": 220.13,
-      "high": 221.91,
-      "low": 213.74,
-      "close": 219.16,
-      "volume": 1875459
+      "open": 220.01,
+      "high": 224.26,
+      "low": 217.12,
+      "close": 219.57,
+      "volume": 62988787
     },
     {
       "date": "2024-10-16",
@@ -8233,7 +8233,7 @@
       "high": 391.25,
       "low": 379.78,
       "close": 385.83,
-      "volume": 21693577
+      "volume": 21964734
     }
   ],
   "collection_version": "3.1.2",
@@ -8245,13 +8245,13 @@
     "Nasdaq:api.nasdaq.com"
   ],
   "integrity_verification": {
-    "checked": 1032,
+    "checked": 1028,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-28T23:40:26.696Z"
+    "verified_at": "2026-12-29T09:02:47.392Z"
   },
   "provider_corrections": [
     "universe-v1-TSLA-NASDAQ-2025-05-22",
