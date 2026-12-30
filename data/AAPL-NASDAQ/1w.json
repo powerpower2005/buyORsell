@@ -22,10 +22,10 @@
     "after_sha256": "6bf459b09ccf32c6f0ceb9c1e4e7bba94cb062941f7cfd1c8c2df313812d03e1"
   },
   "resolvedSymbol": "NASDAQ:AAPL",
-  "fetchedAt": "2026-12-29T08:59:01.406Z",
-  "lastBarDate": "2026-12-28",
+  "fetchedAt": "2026-12-30T08:51:35.986Z",
+  "lastBarDate": "2026-12-29",
   "barCount": 200,
-  "checksum": "28572eac",
+  "checksum": "e2560b9",
   "ohlcv": [
     {
       "date": "2023-03-10",
@@ -1620,12 +1620,12 @@
       "volume": 108996882
     },
     {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "open": 346.92,
       "high": 347.99,
-      "low": 342.7,
-      "close": 343.76,
-      "volume": 22997829
+      "low": 341.63,
+      "close": 343.4,
+      "volume": 43694930
     }
   ],
   "aggregatedFrom": "1d"

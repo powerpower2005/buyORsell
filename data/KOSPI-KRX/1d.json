@@ -6,7 +6,7 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "KRX:KOSPI",
-  "fetchedAt": "2026-12-29T16:59:39.899Z",
+  "fetchedAt": "2026-12-30T08:54:20.647Z",
   "lastBarDate": "2026-12-29",
   "barCount": 1003,
   "checksum": "d4bfdc3",
@@ -5597,8 +5597,8 @@
     },
     {
       "date": "2025-09-26",
-      "open": 3458.98,
-      "high": 3479.42,
+      "open": 3440.39,
+      "high": 3441.91,
       "low": 3365.73,
       "close": 3386.05,
       "volume": 399150
@@ -8055,10 +8055,9 @@
     ],
     "domestic_fallback_dates": [
       "2024-09-12",
-      "2026-06-29",
-      "2026-12-29"
+      "2026-06-29"
     ],
-    "verified_at": "2026-12-29T16:59:41.448Z"
+    "verified_at": "2026-12-30T08:54:21.830Z"
   },
   "provider_corrections": [
     "universe-v1-KOSPI-KRX-2025-04-10",

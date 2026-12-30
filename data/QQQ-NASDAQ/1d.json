@@ -6,10 +6,10 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:QQQ",
-  "fetchedAt": "2026-12-29T09:02:14.258Z",
-  "lastBarDate": "2026-12-28",
-  "barCount": 1028,
-  "checksum": "1e133c24",
+  "fetchedAt": "2026-12-30T08:57:06.022Z",
+  "lastBarDate": "2026-12-29",
+  "barCount": 1029,
+  "checksum": "3d4629c",
   "ohlcv": [
     {
       "date": "2022-11-21",
@@ -8234,6 +8234,14 @@
       "low": 672.19,
       "close": 678.67,
       "volume": 28278661
+    },
+    {
+      "date": "2026-12-29",
+      "open": 676.47,
+      "high": 679.33,
+      "low": 673.3,
+      "close": 674.72,
+      "volume": 25089760
     }
   ],
   "collection_version": "3.1.2",
@@ -8243,13 +8251,13 @@
     "Validation:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1028,
+    "checked": 1029,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-29T09:02:15.543Z"
+    "verified_at": "2026-12-30T08:57:06.227Z"
   },
   "provider_corrections": [
     "universe-v1-QQQ-NASDAQ-2024-10-15"

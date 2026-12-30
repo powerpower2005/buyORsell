@@ -6,10 +6,10 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:INTC",
-  "fetchedAt": "2026-12-29T09:00:21.006Z",
-  "lastBarDate": "2026-12-28",
-  "barCount": 1028,
-  "checksum": "b1a2d3ed",
+  "fetchedAt": "2026-12-30T08:54:04.799Z",
+  "lastBarDate": "2026-12-29",
+  "barCount": 1029,
+  "checksum": "e7e9e694",
   "ohlcv": [
     {
       "date": "2022-11-21",
@@ -8234,6 +8234,14 @@
       "low": 55.91,
       "close": 58.44,
       "volume": 70844314
+    },
+    {
+      "date": "2026-12-29",
+      "open": 57.64,
+      "high": 58.21,
+      "low": 57.23,
+      "close": 57.5,
+      "volume": 59125871
     }
   ],
   "collection_version": "3.1.2",
@@ -8244,13 +8252,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1028,
+    "checked": 1029,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-29T09:00:21.204Z"
+    "verified_at": "2026-12-30T08:54:05.033Z"
   },
   "provider_corrections": [
     "universe-v1-INTC-NASDAQ-2025-05-22",
