@@ -6,19 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "INDEXNASDAQ:NDX",
-  "fetchedAt": "2026-12-31T08:54:14.366Z",
-  "lastBarDate": "2026-12-30",
+  "fetchedAt": "2027-01-01T09:08:46.238Z",
+  "lastBarDate": "2026-12-31",
   "barCount": 1030,
-  "checksum": "8ff41524",
+  "checksum": "36ff4dca",
   "ohlcv": [
-    {
-      "date": "2022-11-21",
-      "open": 11623.35,
-      "high": 11664.94,
-      "low": 11524.44,
-      "close": 11553.45,
-      "volume": 0
-    },
     {
       "date": "2022-11-22",
       "open": 11590.83,
@@ -845,7 +837,7 @@
     },
     {
       "date": "2023-04-24",
-      "open": 12981.71,
+      "open": 13000.77,
       "high": 13044.23,
       "low": 12883.77,
       "close": 12969.76,
@@ -1141,7 +1133,7 @@
     },
     {
       "date": "2023-06-15",
-      "open": 14949.7,
+      "open": 15005.69,
       "high": 15246.62,
       "low": 14930.12,
       "close": 15185.48,
@@ -4021,7 +4013,7 @@
     },
     {
       "date": "2024-11-19",
-      "open": 20539.19,
+      "open": 20435.68,
       "high": 20696.47,
       "low": 20423.3,
       "close": 20684.59,
@@ -5421,7 +5413,7 @@
     },
     {
       "date": "2025-08-05",
-      "open": 23188.61,
+      "open": 23235.32,
       "high": 23286.05,
       "low": 23008.14,
       "close": 23018.56,
@@ -8165,7 +8157,7 @@
     },
     {
       "date": "2026-12-15",
-      "open": 26196.82,
+      "open": 25951.63,
       "high": 26245.02,
       "low": 25725.86,
       "close": 25728.48,
@@ -8250,6 +8242,14 @@
       "low": 27374.35,
       "close": 27555.18,
       "volume": 0
+    },
+    {
+      "date": "2026-12-31",
+      "open": 27521.29,
+      "high": 27536.72,
+      "low": 27027.94,
+      "close": 27264.36,
+      "volume": 0
     }
   ],
   "collection_version": "3.1.2",
@@ -8260,21 +8260,17 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1030,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-31T08:54:14.510Z"
+    "verified_at": "2027-01-01T09:08:46.342Z"
   },
   "provider_corrections": [
-    "ndx-indexnasdaq-2022-12-22-open-outside-range",
-    "ndx-indexnasdaq-2023-02-13-open-outside-range",
-    "ndx-indexnasdaq-2024-01-24-open-outside-range",
-    "ndx-indexnasdaq-2024-10-28-ohlc",
-    "ndx-indexnasdaq-2024-10-29-retain-verified-session",
-    "ndx-indexnasdaq-2025-09-25-retain-verified-session"
+    "ndx-indexnasdaq-2022-12-05-open-outside-range",
+    "ndx-indexnasdaq-2024-01-24-open-outside-range"
   ],
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",

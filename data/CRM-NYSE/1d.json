@@ -6,19 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:CRM",
-  "fetchedAt": "2026-12-31T08:50:38.110Z",
-  "lastBarDate": "2026-12-30",
+  "fetchedAt": "2027-01-01T09:05:06.584Z",
+  "lastBarDate": "2026-12-31",
   "barCount": 1030,
-  "checksum": "397733d1",
+  "checksum": "819589ef",
   "ohlcv": [
-    {
-      "date": "2022-11-21",
-      "open": 146.02,
-      "high": 147.34,
-      "low": 143.4,
-      "close": 144.85,
-      "volume": 8015886
-    },
     {
       "date": "2022-11-22",
       "open": 145.2,
@@ -8250,6 +8242,14 @@
       "low": 152.84,
       "close": 152.95,
       "volume": 6988659
+    },
+    {
+      "date": "2026-12-31",
+      "open": 152.7,
+      "high": 153.07,
+      "low": 150.11,
+      "close": 152.53,
+      "volume": 5587589
     }
   ],
   "collection_version": "3.1.2",
@@ -8260,13 +8260,13 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1030,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-31T08:50:38.236Z"
+    "verified_at": "2027-01-01T09:05:06.715Z"
   },
   "provider_corrections": [
     "crm-nyse-2026-11-27-early-close"
