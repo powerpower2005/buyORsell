@@ -74,15 +74,20 @@ test('reviewed NDX and MU rows keep the stored independently verified history', 
   }
 });
 test('December audit reconciles only the four exact NDX opening errors', () => {
-  const stored = JSON.parse(fs.readFileSync(new URL('../../data/NDX-INDEXNASDAQ/1d.json',import.meta.url)));
-  for (const date of ['2022-11-09','2022-12-22','2023-02-13','2024-01-24']) {
-    const i = stored.ohlcv.findIndex(b => b.date === date);
-    const bar = stored.ohlcv[i];
-    const raw = {...bar,open:stored.ohlcv[i-1].close};
+  // The published quote has a rolling retention window. Keep the audited inputs here.
+  const apply=bar=>applyReviewedCorrections([bar],'INDEXNASDAQ:NDX');
+  for (const [date,previousClose,open,high,low,close] of [
+    ['2022-11-09',11059.50,10971.43,11012.66,10790.35,10797.55],
+    ['2022-12-22',11235.88,11099.36,11114.23,10784.02,10956.14],
+    ['2023-02-13',12304.92,12356.50,12522.78,12313.45,12502.31],
+    ['2024-01-24',17404.21,17562.32,17665.26,17481.97,17499.30],
+  ]) {
+    const bar={date,open,high,low,close,volume:0};
+    const raw={...bar,open:previousClose};
     assert.throws(() => assertFetchedBars([raw]), /Invalid OHLC/);
-    assert.deepEqual(applyReviewedCorrections([raw],stored.resolvedSymbol).bars,[bar]);
-    assert.deepEqual(applyReviewedCorrections([bar],stored.resolvedSymbol).applied,[]);
-    assert.throws(() => applyReviewedCorrections([{...raw,close:raw.close+1}],stored.resolvedSymbol),/no longer matches/);
+    assert.deepEqual(apply(raw).bars,[bar]);
+    assert.deepEqual(apply(bar).applied,[]);
+    assert.throws(() => apply({...raw,close:raw.close+1}),/no longer matches/);
   }
 });
 test('NDX 2023-07-25 correction matches only the observed prior-close opening error', () => {
@@ -141,6 +146,43 @@ test('each early-close bar accepts only the reviewed observations and neighborin
     for(const anchor of reviewedAnchors??[]) {
       assert.deepEqual(applyReviewedCorrections([previous, anchor], symbol), {bars: [previous, session, anchor], applied: [id]});
     }
+  }
+});
+test('December 24 recovery requires both reviewed neighbors and still checks the independent session', () => {
+  const additions = integrityPolicy().providerAdditions.filter(rule => rule.bar.date==='2026-12-24');
+  assert.deepEqual(additions.map(rule => rule.symbol), [
+    'NYSE:GLW','NASDAQ:HOOD','NASDAQ:MU','NASDAQ:PLTR','NASDAQ:TSLA','NYSE:VRT',
+  ]);
+  for (const {symbol,id,bar:session,anchors:[prev,next]} of additions) {
+    const ticker=symbol.split(':').reverse().join(':');
+    const apply=bars=>applyReviewedCorrections(bars,symbol);
+    assert.equal(prev.date,'2026-12-23');
+    assert.equal(next.date,'2026-12-28');
+    const full=[prev,session,next];
+    assert.throws(()=>compareIndependent(ticker,[prev,next],full),/Missing trading dates/);
+    assert.deepEqual(apply([prev,next]),{bars:full,applied:[id]});
+    assert.deepEqual(apply(full),{bars:full,applied:[]});
+    assert.equal(compareIndependent(ticker,apply([prev,next]).bars,full).checked,3);
+    assert.throws(()=>compareIndependent(ticker,full,[prev,next]),/coverage incomplete/);
+    assert.throws(()=>apply([{...prev,volume:prev.volume+1},next]),/anchors/);
+    assert.throws(()=>apply([prev,{...next,open:next.open+1}]),/anchors/);
+    assert.throws(()=>apply([prev,{...session,volume:session.volume+1},next]),/addition changed/);
+    assert.deepEqual(apply([prev]).bars,[prev]);
+  }
+});
+test('December opening corrections require exact Google snapshots and retain the verified price', () => {
+  for (const [symbol,date,observed,verified] of [
+    ['INDEXNASDAQ:NDX','2026-12-15',25951.63,26196.82],
+    ['NYSE:GLW','2026-12-18',109.99,110],
+  ]) {
+    const rule=integrityPolicy().providerCorrections.find(r=>r.symbol===symbol && r.before.date===date);
+    assert.equal(rule.before.open,observed);
+    assert.deepEqual(rule.after,{...rule.before,open:verified});
+    const apply=bar=>applyReviewedCorrections([bar],symbol);
+    assert.deepEqual(apply(rule.before),{bars:[rule.after],applied:[rule.id]});
+    assert.deepEqual(apply(rule.after),{bars:[rule.after],applied:[]});
+    assert.throws(()=>apply({...rule.before,volume:rule.before.volume+1}),/no longer matches/);
+    assert.throws(()=>apply({...rule.before,open:observed+1}),/no longer matches/);
   }
 });
 test('independent checks reject hidden basis changes and missing trading sessions, excluding documented suspensions',()=>{

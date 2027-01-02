@@ -1,5 +1,5 @@
 {
-  "releasedOn": "2026-12-15",
+  "releasedOn": "2027-01-02",
   "items": {
     "sheets_fetch": {
       "version": "3.1.2",
@@ -17,9 +17,9 @@
       "change": "Remove verified foreign holiday bars, then reconcile all retained SOXX prices with an isolated provider snapshot; preserve both repair stages and regenerate aggregates."
     },
     "universe_integrity": {
-      "version": "1.1.10",
-      "previous": "1.1.9",
-      "change": "Reconcile the exact October 28 NDX snapshot and retain October 29 only between verified anchors."
+      "version": "1.1.11",
+      "previous": "1.1.10",
+      "change": "Retain six verified December 24 sessions between exact neighbors and reconcile two December opening prices against archived Google and independent Yahoo bars."
     },
     "universe_recovery": {
       "version": "1.1.0",

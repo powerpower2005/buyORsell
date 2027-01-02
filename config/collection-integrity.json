@@ -1,5 +1,5 @@
 {
-  "version": "1.1.10",
+  "version": "1.1.11",
   "quarantined": {
     "CRD:NTYSE": {
       "reason": "Invalid exchange and all 484 OHLCV rows copied from 000660:KRX; retain existing exclusion, do not infer replacement."
@@ -765,6 +765,62 @@
         "https://query1.finance.yahoo.com/v8/finance/chart/PLTR?period1=1728950400&period2=1729036800&interval=1d&events=splits"
       ],
       "independent_fetched_at": "2026-11-24"
+    },
+    {
+      "id": "glw-nyse-2026-12-18-verified-open",
+      "symbol": "NYSE:GLW",
+      "before": {
+        "date": "2026-12-18",
+        "open": 109.99,
+        "high": 111.94,
+        "low": 108.5,
+        "close": 111.62,
+        "volume": 8698397
+      },
+      "after": {
+        "date": "2026-12-18",
+        "open": 110,
+        "high": 111.94,
+        "low": 108.5,
+        "close": 111.62,
+        "volume": 8698397
+      },
+      "reason": "GOOGLEFINANCE alternated between two opening prices. Restore the exact archived Google bar whose OHLC matches Yahoo to two decimals. Retain the original volume.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/blob/f817dd8a5f658ab0416ad6611290fb0f121680be/data/GLW-NYSE/1d.json",
+        "https://github.com/powerpower2005/buyORsell/blob/c8184527952b6744c9bd2d61953a7939ff2b560d/data/GLW-NYSE/1d.json",
+        "https://query1.finance.yahoo.com/v8/finance/chart/GLW?period1=1797292800&period2=1798502400&interval=1d&events=splits",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/53247032892"
+      ],
+      "independent_fetched_at": "2027-01-02"
+    },
+    {
+      "id": "ndx-indexnasdaq-2026-12-15-verified-open",
+      "symbol": "INDEXNASDAQ:NDX",
+      "before": {
+        "date": "2026-12-15",
+        "open": 25951.63,
+        "high": 26245.02,
+        "low": 25725.86,
+        "close": 25728.48,
+        "volume": 0
+      },
+      "after": {
+        "date": "2026-12-15",
+        "open": 26196.82,
+        "high": 26245.02,
+        "low": 25725.86,
+        "close": 25728.48,
+        "volume": 0
+      },
+      "reason": "GOOGLEFINANCE alternated between two opening prices. Restore the exact archived Google bar whose OHLC matches Yahoo to two decimals. Retain the original volume.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/blob/f817dd8a5f658ab0416ad6611290fb0f121680be/data/NDX-INDEXNASDAQ/1d.json",
+        "https://github.com/powerpower2005/buyORsell/blob/1c8d6dc96f879e6a5f6c59a87998bb48b133f8fd/data/NDX-INDEXNASDAQ/1d.json",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1797292800&period2=1798502400&interval=1d&events=splits",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/53247032892"
+      ],
+      "independent_fetched_at": "2027-01-02"
     }
   ],
   "providerAdditions": [
@@ -1300,6 +1356,228 @@
         "https://fchart.stock.naver.com/sise.nhn?symbol=010120&timeframe=day&count=1500&requestType=0",
         "https://www.ls-electric.com/ko/company/invest/data/%EC%A3%BC%EC%8B%9D%EB%B6%84%ED%95%A0%EA%B3%B5%EA%B3%A0_260326.pdf"
       ]
+    },
+    {
+      "id": "glw-nyse-2026-12-24-retain-verified-session",
+      "symbol": "NYSE:GLW",
+      "bar": {
+        "date": "2026-12-24",
+        "open": 108.14,
+        "high": 108.54,
+        "low": 106.75,
+        "close": 107.11,
+        "volume": 2258398
+      },
+      "anchors": [
+        {
+          "date": "2026-12-23",
+          "open": 105.23,
+          "high": 109.6,
+          "low": 104.76,
+          "close": 109.1,
+          "volume": 4310914
+        },
+        {
+          "date": "2026-12-28",
+          "open": 105,
+          "high": 107.3,
+          "low": 104.8,
+          "close": 107.07,
+          "volume": 4173588
+        }
+      ],
+      "reason": "GOOGLEFINANCE omitted the session in the full-history audit. Keep the previously verified Google OHLCV only between the two exact neighboring bars. Yahoo corroborates all four prices.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/blob/c4d8442523725877fbfc986843ee8b432c780a34/data/GLW-NYSE/1d.json",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/53247032892",
+        "https://query1.finance.yahoo.com/v8/finance/chart/GLW?period1=1797292800&period2=1798502400&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2027-01-02"
+    },
+    {
+      "id": "hood-nasdaq-2026-12-24-retain-verified-session",
+      "symbol": "NASDAQ:HOOD",
+      "bar": {
+        "date": "2026-12-24",
+        "open": 79.16,
+        "high": 79.26,
+        "low": 75.37,
+        "close": 76.64,
+        "volume": 15538270
+      },
+      "anchors": [
+        {
+          "date": "2026-12-23",
+          "open": 75.83,
+          "high": 76.36,
+          "low": 74.16,
+          "close": 75.76,
+          "volume": 11657391
+        },
+        {
+          "date": "2026-12-28",
+          "open": 74.02,
+          "high": 75.4,
+          "low": 73.65,
+          "close": 73.83,
+          "volume": 11453829
+        }
+      ],
+      "reason": "GOOGLEFINANCE omitted the session in the full-history audit. Keep the previously verified Google OHLCV only between the two exact neighboring bars. Yahoo corroborates all four prices.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/blob/c4d8442523725877fbfc986843ee8b432c780a34/data/HOOD-NASDAQ/1d.json",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/53247032892",
+        "https://query1.finance.yahoo.com/v8/finance/chart/HOOD?period1=1797292800&period2=1798502400&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2027-01-02"
+    },
+    {
+      "id": "mu-nasdaq-2026-12-24-retain-verified-session",
+      "symbol": "NASDAQ:MU",
+      "bar": {
+        "date": "2026-12-24",
+        "open": 765.02,
+        "high": 783.35,
+        "low": 755.28,
+        "close": 760.19,
+        "volume": 15601337
+      },
+      "anchors": [
+        {
+          "date": "2026-12-23",
+          "open": 760.97,
+          "high": 778.65,
+          "low": 755.5,
+          "close": 771.03,
+          "volume": 23616913
+        },
+        {
+          "date": "2026-12-28",
+          "open": 725.78,
+          "high": 752.88,
+          "low": 725.32,
+          "close": 746.26,
+          "volume": 24335881
+        }
+      ],
+      "reason": "GOOGLEFINANCE omitted the session in the full-history audit. Keep the previously verified Google OHLCV only between the two exact neighboring bars. Yahoo corroborates all four prices.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/blob/c4d8442523725877fbfc986843ee8b432c780a34/data/MU-NASDAQ/1d.json",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/53247032892",
+        "https://query1.finance.yahoo.com/v8/finance/chart/MU?period1=1797292800&period2=1798502400&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2027-01-02"
+    },
+    {
+      "id": "pltr-nasdaq-2026-12-24-retain-verified-session",
+      "symbol": "NASDAQ:PLTR",
+      "bar": {
+        "date": "2026-12-24",
+        "open": 207.9,
+        "high": 209.55,
+        "low": 206.94,
+        "close": 208.16,
+        "volume": 7639913
+      },
+      "anchors": [
+        {
+          "date": "2026-12-23",
+          "open": 205.59,
+          "high": 208.53,
+          "low": 203.33,
+          "close": 207.83,
+          "volume": 18217500
+        },
+        {
+          "date": "2026-12-28",
+          "open": 205.73,
+          "high": 207.65,
+          "low": 203.05,
+          "close": 206.82,
+          "volume": 13040230
+        }
+      ],
+      "reason": "GOOGLEFINANCE omitted the session in the full-history audit. Keep the previously verified Google OHLCV only between the two exact neighboring bars. Yahoo corroborates all four prices.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/blob/c4d8442523725877fbfc986843ee8b432c780a34/data/PLTR-NASDAQ/1d.json",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/53247032892",
+        "https://query1.finance.yahoo.com/v8/finance/chart/PLTR?period1=1797292800&period2=1798502400&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2027-01-02"
+    },
+    {
+      "id": "tsla-nasdaq-2026-12-24-retain-verified-session",
+      "symbol": "NASDAQ:TSLA",
+      "bar": {
+        "date": "2026-12-24",
+        "open": 399.25,
+        "high": 399.5,
+        "low": 393,
+        "close": 393.52,
+        "volume": 13762934
+      },
+      "anchors": [
+        {
+          "date": "2026-12-23",
+          "open": 391.64,
+          "high": 394.99,
+          "low": 385.16,
+          "close": 394.02,
+          "volume": 20913210
+        },
+        {
+          "date": "2026-12-28",
+          "open": 389.03,
+          "high": 391.25,
+          "low": 379.78,
+          "close": 385.83,
+          "volume": 21964734
+        }
+      ],
+      "reason": "GOOGLEFINANCE omitted the session in the full-history audit. Keep the previously verified Google OHLCV only between the two exact neighboring bars. Yahoo corroborates all four prices.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/blob/c4d8442523725877fbfc986843ee8b432c780a34/data/TSLA-NASDAQ/1d.json",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/53247032892",
+        "https://query1.finance.yahoo.com/v8/finance/chart/TSLA?period1=1797292800&period2=1798502400&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2027-01-02"
+    },
+    {
+      "id": "vrt-nyse-2026-12-24-retain-verified-session",
+      "symbol": "NYSE:VRT",
+      "bar": {
+        "date": "2026-12-24",
+        "open": 186.25,
+        "high": 187.36,
+        "low": 184.62,
+        "close": 185.55,
+        "volume": 1373747
+      },
+      "anchors": [
+        {
+          "date": "2026-12-23",
+          "open": 179.35,
+          "high": 186.97,
+          "low": 177.82,
+          "close": 186.97,
+          "volume": 3615153
+        },
+        {
+          "date": "2026-12-28",
+          "open": 182.81,
+          "high": 187.81,
+          "low": 182.62,
+          "close": 187.58,
+          "volume": 2678277
+        }
+      ],
+      "reason": "GOOGLEFINANCE omitted the session in the full-history audit. Keep the previously verified Google OHLCV only between the two exact neighboring bars. Yahoo corroborates all four prices.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/blob/c4d8442523725877fbfc986843ee8b432c780a34/data/VRT-NYSE/1d.json",
+        "https://github.com/powerpower2005/buyORsell/actions/runs/53247032892",
+        "https://query1.finance.yahoo.com/v8/finance/chart/VRT?period1=1797292800&period2=1798502400&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2027-01-02"
     }
   ],
   "nonTradingDates": [
