@@ -1,10 +1,8 @@
 {
   "version": 1,
-  "run_id": "53247673806",
-  "checked_at": "2027-01-02T04:23:12.891Z",
-  "blocked": [
-    "BE:NYSE"
-  ],
+  "run_id": "53248759564",
+  "checked_at": "2027-01-02T04:33:48.797Z",
+  "blocked": [],
   "source_tags": [
     "GitHub:powerpower2005/buyORsell",
     "GoogleFinance:GOOGLEFINANCE",
