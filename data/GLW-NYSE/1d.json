@@ -6,19 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NYSE:GLW",
-  "fetchedAt": "2026-12-29T08:59:49.259Z",
-  "lastBarDate": "2026-12-28",
-  "barCount": 1028,
-  "checksum": "d7523c46",
+  "fetchedAt": "2027-01-02T04:26:00.897Z",
+  "lastBarDate": "2026-12-31",
+  "barCount": 1030,
+  "checksum": "e3f333fd",
   "ohlcv": [
-    {
-      "date": "2022-11-21",
-      "open": 33.74,
-      "high": 33.85,
-      "low": 33.48,
-      "close": 33.66,
-      "volume": 3035294
-    },
     {
       "date": "2022-11-22",
       "open": 33.82,
@@ -8189,7 +8181,7 @@
     },
     {
       "date": "2026-12-18",
-      "open": 109.99,
+      "open": 110,
       "high": 111.94,
       "low": 108.5,
       "close": 111.62,
@@ -8234,24 +8226,52 @@
       "low": 104.8,
       "close": 107.07,
       "volume": 4173588
+    },
+    {
+      "date": "2026-12-29",
+      "open": 105.91,
+      "high": 106.75,
+      "low": 105.01,
+      "close": 105.91,
+      "volume": 3720133
+    },
+    {
+      "date": "2026-12-30",
+      "open": 106.38,
+      "high": 107.1,
+      "low": 103.32,
+      "close": 104.44,
+      "volume": 4011025
+    },
+    {
+      "date": "2026-12-31",
+      "open": 103.62,
+      "high": 104.5,
+      "low": 101.13,
+      "close": 102.44,
+      "volume": 7268413
     }
   ],
   "collection_version": "3.1.2",
   "source_tags": [
     "GoogleFinance:GOOGLEFINANCE",
     "GoogleSheets:sheets.googleapis.com",
-    "Validation:query1.finance.yahoo.com"
+    "Validation:query1.finance.yahoo.com",
+    "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1028,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-29T08:59:49.458Z"
+    "verified_at": "2027-01-02T04:26:01.147Z"
   },
-  "provider_corrections": [],
+  "provider_corrections": [
+    "glw-nyse-2026-12-18-verified-open",
+    "glw-nyse-2026-12-24-retain-verified-session"
+  ],
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",
     "version": "1.0.0",

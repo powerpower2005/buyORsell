@@ -6,19 +6,11 @@
   "intervalSeconds": 86400,
   "source": "google_sheets_googfinance",
   "resolvedSymbol": "NASDAQ:MU",
-  "fetchedAt": "2026-12-29T09:01:10.273Z",
-  "lastBarDate": "2026-12-28",
-  "barCount": 1028,
-  "checksum": "4fd1efc8",
+  "fetchedAt": "2027-01-02T04:27:22.201Z",
+  "lastBarDate": "2026-12-31",
+  "barCount": 1030,
+  "checksum": "1e4c831f",
   "ohlcv": [
-    {
-      "date": "2022-11-21",
-      "open": 58.02,
-      "high": 58.02,
-      "low": 56.82,
-      "close": 57.16,
-      "volume": 9968440
-    },
     {
       "date": "2022-11-22",
       "open": 57.55,
@@ -8234,6 +8226,30 @@
       "low": 725.32,
       "close": 746.26,
       "volume": 24335881
+    },
+    {
+      "date": "2026-12-29",
+      "open": 739.08,
+      "high": 746.87,
+      "low": 708.87,
+      "close": 712.35,
+      "volume": 28870946
+    },
+    {
+      "date": "2026-12-30",
+      "open": 716.28,
+      "high": 720.25,
+      "low": 694.16,
+      "close": 698.22,
+      "volume": 25230390
+    },
+    {
+      "date": "2026-12-31",
+      "open": 685.67,
+      "high": 698,
+      "low": 672.47,
+      "close": 680.03,
+      "volume": 26776518
     }
   ],
   "collection_version": "3.1.2",
@@ -8244,16 +8260,18 @@
     "YahooFinance:query1.finance.yahoo.com"
   ],
   "integrity_verification": {
-    "checked": 1028,
+    "checked": 1031,
     "unavailable": [],
     "reviewed_disagreements": [],
     "source_tags": [
       "Validation:query1.finance.yahoo.com"
     ],
-    "verified_at": "2026-12-29T09:01:10.513Z"
+    "verified_at": "2027-01-02T04:27:22.450Z"
   },
   "provider_corrections": [
-    "universe-v1-MU-NASDAQ-2025-05-22"
+    "mu-nasdaq-2024-10-15-repeated-prior-session",
+    "universe-v1-MU-NASDAQ-2025-05-22",
+    "mu-nasdaq-2026-12-24-retain-verified-session"
   ],
   "data_recovery": {
     "id": "universe-history-2026-11-16-v1",

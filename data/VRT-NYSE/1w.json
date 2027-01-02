@@ -22,10 +22,10 @@
     "after_sha256": "f7883b85598e034c1fdb6b8641dd530925ae6f7a26e65889eb14781c881c2cda"
   },
   "resolvedSymbol": "NYSE:VRT",
-  "fetchedAt": "2026-12-29T09:03:03.362Z",
-  "lastBarDate": "2026-12-28",
+  "fetchedAt": "2027-01-02T04:29:14.499Z",
+  "lastBarDate": "2026-12-31",
   "barCount": 200,
-  "checksum": "4f7861f5",
+  "checksum": "c5c892d8",
   "ohlcv": [
     {
       "date": "2023-03-10",
@@ -1620,12 +1620,12 @@
       "volume": 14666375
     },
     {
-      "date": "2026-12-28",
+      "date": "2026-12-31",
       "open": 182.81,
       "high": 187.81,
-      "low": 182.62,
-      "close": 187.58,
-      "volume": 2678277
+      "low": 174.56,
+      "close": 176.13,
+      "volume": 12021553
     }
   ],
   "aggregatedFrom": "1d"

@@ -22,7 +22,7 @@
     "after_sha256": "26b553361724d8a172773df6e85f5f4ca45d842b71b397d5d2c4a7bfc4699c0f"
   },
   "resolvedSymbol": "INDEXNASDAQ:NDX",
-  "fetchedAt": "2027-01-01T09:08:46.238Z",
+  "fetchedAt": "2027-01-02T04:27:38.208Z",
   "lastBarDate": "2026-12-31",
   "barCount": 200,
   "checksum": "4a59965a",
@@ -85,7 +85,7 @@
     },
     {
       "date": "2023-04-28",
-      "open": 13000.77,
+      "open": 12981.71,
       "high": 13247.39,
       "low": 12724.24,
       "close": 13245.99,
