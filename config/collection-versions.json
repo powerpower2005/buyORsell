@@ -17,9 +17,9 @@
       "change": "Remove verified foreign holiday bars, then reconcile all retained SOXX prices with an isolated provider snapshot; preserve both repair stages and regenerate aggregates."
     },
     "universe_integrity": {
-      "version": "1.1.11",
-      "previous": "1.1.10",
-      "change": "Retain six verified December 24 sessions between exact neighbors and reconcile two December opening prices against archived Google and independent Yahoo bars."
+      "version": "1.1.12",
+      "previous": "1.1.11",
+      "change": "Reconcile four exact October 15, 2024 prior-session repeats with independently confirmed full-session Google bars."
     },
     "universe_recovery": {
       "version": "1.1.0",

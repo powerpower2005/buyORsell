@@ -4,6 +4,12 @@
 
 **15개 종목의 기존 일봉 21개를 수정하고 누락된 거래일 260개를 복구했다.** 주봉·월봉은 모두 일봉에서 다시 생성했다. 원본/최종 해시와 개별 수정 전후 값은 [감사 JSON](../data-repairs/2026-11-16-universe.json), 공급자 원본과 보정값·근거는 [검사 정책](../config/collection-integrity.json)에 남겼다.
 
+## 2027-01-02 · 전일 가격 반복
+
+[전체 수집](https://github.com/powerpower2005/buyORsell/actions/runs/53247673806)에서 12월 누락 6종목은 모두 통과했다. Bloom Energy (BE:NYSE)는 2024년 10월 15일에 전날의 네 가격과 거래량 11,890주가 여섯 차례 반복됐다. [격리 조회](https://github.com/powerpower2005/buyORsell/actions/runs/53248465005)에서도 재현됐다. 시가 10.38달러, 거래량 4,116,070주인 기존 Google 일봉의 네 가격이 Yahoo와 일치했다.
+
+이전 수집본에서도 Salesforce (CRM:NYSE), Robinhood Markets (HOOD:NASDAQ), Tesla (TSLA:NASDAQ)에 동일 날짜의 전일 가격과 부분 거래량이 있었다. [종목별 자료와 근거](../config/collection-integrity.json)에서 이 네 종목의 반복 가격은 Yahoo의 14일 가격과, 복원하는 Google 가격은 15일 가격과 모두 센트 단위로 일치했다. 검사 정책 1.1.12는 해당 응답과 거래량까지 같을 때만 보정하고, 나머지 입력은 기존처럼 검증한다.
+
 ## 2027-01-02 · 12월 일봉 대조
 
 [복구 실행](https://github.com/powerpower2005/buyORsell/actions/runs/53201358004)과 [격리 재조회](https://github.com/powerpower2005/buyORsell/actions/runs/53247032892)에서 GLW·HOOD·MU·PLTR·TSLA·VRT의 2026년 12월 24일 일봉이 빠졌다. [저장된 Google Finance 일봉](https://github.com/powerpower2005/buyORsell/tree/c4d8442523725877fbfc986843ee8b432c780a34/data)의 네 가격이 여섯 종목 모두 Yahoo와 센트 단위로 일치했다. 23일과 28일의 가격과 거래량은 격리 조회와 같았다. 누락된 날은 이 두 일봉이 그대로일 때만 저장본의 가격과 거래량을 적용한다.

@@ -1,5 +1,5 @@
 {
-  "version": "1.1.11",
+  "version": "1.1.12",
   "quarantined": {
     "CRD:NTYSE": {
       "reason": "Invalid exchange and all 484 OHLCV rows copied from 000660:KRX; retain existing exclusion, do not infer replacement."
@@ -819,6 +819,114 @@
         "https://github.com/powerpower2005/buyORsell/blob/1c8d6dc96f879e6a5f6c59a87998bb48b133f8fd/data/NDX-INDEXNASDAQ/1d.json",
         "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1797292800&period2=1798502400&interval=1d&events=splits",
         "https://github.com/powerpower2005/buyORsell/actions/runs/53247032892"
+      ],
+      "independent_fetched_at": "2027-01-02"
+    },
+    {
+      "id": "be-nyse-2024-10-15-repeated-prior-session",
+      "symbol": "NYSE:BE",
+      "before": {
+        "date": "2024-10-15",
+        "open": 10.62,
+        "high": 10.76,
+        "low": 10.26,
+        "close": 10.46,
+        "volume": 11890
+      },
+      "after": {
+        "date": "2024-10-15",
+        "open": 10.38,
+        "high": 10.69,
+        "low": 10.15,
+        "close": 10.46,
+        "volume": 4116070
+      },
+      "reason": "GOOGLEFINANCE repeated the October 14 prices with partial volume. Keep the archived full-session Google OHLCV for October 15. Yahoo confirms all four prices on each date.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/actions/runs/53248465005",
+        "https://github.com/powerpower2005/buyORsell/blob/f09300075b0d3167aa7edfa0c531a8ede0745e83/data/BE-NYSE/1d.json",
+        "https://query1.finance.yahoo.com/v8/finance/chart/BE?period1=1728864000&period2=1729123200&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2027-01-02"
+    },
+    {
+      "id": "crm-nyse-2024-10-15-repeated-prior-session",
+      "symbol": "NYSE:CRM",
+      "before": {
+        "date": "2024-10-15",
+        "open": 289.92,
+        "high": 292.45,
+        "low": 288.25,
+        "close": 291.64,
+        "volume": 16811
+      },
+      "after": {
+        "date": "2024-10-15",
+        "open": 293.46,
+        "high": 293.58,
+        "low": 288,
+        "close": 288.35,
+        "volume": 3850782
+      },
+      "reason": "GOOGLEFINANCE repeated the October 14 prices with partial volume. Keep the archived full-session Google OHLCV for October 15. Yahoo confirms all four prices on each date.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/blob/1bd554f84ca2a5d81acedb24e447422887e4c30b/data/CRM-NYSE/1d.json",
+        "https://github.com/powerpower2005/buyORsell/blob/f09300075b0d3167aa7edfa0c531a8ede0745e83/data/CRM-NYSE/1d.json",
+        "https://query1.finance.yahoo.com/v8/finance/chart/CRM?period1=1728864000&period2=1729123200&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2027-01-02"
+    },
+    {
+      "id": "hood-nasdaq-2024-10-15-repeated-prior-session",
+      "symbol": "NASDAQ:HOOD",
+      "before": {
+        "date": "2024-10-15",
+        "open": 26.9,
+        "high": 27.14,
+        "low": 26.16,
+        "close": 27,
+        "volume": 229684
+      },
+      "after": {
+        "date": "2024-10-15",
+        "open": 27.14,
+        "high": 27.33,
+        "low": 25.91,
+        "close": 26.8,
+        "volume": 16466537
+      },
+      "reason": "GOOGLEFINANCE repeated the October 14 prices with partial volume. Keep the archived full-session Google OHLCV for October 15. Yahoo confirms all four prices on each date.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/blob/1c8d6dc96f879e6a5f6c59a87998bb48b133f8fd/data/HOOD-NASDAQ/1d.json",
+        "https://github.com/powerpower2005/buyORsell/blob/f09300075b0d3167aa7edfa0c531a8ede0745e83/data/HOOD-NASDAQ/1d.json",
+        "https://query1.finance.yahoo.com/v8/finance/chart/HOOD?period1=1728864000&period2=1729123200&interval=1d&events=splits"
+      ],
+      "independent_fetched_at": "2027-01-02"
+    },
+    {
+      "id": "tsla-nasdaq-2024-10-15-repeated-prior-session",
+      "symbol": "NASDAQ:TSLA",
+      "before": {
+        "date": "2024-10-15",
+        "open": 220.13,
+        "high": 221.91,
+        "low": 213.74,
+        "close": 219.16,
+        "volume": 1875459
+      },
+      "after": {
+        "date": "2024-10-15",
+        "open": 220.01,
+        "high": 224.26,
+        "low": 217.12,
+        "close": 219.57,
+        "volume": 62988787
+      },
+      "reason": "GOOGLEFINANCE repeated the October 14 prices with partial volume. Keep the archived full-session Google OHLCV for October 15. Yahoo confirms all four prices on each date.",
+      "sources": [
+        "https://github.com/powerpower2005/buyORsell/blob/63d4757a0ffbe5b714c9cc719eb019d25b991eb3/data/TSLA-NASDAQ/1d.json",
+        "https://github.com/powerpower2005/buyORsell/blob/f09300075b0d3167aa7edfa0c531a8ede0745e83/data/TSLA-NASDAQ/1d.json",
+        "https://query1.finance.yahoo.com/v8/finance/chart/TSLA?period1=1728864000&period2=1729123200&interval=1d&events=splits"
       ],
       "independent_fetched_at": "2027-01-02"
     }

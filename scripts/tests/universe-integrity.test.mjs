@@ -40,6 +40,24 @@ test('NVDA repeated prior-session prices are corrected only for the exact observ
   assert.deepEqual(applyReviewedCorrections([complete],symbol),{bars:[complete],applied:[]});
   assert.throws(() => applyReviewedCorrections([{...repeated,volume:repeated.volume+1}],symbol), /no longer matches/);
 });
+test('October 15 repeats match the reviewed partial volumes only and preserve the verified full sessions',()=>{
+  for(const [symbol,partial,volume,open,high,low,close] of [
+    ['NYSE:BE',11890,4116070,10.38,10.69,10.15,10.46],
+    ['NYSE:CRM',16811,3850782,293.46,293.58,288,288.35],
+    ['NASDAQ:HOOD',229684,16466537,27.14,27.33,25.91,26.80],
+    ['NASDAQ:TSLA',1875459,62988787,220.01,224.26,217.12,219.57],
+  ]){
+    const date='2024-10-15';
+    const before=integrityPolicy().providerCorrections.find(rule=>rule.symbol===symbol && rule.before.date===date).before;
+    assert.equal(before.volume,partial);
+    const after={date,open,high,low,close,volume};
+    const apply=bar=>applyReviewedCorrections([bar],symbol);
+    assert.deepEqual(apply(before).bars,[after]);
+    assert.deepEqual(apply(after),{bars:[after],applied:[]});
+    for(const bar of [{...before,volume:partial+1},{...before,open:before.open+1},{...after,volume:volume-1}])
+      assert.throws(()=>apply(bar),/no longer matches/);
+  }
+});
 test('AAPL full-session Google volume passes and the reviewed incomplete bar is corrected',()=>{
   const ticker='NASDAQ:AAPL';
   const complete={date:'2024-10-15',open:233.61,high:237.49,low:232.37,close:233.85,volume:64751367};
